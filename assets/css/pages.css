@@ -379,6 +379,26 @@
   .pj-specs div:last-child { border-bottom: 0; }
   .pj-specs dt { margin: 0; }
 }
+/* About and Projects: centred text on phones */
+@media (max-width: 767.98px) {
+  :is([data-page="about"], [data-page="projects"]) .ph-inner { text-align: center; }
+  :is([data-page="about"], [data-page="projects"]) .ph-crumb { justify-content: center; }
+  :is([data-page="about"], [data-page="projects"]) .ph-line--indent { padding-left: 0; }
+  :is([data-page="about"], [data-page="projects"]) .ph-foot { align-items: center; text-align: center; }
+  :is([data-page="about"], [data-page="projects"]) .ph-lead { margin: 0 auto; }
+  :is([data-page="about"], [data-page="projects"]) .ph-facts { justify-content: center; }
+  .as-story-text { align-items: center; text-align: center; padding: 0 0 20px; }
+  .as-story-text p { margin-left: auto; margin-right: auto; }
+  .as-quote { text-align: center; }
+  .as-quote-mark { margin-left: auto; margin-right: auto; }
+  .as-vm-text { text-align: center; }
+  .pj-head { align-items: center; text-align: center; }
+  .pj-info { text-align: center; }
+  .pj-city, .pj-loc, .pj-actions { justify-content: center; }
+  .pj-specs { justify-content: center; }
+  .pj-pages { align-items: center; }
+}
+
 /* the smallest phones: keep the three category tabs inside the filter card */
 @media (max-width: 399.98px) {
   .pj-filter { padding: 10px; }
