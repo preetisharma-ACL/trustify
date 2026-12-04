@@ -381,7 +381,9 @@
 }
 /* About and Projects: centred text on phones */
 @media (max-width: 767.98px) {
-  :is([data-page="about"], [data-page="projects"]) .ph-inner { text-align: center; }
+  /* centred vertically; on very short screens the banner grows instead of pushing text under the header */
+  :is([data-page="about"], [data-page="projects"]) .ph { justify-content: flex-start; height: auto; min-height: 100vh; min-height: 100svh; }
+  :is([data-page="about"], [data-page="projects"]) .ph-inner { margin: auto 0; text-align: center; padding-top: 64px; }
   :is([data-page="about"], [data-page="projects"]) .ph-crumb { justify-content: center; }
   :is([data-page="about"], [data-page="projects"]) .ph-line--indent { padding-left: 0; }
   :is([data-page="about"], [data-page="projects"]) .ph-foot { align-items: center; text-align: center; }
