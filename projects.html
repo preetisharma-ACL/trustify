@@ -36,8 +36,12 @@
           <div class="nav-item has-mega">
             <button type="button" class="nav-trigger" aria-expanded="false" aria-controls="megaDevelopers" data-spy="#partners">Developers <i class="bi bi-chevron-down" aria-hidden="true"></i></button>
           </div>
-          <a href="projects.html" class="active" aria-current="page">Projects</a>
+          <div class="nav-item has-mega">
+            <button type="button" class="nav-trigger active" aria-expanded="false" aria-controls="megaProjects" data-spy="#projects">Projects <i class="bi bi-chevron-down" aria-hidden="true"></i></button>
+          </div>
           <a href="about.html">About Us</a>
+          <a href="blogs.html">Blogs</a>
+          <a href="careers.html">Careers</a>
           <a href="contact.html">Contact Us</a>
         </nav>
         <button type="button" class="nav-search" data-search-open aria-label="Search projects, locations or developers" aria-expanded="false" aria-controls="headerSearch"><i class="bi bi-search"></i></button>
@@ -66,6 +70,7 @@
               <button type="button" class="mega-city" data-city-tab="noida" aria-pressed="false"><span class="mega-city-name">Noida</span><small>Planned, green, connected</small></button>
               <button type="button" class="mega-city" data-city-tab="greater-noida" aria-pressed="false"><span class="mega-city-name">Greater Noida</span><small>Wide boulevards, new launches</small></button>
               <button type="button" class="mega-city" data-city-tab="delhi" aria-pressed="false"><span class="mega-city-name">Delhi</span><small>The capital's addresses</small></button>
+              <a href="locations.html" class="mega-all mega-all--loc">Explore all locations</a>
           </div>
           <div class="mega-sets">
               <div class="mega-set is-active" data-city-set="gurgaon">
@@ -126,7 +131,7 @@
           <a href="projects.html?status=ready-to-move">Ready to Move</a>
           <a href="projects.html?budget=under-2">Under ₹2 Cr</a>
           <a href="projects.html?status=new-launch">New Launches</a>
-          <a href="projects.html" class="active" aria-current="page">Luxury Apartments</a>
+          <a href="projects.html">Luxury Apartments</a>
           <a href="contact.html?topic=nri">NRI Buyers</a>
         </div>
       </div>
@@ -157,6 +162,43 @@
         </div>
       </div>
     </div>
+    <!-- Mega menu: Projects -->
+    <div class="mega mega--proj" id="megaProjects" role="region" aria-label="Projects">
+      <div class="mega-card">
+        <div class="mega-grid">
+          <div class="mega-intro">
+            <span class="mega-label">Browse projects</span>
+            <h4>Every listing, <em>verified first.</em></h4>
+            <p>RERA-registered homes, commercial spaces and plots across Delhi NCR, priced direct from the developer.</p>
+            <a href="projects.html" class="mega-all">All projects (06)</a>
+          </div>
+          <div class="mega-cats">
+              <a href="property-type.html?type=residential" class="mega-cat"><span class="mega-cat-img"><img src="assets/images/img-2-lg.webp" alt="" style="object-position:32% 50%" loading="lazy" /><b>06 projects</b></span><span class="mega-cat-name">Residential</span><small>Apartments, penthouses and residences</small></a>
+              <a href="property-type.html?type=commercial" class="mega-cat"><span class="mega-cat-img"><img src="assets/images/image.webp" alt="" style="object-position:50% 50%" loading="lazy" /><b>00 projects</b></span><span class="mega-cat-name">Commercial</span><small>Shops, offices and retail</small></a>
+              <a href="property-type.html?type=plots" class="mega-cat"><span class="mega-cat-img"><img src="assets/images/cta.webp" alt="" style="object-position:50% 50%" loading="lazy" /><b>00 projects</b></span><span class="mega-cat-name">Plots</span><small>Land to build on</small></a>
+          </div>
+          <div class="mega-now">
+            <span class="mega-label">Now selling</span>
+            <ul class="mega-proj-list">
+                <li><a href="project-aurelia.html"><span>Aurelia</span><small>Gurgaon</small></a></li>
+                <li><a href="project-the-crest.html"><span>The Crest</span><small>Gurgaon</small></a></li>
+                <li><a href="project-greens.html"><span>Greens</span><small>Noida</small></a></li>
+                <li><a href="project-skyline-one.html"><span>Skyline One</span><small>Noida</small></a></li>
+                <li><a href="project-elysian.html"><span>Elysian</span><small>Greater Noida</small></a></li>
+                <li><a href="project-regalia.html"><span>Regalia</span><small>Delhi</small></a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="mega-foot">
+          <span class="mega-label">Popular</span>
+          <a href="projects.html?status=ready-to-move">Ready to Move</a>
+          <a href="projects.html?status=new-launch">New Launches</a>
+          <a href="projects.html?status=under-construction">Under Construction</a>
+          <a href="projects.html?budget=under-2">Under ₹2 Cr</a>
+          <a href="projects.html?budget=5-plus">₹5 Cr +</a>
+        </div>
+      </div>
+    </div>
   </header>
   <div class="mega-scrim" aria-hidden="true"></div>
 
@@ -170,13 +212,17 @@
       <nav class="mobile-links">
         <details class="m-acc">
           <summary>Locations <i class="bi bi-plus-lg" aria-hidden="true"></i></summary>
-          <div class="m-acc-body m-list"><a href="projects.html?city=gurgaon">Gurgaon</a><a href="projects.html?city=noida">Noida</a><a href="projects.html?city=greater-noida">Greater Noida</a><a href="projects.html?city=delhi">Delhi</a></div>
+          <div class="m-acc-body m-list"><a href="locations.html">All Locations</a><a href="projects.html?city=gurgaon">Gurgaon</a><a href="projects.html?city=noida">Noida</a><a href="projects.html?city=greater-noida">Greater Noida</a><a href="projects.html?city=delhi">Delhi</a></div>
         </details>
         <details class="m-acc">
           <summary>Developers <i class="bi bi-plus-lg" aria-hidden="true"></i></summary>
           <div class="m-acc-body m-list"><button type="button" data-bs-toggle="modal" data-bs-target="#enquiryModal" data-project="DLF Projects">DLF</button><button type="button" data-bs-toggle="modal" data-bs-target="#enquiryModal" data-project="M3M India Projects">M3M India</button><button type="button" data-bs-toggle="modal" data-bs-target="#enquiryModal" data-project="Godrej Properties Projects">Godrej Properties</button><button type="button" data-bs-toggle="modal" data-bs-target="#enquiryModal" data-project="Sobha Projects">Sobha</button><button type="button" data-bs-toggle="modal" data-bs-target="#enquiryModal" data-project="Signature Global Projects">Signature Global</button><button type="button" data-bs-toggle="modal" data-bs-target="#enquiryModal" data-project="Emaar India Projects">Emaar India</button><button type="button" data-bs-toggle="modal" data-bs-target="#enquiryModal" data-project="Elan Group Projects">Elan Group</button><button type="button" data-bs-toggle="modal" data-bs-target="#enquiryModal" data-project="AIPL Projects">AIPL</button><button type="button" data-bs-toggle="modal" data-bs-target="#enquiryModal" data-project="Tata Housing Projects">Tata Housing</button><button type="button" data-bs-toggle="modal" data-bs-target="#enquiryModal" data-project="Smartworld Projects">Smartworld</button></div>
         </details>
-        <a href="projects.html" class="active" aria-current="page">Projects</a><a href="about.html">About Us</a><a href="contact.html">Contact Us</a>
+        <details class="m-acc">
+          <summary>Projects <i class="bi bi-plus-lg" aria-hidden="true"></i></summary>
+          <div class="m-acc-body m-list"><a href="projects.html" class="m-drop">All Projects</a><a href="property-type.html?type=residential">Residential</a><a href="property-type.html?type=commercial">Commercial</a><a href="property-type.html?type=plots">Plots</a></div>
+        </details>
+        <a href="about.html">About Us</a><a href="blogs.html">Blogs</a><a href="careers.html">Careers</a><a href="contact.html">Contact Us</a>
       </nav>
       <div class="mobile-contact">
         <a href="tel:+919876543210"><i class="bi bi-telephone"></i> +91 98765 43210</a>
@@ -189,7 +235,7 @@
   <main>
 
     <!-- ================= PAGE HERO ================= -->
-    <section class="ph ph--projects">
+    <section class="ph ph--about">
       <div class="ph-media">
         <picture>
           <source media="(max-width: 767.98px)" srcset="assets/images/projects-hero-sm.webp" />
@@ -200,12 +246,12 @@
       <div class="container ph-inner">
         <nav class="ph-crumb" aria-label="Breadcrumb"><a href="index.html">Home</a><i aria-hidden="true"></i><span aria-current="page">Projects</span></nav>
         <h1 class="ph-title">
-          <span class="ph-line"><span>Addresses worth</span></span>
-          <span class="ph-line ph-line--indent"><span>coming <em>home</em> to</span></span>
+          <span class="ph-line"><span>Explore our</span></span>
+          <span class="ph-line ph-line--indent"><span>finest <em>projects</em></span></span>
         </h1>
         <div class="ph-foot">
-          <p class="ph-lead">A handpicked collection of RERA-registered residences across Delhi NCR, each verified by our advisory desk and priced direct from the developer.</p>
-          <div class="ph-facts"><span><b>06</b> Residences</span><span><b>04</b> Cities</span></div>
+          <p class="ph-lead">RERA-registered residences across Delhi NCR, each verified by our advisory desk and priced direct from the developer, with zero brokerage.</p>
+          <a href="#residences" class="ph-scroll"><span>Scroll to discover</span><i aria-hidden="true"></i></a>
         </div>
       </div>
       <span class="img-tag">Artistic impression</span>
@@ -216,7 +262,7 @@
       <div class="container">
         <form class="pj-filter" id="pjFilter" role="search" aria-label="Filter residences">
           <div class="pj-f-top">
-            <div class="pj-tabs" role="group" aria-label="Category"><span class="pj-pill" aria-hidden="true"></span><button type="button" class="is-active" data-cat="all" aria-pressed="true">All <b>6</b></button><button type="button" data-cat="residential" aria-pressed="false">Residential <b>6</b></button><button type="button" data-cat="commercial" aria-pressed="false">Commercial <b>0</b></button></div>
+            <div class="pj-tabs" role="group" aria-label="Category"><span class="pj-pill" aria-hidden="true"></span><button type="button" class="is-active" data-cat="all" aria-pressed="true">All <b>6</b></button><button type="button" data-cat="residential" aria-pressed="false">Residential <b>6</b></button><button type="button" data-cat="commercial" aria-pressed="false">Commercial <b>0</b></button><button type="button" data-cat="plots" aria-pressed="false">Plots <b>0</b></button></div>
             <label class="pj-search"><i class="bi bi-search" aria-hidden="true"></i><input type="search" id="pjQuery" placeholder="Search project, sector or city" aria-label="Search residences" autocomplete="off" /></label>
           </div>
           <div class="pj-f-grid">
@@ -236,133 +282,73 @@
           <p class="pj-count reveal-up" aria-live="polite"><b id="pjCount">6</b> <span id="pjCountLabel">residences</span></p>
         </div>
 
-        <div class="pj-list">
-          <article class="pj-row" id="aurelia" data-slug="aurelia" data-city="gurgaon" data-status="under-construction" data-cat="residential" data-type="apartments" data-search="trustify aurelia sector 113, dwarka expressway, gurgaon gurgaon apartments 3 &amp; 4 bhk under construction" data-price="4.2">
-            <button type="button" class="pj-media" data-bs-toggle="modal" data-bs-target="#enquiryModal" data-project="Trustify Aurelia" aria-label="Enquire about Trustify Aurelia">
-              <span class="pj-img"><img src="assets/images/pj-aurelia.webp" alt="Trustify Aurelia: artistic impression" loading="lazy" /></span>
-              <span class="pj-badge">Under Construction</span>
-            </button>
-            <div class="pj-info">
-              <span class="pj-city">Gurgaon <i></i> Apartments</span>
-              <h3 class="pj-name">Trustify Aurelia</h3>
-              <p class="pj-loc"><i class="bi bi-geo-alt" aria-hidden="true"></i>Sector 113, Dwarka Expressway, Gurgaon</p>
-              <p class="pj-desc">Light-filled three and four bedroom residences on Dwarka Expressway, Gurgaon&#x27;s fastest-rising corridor.</p>
-              <dl class="pj-specs">
-                <div><dt>Configuration</dt><dd>3 &amp; 4 BHK</dd></div>
-                <div><dt>Size</dt><dd>2,150+ sq.ft.</dd></div>
-                <div><dt>Starting from</dt><dd>₹4.20 Cr*</dd></div>
-              </dl>
-              <div class="pj-actions">
-                <button type="button" class="btn-accent" data-bs-toggle="modal" data-bs-target="#enquiryModal" data-project="Trustify Aurelia">Enquire Now <i class="bi bi-arrow-up-right"></i></button>
-                <a class="pj-wa" href="https://wa.me/919876543210?text=Hi!%20I&#x27;d%20like%20details%20of%20Trustify%20Aurelia." target="_blank" rel="noopener"><i class="bi bi-whatsapp" aria-hidden="true"></i> WhatsApp</a>
+        <div class="row g-4 project-grid pj-list">
+          <div class="col-md-6 col-lg-4 project-col pj-card" id="aurelia" data-slug="aurelia" data-city="gurgaon" data-status="under-construction" data-cat="residential" data-type="apartments" data-search="trustify aurelia sector 113, dwarka expressway, gurgaon gurgaon apartments 3 &amp; 4 bhk under construction" data-price="4.2">
+            <article class="project-card">
+              <a class="project-img" href="project-aurelia.html"><img src="assets/images/pj-aurelia.webp" alt="Trustify Aurelia: artistic impression" loading="lazy" /><span class="badge-status">Under Construction</span></a>
+              <div class="project-body">
+                <h3><a href="project-aurelia.html">Trustify Aurelia</a></h3>
+                <p class="project-loc"><i class="bi bi-geo-alt"></i> Sector 113, Dwarka Expressway, Gurgaon</p>
+                <ul class="project-specs"><li><i class="bi bi-door-open"></i>3 &amp; 4 BHK</li><li><i class="bi bi-arrows-angle-expand"></i>2,150+ sq.ft.</li></ul>
+                <div class="project-foot"><div><small>Starting from</small><strong>₹4.20 Cr*</strong></div><button class="arrow-btn" data-bs-toggle="modal" data-bs-target="#enquiryModal" data-project="Trustify Aurelia" aria-label="Enquire about Trustify Aurelia"><i class="bi bi-arrow-up-right"></i></button></div>
               </div>
-            </div>
-          </article>
-          <article class="pj-row pj-row--flip" id="the-crest" data-slug="the-crest" data-city="gurgaon" data-status="new-launch" data-cat="residential" data-type="penthouses" data-search="trustify the crest golf course extension road, gurgaon gurgaon penthouses 4 bhk &amp; penthouses new launch" data-price="">
-            <button type="button" class="pj-media" data-bs-toggle="modal" data-bs-target="#enquiryModal" data-project="Trustify The Crest" aria-label="Enquire about Trustify The Crest">
-              <span class="pj-img"><img src="assets/images/pj-the-crest.webp" alt="Trustify The Crest: artistic impression" loading="lazy" /></span>
-              <span class="pj-badge">New Launch</span>
-            </button>
-            <div class="pj-info">
-              <span class="pj-city">Gurgaon <i></i> Penthouses</span>
-              <h3 class="pj-name">Trustify The Crest</h3>
-              <p class="pj-loc"><i class="bi bi-geo-alt" aria-hidden="true"></i>Golf Course Extension Road, Gurgaon</p>
-              <p class="pj-desc">Four bedroom homes and penthouses on Golf Course Extension Road, planned around wide balconies and long views.</p>
-              <dl class="pj-specs">
-                <div><dt>Configuration</dt><dd>4 BHK &amp; Penthouses</dd></div>
-                <div><dt>Size</dt><dd>3,600+ sq.ft.</dd></div>
-                <div><dt>Pricing</dt><dd>On Request</dd></div>
-              </dl>
-              <div class="pj-actions">
-                <button type="button" class="btn-accent" data-bs-toggle="modal" data-bs-target="#enquiryModal" data-project="Trustify The Crest">Enquire Now <i class="bi bi-arrow-up-right"></i></button>
-                <a class="pj-wa" href="https://wa.me/919876543210?text=Hi!%20I&#x27;d%20like%20details%20of%20Trustify%20The%20Crest." target="_blank" rel="noopener"><i class="bi bi-whatsapp" aria-hidden="true"></i> WhatsApp</a>
+            </article>
+          </div>
+          <div class="col-md-6 col-lg-4 project-col pj-card" id="the-crest" data-slug="the-crest" data-city="gurgaon" data-status="new-launch" data-cat="residential" data-type="penthouses" data-search="trustify the crest golf course extension road, gurgaon gurgaon penthouses 4 bhk &amp; penthouses new launch" data-price="">
+            <article class="project-card">
+              <a class="project-img" href="project-the-crest.html"><img src="assets/images/pj-the-crest.webp" alt="Trustify The Crest: artistic impression" loading="lazy" /><span class="badge-status">New Launch</span></a>
+              <div class="project-body">
+                <h3><a href="project-the-crest.html">Trustify The Crest</a></h3>
+                <p class="project-loc"><i class="bi bi-geo-alt"></i> Golf Course Extension Road, Gurgaon</p>
+                <ul class="project-specs"><li><i class="bi bi-door-open"></i>4 BHK &amp; Penthouses</li><li><i class="bi bi-arrows-angle-expand"></i>3,600+ sq.ft.</li></ul>
+                <div class="project-foot"><div><small>Pricing</small><strong>On Request</strong></div><button class="arrow-btn" data-bs-toggle="modal" data-bs-target="#enquiryModal" data-project="Trustify The Crest" aria-label="Enquire about Trustify The Crest"><i class="bi bi-arrow-up-right"></i></button></div>
               </div>
-            </div>
-          </article>
-          <article class="pj-row" id="greens" data-slug="greens" data-city="noida" data-status="under-construction" data-cat="residential" data-type="apartments" data-search="trustify greens sector 150, noida noida apartments 3 &amp; 4 bhk under construction" data-price="2.85">
-            <button type="button" class="pj-media" data-bs-toggle="modal" data-bs-target="#enquiryModal" data-project="Trustify Greens" aria-label="Enquire about Trustify Greens">
-              <span class="pj-img"><img src="assets/images/pj-greens.webp" alt="Trustify Greens: artistic impression" loading="lazy" /></span>
-              <span class="pj-badge">Under Construction</span>
-            </button>
-            <div class="pj-info">
-              <span class="pj-city">Noida <i></i> Apartments</span>
-              <h3 class="pj-name">Trustify Greens</h3>
-              <p class="pj-loc"><i class="bi bi-geo-alt" aria-hidden="true"></i>Sector 150, Noida</p>
-              <p class="pj-desc">Low-density towers set among landscaped greens in Sector 150, one of Noida&#x27;s most open neighbourhoods.</p>
-              <dl class="pj-specs">
-                <div><dt>Configuration</dt><dd>3 &amp; 4 BHK</dd></div>
-                <div><dt>Size</dt><dd>1,950+ sq.ft.</dd></div>
-                <div><dt>Starting from</dt><dd>₹2.85 Cr*</dd></div>
-              </dl>
-              <div class="pj-actions">
-                <button type="button" class="btn-accent" data-bs-toggle="modal" data-bs-target="#enquiryModal" data-project="Trustify Greens">Enquire Now <i class="bi bi-arrow-up-right"></i></button>
-                <a class="pj-wa" href="https://wa.me/919876543210?text=Hi!%20I&#x27;d%20like%20details%20of%20Trustify%20Greens." target="_blank" rel="noopener"><i class="bi bi-whatsapp" aria-hidden="true"></i> WhatsApp</a>
+            </article>
+          </div>
+          <div class="col-md-6 col-lg-4 project-col pj-card" id="greens" data-slug="greens" data-city="noida" data-status="under-construction" data-cat="residential" data-type="apartments" data-search="trustify greens sector 150, noida noida apartments 3 &amp; 4 bhk under construction" data-price="2.85">
+            <article class="project-card">
+              <a class="project-img" href="project-greens.html"><img src="assets/images/pj-greens.webp" alt="Trustify Greens: artistic impression" loading="lazy" /><span class="badge-status">Under Construction</span></a>
+              <div class="project-body">
+                <h3><a href="project-greens.html">Trustify Greens</a></h3>
+                <p class="project-loc"><i class="bi bi-geo-alt"></i> Sector 150, Noida</p>
+                <ul class="project-specs"><li><i class="bi bi-door-open"></i>3 &amp; 4 BHK</li><li><i class="bi bi-arrows-angle-expand"></i>1,950+ sq.ft.</li></ul>
+                <div class="project-foot"><div><small>Starting from</small><strong>₹2.85 Cr*</strong></div><button class="arrow-btn" data-bs-toggle="modal" data-bs-target="#enquiryModal" data-project="Trustify Greens" aria-label="Enquire about Trustify Greens"><i class="bi bi-arrow-up-right"></i></button></div>
               </div>
-            </div>
-          </article>
-          <article class="pj-row pj-row--flip" id="skyline-one" data-slug="skyline-one" data-city="noida" data-status="ready-to-move" data-cat="residential" data-type="apartments" data-search="trustify skyline one noida expressway, noida noida apartments 2, 3 &amp; 4 bhk ready to move" data-price="2.1">
-            <button type="button" class="pj-media" data-bs-toggle="modal" data-bs-target="#enquiryModal" data-project="Trustify Skyline One" aria-label="Enquire about Trustify Skyline One">
-              <span class="pj-img"><img src="assets/images/pj-skyline-one.webp" alt="Trustify Skyline One: artistic impression" loading="lazy" /></span>
-              <span class="pj-badge">Ready to Move</span>
-            </button>
-            <div class="pj-info">
-              <span class="pj-city">Noida <i></i> Apartments</span>
-              <h3 class="pj-name">Trustify Skyline One</h3>
-              <p class="pj-loc"><i class="bi bi-geo-alt" aria-hidden="true"></i>Noida Expressway, Noida</p>
-              <p class="pj-desc">Ready homes on the Noida Expressway with two to four bedrooms, for families who want to move in now.</p>
-              <dl class="pj-specs">
-                <div><dt>Configuration</dt><dd>2, 3 &amp; 4 BHK</dd></div>
-                <div><dt>Size</dt><dd>1,350+ sq.ft.</dd></div>
-                <div><dt>Starting from</dt><dd>₹2.10 Cr*</dd></div>
-              </dl>
-              <div class="pj-actions">
-                <button type="button" class="btn-accent" data-bs-toggle="modal" data-bs-target="#enquiryModal" data-project="Trustify Skyline One">Enquire Now <i class="bi bi-arrow-up-right"></i></button>
-                <a class="pj-wa" href="https://wa.me/919876543210?text=Hi!%20I&#x27;d%20like%20details%20of%20Trustify%20Skyline%20One." target="_blank" rel="noopener"><i class="bi bi-whatsapp" aria-hidden="true"></i> WhatsApp</a>
+            </article>
+          </div>
+          <div class="col-md-6 col-lg-4 project-col pj-card" id="skyline-one" data-slug="skyline-one" data-city="noida" data-status="ready-to-move" data-cat="residential" data-type="apartments" data-search="trustify skyline one noida expressway, noida noida apartments 2, 3 &amp; 4 bhk ready to move" data-price="2.1">
+            <article class="project-card">
+              <a class="project-img" href="project-skyline-one.html"><img src="assets/images/pj-skyline-one.webp" alt="Trustify Skyline One: artistic impression" loading="lazy" /><span class="badge-status badge-ready">Ready to Move</span></a>
+              <div class="project-body">
+                <h3><a href="project-skyline-one.html">Trustify Skyline One</a></h3>
+                <p class="project-loc"><i class="bi bi-geo-alt"></i> Noida Expressway, Noida</p>
+                <ul class="project-specs"><li><i class="bi bi-door-open"></i>2, 3 &amp; 4 BHK</li><li><i class="bi bi-arrows-angle-expand"></i>1,350+ sq.ft.</li></ul>
+                <div class="project-foot"><div><small>Starting from</small><strong>₹2.10 Cr*</strong></div><button class="arrow-btn" data-bs-toggle="modal" data-bs-target="#enquiryModal" data-project="Trustify Skyline One" aria-label="Enquire about Trustify Skyline One"><i class="bi bi-arrow-up-right"></i></button></div>
               </div>
-            </div>
-          </article>
-          <article class="pj-row" id="elysian" data-slug="elysian" data-city="greater-noida" data-status="new-launch" data-cat="residential" data-type="apartments" data-search="trustify elysian greater noida west greater noida apartments 3 bhk + study new launch" data-price="1.65">
-            <button type="button" class="pj-media" data-bs-toggle="modal" data-bs-target="#enquiryModal" data-project="Trustify Elysian" aria-label="Enquire about Trustify Elysian">
-              <span class="pj-img"><img src="assets/images/pj-elysian.webp" alt="Trustify Elysian: artistic impression" loading="lazy" /></span>
-              <span class="pj-badge">New Launch</span>
-            </button>
-            <div class="pj-info">
-              <span class="pj-city">Greater Noida <i></i> Apartments</span>
-              <h3 class="pj-name">Trustify Elysian</h3>
-              <p class="pj-loc"><i class="bi bi-geo-alt" aria-hidden="true"></i>Greater Noida West</p>
-              <p class="pj-desc">Three bedroom residences with a study in Greater Noida West: a calm address at an accessible price.</p>
-              <dl class="pj-specs">
-                <div><dt>Configuration</dt><dd>3 BHK + Study</dd></div>
-                <div><dt>Size</dt><dd>1,650+ sq.ft.</dd></div>
-                <div><dt>Starting from</dt><dd>₹1.65 Cr*</dd></div>
-              </dl>
-              <div class="pj-actions">
-                <button type="button" class="btn-accent" data-bs-toggle="modal" data-bs-target="#enquiryModal" data-project="Trustify Elysian">Enquire Now <i class="bi bi-arrow-up-right"></i></button>
-                <a class="pj-wa" href="https://wa.me/919876543210?text=Hi!%20I&#x27;d%20like%20details%20of%20Trustify%20Elysian." target="_blank" rel="noopener"><i class="bi bi-whatsapp" aria-hidden="true"></i> WhatsApp</a>
+            </article>
+          </div>
+          <div class="col-md-6 col-lg-4 project-col pj-card" id="elysian" data-slug="elysian" data-city="greater-noida" data-status="new-launch" data-cat="residential" data-type="apartments" data-search="trustify elysian greater noida west greater noida apartments 3 bhk + study new launch" data-price="1.65">
+            <article class="project-card">
+              <a class="project-img" href="project-elysian.html"><img src="assets/images/pj-elysian.webp" alt="Trustify Elysian: artistic impression" loading="lazy" /><span class="badge-status">New Launch</span></a>
+              <div class="project-body">
+                <h3><a href="project-elysian.html">Trustify Elysian</a></h3>
+                <p class="project-loc"><i class="bi bi-geo-alt"></i> Greater Noida West</p>
+                <ul class="project-specs"><li><i class="bi bi-door-open"></i>3 BHK + Study</li><li><i class="bi bi-arrows-angle-expand"></i>1,650+ sq.ft.</li></ul>
+                <div class="project-foot"><div><small>Starting from</small><strong>₹1.65 Cr*</strong></div><button class="arrow-btn" data-bs-toggle="modal" data-bs-target="#enquiryModal" data-project="Trustify Elysian" aria-label="Enquire about Trustify Elysian"><i class="bi bi-arrow-up-right"></i></button></div>
               </div>
-            </div>
-          </article>
-          <article class="pj-row pj-row--flip" id="regalia" data-slug="regalia" data-city="delhi" data-status="nearing-possession" data-cat="residential" data-type="residences" data-search="trustify regalia dwarka, new delhi delhi residences 4 bhk residences nearing possession" data-price="6.5">
-            <button type="button" class="pj-media" data-bs-toggle="modal" data-bs-target="#enquiryModal" data-project="Trustify Regalia" aria-label="Enquire about Trustify Regalia">
-              <span class="pj-img"><img src="assets/images/pj-regalia.webp" alt="Trustify Regalia: artistic impression" loading="lazy" /></span>
-              <span class="pj-badge">Nearing Possession</span>
-            </button>
-            <div class="pj-info">
-              <span class="pj-city">Delhi <i></i> Residences</span>
-              <h3 class="pj-name">Trustify Regalia</h3>
-              <p class="pj-loc"><i class="bi bi-geo-alt" aria-hidden="true"></i>Dwarka, New Delhi</p>
-              <p class="pj-desc">Spacious four bedroom residences in Dwarka, New Delhi, with possession on the horizon.</p>
-              <dl class="pj-specs">
-                <div><dt>Configuration</dt><dd>4 BHK Residences</dd></div>
-                <div><dt>Size</dt><dd>3,000+ sq.ft.</dd></div>
-                <div><dt>Starting from</dt><dd>₹6.50 Cr*</dd></div>
-              </dl>
-              <div class="pj-actions">
-                <button type="button" class="btn-accent" data-bs-toggle="modal" data-bs-target="#enquiryModal" data-project="Trustify Regalia">Enquire Now <i class="bi bi-arrow-up-right"></i></button>
-                <a class="pj-wa" href="https://wa.me/919876543210?text=Hi!%20I&#x27;d%20like%20details%20of%20Trustify%20Regalia." target="_blank" rel="noopener"><i class="bi bi-whatsapp" aria-hidden="true"></i> WhatsApp</a>
+            </article>
+          </div>
+          <div class="col-md-6 col-lg-4 project-col pj-card" id="regalia" data-slug="regalia" data-city="delhi" data-status="nearing-possession" data-cat="residential" data-type="residences" data-search="trustify regalia dwarka, new delhi delhi residences 4 bhk residences nearing possession" data-price="6.5">
+            <article class="project-card">
+              <a class="project-img" href="project-regalia.html"><img src="assets/images/pj-regalia.webp" alt="Trustify Regalia: artistic impression" loading="lazy" /><span class="badge-status">Nearing Possession</span></a>
+              <div class="project-body">
+                <h3><a href="project-regalia.html">Trustify Regalia</a></h3>
+                <p class="project-loc"><i class="bi bi-geo-alt"></i> Dwarka, New Delhi</p>
+                <ul class="project-specs"><li><i class="bi bi-door-open"></i>4 BHK Residences</li><li><i class="bi bi-arrows-angle-expand"></i>3,000+ sq.ft.</li></ul>
+                <div class="project-foot"><div><small>Starting from</small><strong>₹6.50 Cr*</strong></div><button class="arrow-btn" data-bs-toggle="modal" data-bs-target="#enquiryModal" data-project="Trustify Regalia" aria-label="Enquire about Trustify Regalia"><i class="bi bi-arrow-up-right"></i></button></div>
               </div>
-            </div>
-          </article>
+            </article>
+          </div>
         </div>
 
         <nav class="pj-pages" id="pjPages" aria-label="Residence pages" hidden></nav>
@@ -409,11 +395,11 @@
         </div>
         <div class="col-6 col-md-4 col-lg-2">
           <h4>Quick Links</h4>
-          <ul class="footer-links"><li><a href="index.html">Home</a></li><li><a href="about.html">About Us</a></li><li><a href="projects.html">Projects</a></li><li><a href="index.html#insights">Blogs</a></li><li><a href="contact.html">Contact Us</a></li></ul>
+          <ul class="footer-links"><li><a href="index.html">Home</a></li><li><a href="about.html">About Us</a></li><li><a href="projects.html">Projects</a></li><li><a href="blogs.html">Blogs</a></li><li><a href="careers.html">Careers</a></li><li><a href="contact.html">Contact Us</a></li></ul>
         </div>
         <div class="col-6 col-md-4 col-lg-3">
           <h4>Our Residences</h4>
-          <ul class="footer-links"><li><a href="projects.html?city=gurgaon">Projects in Gurgaon</a></li><li><a href="projects.html?city=noida">Projects in Noida</a></li><li><a href="projects.html?city=greater-noida">Greater Noida</a></li><li><a href="projects.html?city=delhi">Delhi</a></li><li><a href="#">EMI Calculator</a></li><li><a href="contact.html?topic=nri">NRI Corner</a></li></ul>
+          <ul class="footer-links"><li><a href="projects.html?city=gurgaon">Projects in Gurgaon</a></li><li><a href="projects.html?city=noida">Projects in Noida</a></li><li><a href="projects.html?city=greater-noida">Greater Noida</a></li><li><a href="projects.html?city=delhi">Delhi</a></li><li><a href="locations.html">All Locations</a></li><li><a href="#">EMI Calculator</a></li><li><a href="contact.html?topic=nri">NRI Corner</a></li></ul>
         </div>
         <div class="col-md-4 col-lg-3">
           <h4>Contact Us</h4>
@@ -425,8 +411,8 @@
         </div>
       </div>
       <div class="footer-bottom">
-        <span>© 2026 Trustify Developers. All rights reserved. RERA Reg. No.: XXXX/2026/0000</span>
-        <div><a href="#">Privacy Policy</a><a href="#">Terms &amp; Conditions</a><a href="#">Disclaimer</a></div>
+        <span>© 2026 Trustify Developers. All rights reserved. RERA Reg. No.: XXXX/2026/0000<i class="footer-sep" aria-hidden="true">|</i>Developed by <a href="https://aajneeti.social" target="_blank" rel="noopener" class="footer-credit">AAJneeti Connect Limited</a></span>
+        <div><a href="#">Privacy Policy</a><a href="#">Terms &amp; Conditions</a></div>
       </div>
       <p class="footer-disclaimer">Disclaimer: The content on this website is for information only and does not constitute an offer or contract. Prices, plans and specifications are subject to change without notice. Images are artistic impressions or representative stock images. Please verify project details on the HARERA / UP RERA portals before purchase.</p>
     </div>
@@ -434,7 +420,7 @@
 
   <!-- Floating actions -->
   <a href="https://wa.me/919876543210?text=Hi!%20I%20need%20help%20choosing%20a%20Trustify%20home." target="_blank" rel="noopener" class="float-wa" aria-label="Chat on WhatsApp"><i class="bi bi-whatsapp"></i></a>
-  <button class="float-enquire d-none d-md-inline-flex" data-bs-toggle="modal" data-bs-target="#enquiryModal">Enquire Now</button>
+  <a href="tel:+919876543210" class="float-call" aria-label="Call us on +91 98765 43210"><i class="bi bi-telephone-fill" aria-hidden="true"></i></a>
 
   <!-- ================= ENQUIRY MODAL ================= -->
   <div class="modal fade" id="enquiryModal" tabindex="-1" aria-labelledby="enquiryTitle" aria-hidden="true" data-lenis-prevent>

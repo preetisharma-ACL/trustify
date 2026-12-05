@@ -177,58 +177,20 @@
     $$('section, footer').forEach((s) => io.observe(s));
   }
 
-  /* ---------- Hero banner slides (Radhey-Skye style content) ---------- */
+  /* ---------- Hero backdrop: two photos cross-fade ---------- */
   const heroSlider = (() => {
-    const slides = $$('.hero-slide');
     const bgs = $$('.hero-bg');
-    const dots = $$('.hero-dots button');
-    const DURATION = 7;
     let index = 0;
-    let progress = null;
-    const parts = (s) => ({
-      project: $('.hs-project', s), lines: $$('.hs-project i', s), script: $('.hs-script', s),
-      words: [$('.hs-kicker', s), $('.hs-big', s)], price: $('.hs-price', s), value: $('.hs-price-value', s),
-      box: $('.hs-box', s), boxTop: $('.hs-box-top', s),
-    });
-    const animateIn = (s) => {
-      if (reduceMotion) return;
-      const p = parts(s);
-      const tl = gsap.timeline({ defaults: { ease: 'expo.out' } });
-      tl.fromTo(p.lines, { scaleX: 0 }, { scaleX: 1, duration: 1, stagger: 0.1 }, 0)
-        .fromTo(p.project, { opacity: 0, letterSpacing: '.6em' }, { opacity: 1, letterSpacing: '.34em', duration: 1.2 }, 0)
-        .fromTo(p.script, { clipPath: 'inset(-20% 100% -20% 0%)', opacity: 1 }, { clipPath: 'inset(-20% 0% -20% 0%)', duration: 1.6, ease: 'power2.inOut' }, 0.15)
-        .fromTo(p.words, { yPercent: 60, opacity: 0 }, { yPercent: 0, opacity: 1, duration: 1.1, stagger: 0.12 }, 0.35)
-        .fromTo(p.price, { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: 1 }, 0.6)
-        .fromTo(p.value, { backgroundPosition: '100% 50%' }, { backgroundPosition: '0% 50%', duration: 2.2, ease: 'power2.out' }, 0.7)
-        .fromTo(p.box, { clipPath: 'inset(0% 50% 0% 50%)', opacity: 1 }, { clipPath: 'inset(-10% -2% -10% -2%)', duration: 1.2, ease: 'power3.inOut' }, 0.8)
-        .fromTo(p.boxTop, { scale: 0.85, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.8 }, 1.1);
-    };
-    const runProgress = () => {
-      if (progress) progress.kill();
-      dots.forEach((d) => gsap.set($('i', d), { scaleX: 0 }));
-      if (reduceMotion) return;
-      progress = gsap.to($('i', dots[index]), { scaleX: 1, duration: DURATION, ease: 'none', onComplete: () => show((index + 1) % slides.length) });
-    };
-    const show = (n) => {
-      if (n === index) { runProgress(); return; }
-      const prev = slides[index];
-      const next = slides[n];
-      index = n;
-      dots.forEach((d, k) => { d.classList.toggle('is-active', k === n); d.setAttribute('aria-selected', k === n); });
-      bgs.forEach((b, k) => b.classList.toggle('is-active', k === n));
-      next.setAttribute('aria-hidden', 'false');
-      prev.setAttribute('aria-hidden', 'true');
-      if (reduceMotion) {
-        prev.classList.remove('is-active'); next.classList.add('is-active'); return;
-      }
-      gsap.to(prev, { opacity: 0, y: -24, duration: 0.6, ease: 'power2.in', onComplete: () => { prev.classList.remove('is-active'); gsap.set(prev, { clearProps: 'opacity,transform' }); } });
-      gsap.delayedCall(0.45, () => { next.classList.add('is-active'); gsap.set(next, { opacity: 1, y: 0 }); animateIn(next); });
-      runProgress();
-    };
-    dots.forEach((d, k) => d.addEventListener('click', () => show(k)));
+    let timer = null;
     return {
-      // the first slide is already on screen as the page opens; later slides animate in
-      start: () => { if (slides.length) runProgress(); },
+      start: () => {
+        if (bgs.length < 2 || timer) return;
+        timer = setInterval(() => {
+          bgs[index].classList.remove('is-active');
+          index = (index + 1) % bgs.length;
+          bgs[index].classList.add('is-active');
+        }, 7000);
+      },
     };
   })();
 
@@ -239,9 +201,8 @@
     const scene = $('.hero-scene');
     // Scroll: frame shrinks into a rounded card while the scene zooms
     const tl = gsap.timeline({ scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: true } });
-    tl.fromTo('.hero-media', { clipPath: 'inset(0% 0% 0% 0% round 0px)' }, { clipPath: 'inset(8% 4% 0% 4% round 36px)', ease: 'none' }, 0)
-      .fromTo(scene, { scale: 1.02, yPercent: 0 }, { scale: 1.2, yPercent: 8, ease: 'none' }, 0)
-      .to('.hero-slides-wrap', { yPercent: -18, opacity: 0, ease: 'none' }, 0);
+    tl.fromTo(scene, { scale: 1.02, yPercent: 0 }, { scale: 1.2, yPercent: 8, ease: 'none' }, 0)
+      .to('.hx-inner', { yPercent: -14, opacity: 0, ease: 'none' }, 0);
   }
 
   /* ---------- Header search ----------
@@ -576,7 +537,7 @@
   }
 
   function initAbout() {
-    if (reduceMotion) return;
+    if (reduceMotion || !$('.about')) return;
     const head = $('.about-head');
     // emblem: mark draws itself, wordmark letter-spacing settles
     const paths = $$('.about-mark path');
@@ -835,4 +796,201 @@
   ready();
 
   window.addEventListener('load', () => ScrollTrigger.refresh());
+  // lazy images arriving later can shift the page: re-measure the pinned sections once they settle
+  let refreshTimer;
+  document.addEventListener('load', (e) => {
+    if (e.target.tagName !== 'IMG') return;
+    clearTimeout(refreshTimer);
+    refreshTimer = setTimeout(() => ScrollTrigger.refresh(), 250);
+  }, true);
+})();
+
+/* =========================================================
+   FX: swaying fronds, drifting leaves, tinted background shapes
+   (home + project details). Decorative only: aria-hidden, no pointer events.
+   ========================================================= */
+(() => {
+  const T = window.Trustify;
+  if (!T || typeof gsap === 'undefined') return;
+  const page = document.body.dataset.page;
+  const isProject = page === 'project';
+  if (!isProject) return; // leaves + shapes live on the project details pages only
+
+  const RM = T.reduceMotion;
+  const SRC = 'assets/images/fx/';
+  const mobile = window.matchMedia('(max-width: 767px)').matches;
+  const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  const rnd = gsap.utils.random;
+
+  function layerIn(host, cls) {
+    if (!host) return null;
+    if (getComputedStyle(host).position === 'static') host.style.position = 'relative';
+    host.classList.add('fx-host');
+    const l = document.createElement('div');
+    l.className = 'fx-layer ' + (cls || '');
+    l.setAttribute('aria-hidden', 'true');
+    host.appendChild(l);
+    return l;
+  }
+
+  /* --- swaying frond: outer (scroll) > par (entrance + mouse) > img (CSS sway) --- */
+  const fronds = [];
+  function frond(layer, o) {
+    if (!layer) return;
+    const el = document.createElement('div');
+    el.className = 'fx-frond' + (o.dark ? ' is-dark' : '');
+    el.style.cssText = (mobile && o.pm ? o.pm : o.pos) + ';width:' + (mobile ? o.wm || o.w : o.w) + ';--rot:' + (o.rot || 0) + 'deg;--flip:' + (o.flip ? -1 : 1) + ';--sway:' + (o.sway || 3) + 'deg;--d:' + (o.d || 6) + 's;--o:' + (o.origin || '8% 92%');
+    el.innerHTML = '<div class="fx-par"><div class="fx-rot"><img src="' + SRC + (o.img || 'leaf-frond') + '.webp" alt="" loading="lazy" decoding="async"></div></div>';
+    layer.appendChild(el);
+    fronds.push({ el, par: el.firstChild, depth: o.depth || 1, host: layer.parentElement, lift: o.lift == null ? 60 : o.lift });
+  }
+
+  /* --- background shape: outer (scroll) > img (reveal + drift) --- */
+  const shapes = [];
+  function shape(layer, o) {
+    if (!layer) return;
+    const el = document.createElement('div');
+    el.className = 'fx-shape fx-' + o.img.split('-')[0] + (o.flip ? ' is-flip' : '');
+    el.style.cssText = o.pos + ';width:' + o.w + ';--op:' + o.op + ';--d:' + (o.d || 18) + 's';
+    el.innerHTML = '<div class="fx-flip"><img src="' + SRC + o.img + '.webp" alt="" loading="lazy" decoding="async"></div>';
+    layer.appendChild(el);
+    shapes.push({ el, img: el.querySelector('img'), host: layer.parentElement });
+  }
+
+  /* --- drifting leaves in a hero --- */
+  function fallingLeaves(layer, count, fromLeft, stopped) {
+    if (!layer || RM) return;
+    const live = new Set();
+    let on = true;
+    const imgs = ['leaf-palm', 'leaf-palm', 'leaf-frond'];
+    const fly = (leaf, inner, first) => {
+      if (stopped && stopped()) { leaf.remove(); return; } // no new leaves once the run is over
+      const W = layer.clientWidth, H = layer.clientHeight;
+      const left = !!(fromLeft && fromLeft());
+      const size = rnd(mobile ? 22 : 28, mobile ? 52 : 78);
+      const near = size > (mobile ? 42 : 62);
+      const dur = rnd(11, 19) * (near ? 0.75 : 1);
+      gsap.set(leaf, {
+        // spawn in the top corner (right by default, left when fromLeft() says so) and drift across
+        width: size, x: (left ? rnd(-0.06, 0.3) : rnd(0.62, 1.02)) * W, y: rnd(-size * 1.6, H * 0.06),
+        rotation: rnd(0, 360), opacity: 0, filter: near ? 'blur(1.2px)' : (size < 36 ? 'blur(.6px)' : 'none'),
+      });
+      const tl = gsap.timeline({ onComplete: () => { live.delete(tl); fly(leaf, inner, false); } });
+      tl.to(leaf, { opacity: near ? 0.95 : rnd(0.6, 0.85), duration: 1.6, ease: 'sine.out' }, 0)
+        .to(leaf, { y: H + size * 2, duration: dur, ease: 'none' }, 0)
+        .to(leaf, { x: (left ? '+=' : '-=') + rnd(0.3, 0.65) * W, duration: dur, ease: 'sine.inOut' }, 0)
+        .to(leaf, { rotation: '+=' + rnd(-300, 300), duration: dur, ease: 'none' }, 0);
+      if (!on) tl.pause();
+      live.add(tl);
+    };
+    for (let i = 0; i < count; i++) {
+      const leaf = document.createElement('div');
+      leaf.className = 'fx-fall';
+      const img = imgs[i % imgs.length];
+      leaf.innerHTML = '<img src="' + SRC + img + '.webp" alt="" decoding="async">';
+      layer.appendChild(leaf);
+      const inner = leaf.firstChild;
+      // 3D flutter, independent of the fall
+      gsap.fromTo(inner, { rotationY: -55, rotationX: 10 }, { rotationY: 55, rotationX: -10, duration: rnd(1.6, 3), ease: 'sine.inOut', repeat: -1, yoyo: true });
+      gsap.delayedCall(1.2 + i * rnd(1.4, 2.4), () => fly(leaf, inner, false));
+    }
+    // pause the fall while the hero is off screen
+    new IntersectionObserver(([e]) => {
+      on = e.isIntersecting;
+      live.forEach((tl) => (on ? tl.resume() : tl.pause()));
+    }).observe(layer.parentElement);
+  }
+
+  /* ================= placements ================= */
+  if (isProject) {
+    const hero = document.querySelector('.px-hero');
+    const hl = layerIn(hero, 'fx-layer--pxhero');
+    fallingLeaves(hl, mobile ? 3 : 4);
+
+    const q = (s) => layerIn(document.querySelector(s));
+    const L = {
+      about: q('.px-about'), pricing: q('.px-pricing'), amen: q('.px-amen-sec'), feat: q('.px-feat-sec'),
+      plans: q('.px-plans-sec'), loc: q('.px-loc-sec'), gal: q('.px-gal-sec'), dev: q('.px-dev-sec'),
+    };
+    // tinted to the palette: forest ink on light sections, sand ink on dark ones
+    // network shape (shapes4): sections that had none, plus the dark location band
+    shape(q('.px-hl-sec'), { img: 'net-forest', pos: 'right:-4%;top:6%', w: 'min(52vw,700px)', op: 0.16 });
+    shape(q('.pd-more'), { img: 'net-forest', pos: 'left:-6%;top:-4%', w: 'min(50vw,660px)', op: 0.14, flip: true });
+    shape(L.loc, { img: 'net-sand', pos: 'left:-10%;top:-10%', w: 'min(46vw,620px)', op: 0.14, flip: true });
+    // overview: the price-list facade lines, mirrored on both sides (forest ink on the light band)
+    shape(L.about, { img: 'lines-forest', pos: 'right:-8%;top:-10%', w: 'min(44vw,600px)', op: 0.1 });
+    shape(L.about, { img: 'lines-forest', pos: 'left:-8%;top:-10%', w: 'min(44vw,600px)', op: 0.1, flip: true });
+    shape(L.pricing, { img: 'lines-sand', pos: 'right:-6%;top:-8%', w: 'min(50vw,680px)', op: 0.1 });
+    shape(L.amen, { img: 'dots-forest', pos: 'left:-3%;top:4%', w: 'min(36vw,440px)', op: 0.16 });
+    shape(L.feat, { img: 'lines-sand', pos: 'right:-6%;top:-8%', w: 'min(50vw,680px)', op: 0.09 });
+    shape(L.plans, { img: 'dots-forest', pos: 'right:-2%;bottom:2%', w: 'min(32vw,400px)', op: 0.14, flip: true });
+    shape(L.loc, { img: 'dots-sand', pos: 'right:-3%;top:6%', w: 'min(34vw,420px)', op: 0.2 });
+    shape(L.gal, { img: 'wave-forest', pos: 'left:-12%;bottom:0', w: 'min(64vw,820px)', op: 0.07, flip: true });
+    shape(L.dev, { img: 'lines-forest', pos: 'left:-6%;bottom:-6%', w: 'min(44vw,580px)', op: 0.06, flip: true });
+
+  }
+
+  /* ================= motion ================= */
+  if (RM) return;
+  const hasST = typeof ScrollTrigger !== 'undefined';
+
+  fronds.forEach((f) => {
+    // grow in from the stem when the section arrives
+    gsap.from(f.par, {
+      scale: 0.55, rotation: -18, opacity: 0, transformOrigin: '50% 50%',
+      duration: 2, ease: 'expo.out', delay: f.host.matches('.hero, .px-hero') ? 0.6 : 0,
+      scrollTrigger: hasST && !f.host.matches('.hero, .px-hero') ? { trigger: f.host, start: 'top 80%', once: true } : undefined,
+    });
+    if (hasST) {
+      gsap.fromTo(f.el, { y: f.lift * 0.6 }, {
+        y: -f.lift * 0.8, rotation: 5, ease: 'none',
+        scrollTrigger: { trigger: f.host, start: 'top bottom', end: 'bottom top', scrub: 1.2 },
+      });
+    }
+  });
+
+  shapes.forEach((s) => {
+    // ink sweeps in, then the shape keeps a slow breathing drift (CSS)
+    gsap.fromTo(s.img, { clipPath: 'inset(0 100% 0 0)', opacity: 0, scale: 1.08 }, {
+      clipPath: 'inset(0 0% 0 0)', opacity: 1, scale: 1, duration: 2.4, ease: 'power3.inOut',
+      scrollTrigger: hasST ? { trigger: s.host, start: 'top 78%', once: true } : undefined,
+      onComplete: () => { gsap.set(s.img, { clearProps: 'transform' }); s.img.classList.add('is-in'); },
+    });
+    if (hasST) {
+      gsap.fromTo(s.el, { y: 70, xPercent: -3 }, {
+        y: -70, xPercent: 3, ease: 'none',
+        scrollTrigger: { trigger: s.host, start: 'top bottom', end: 'bottom top', scrub: 1.5 },
+      });
+    }
+  });
+
+  // mouse parallax on the hero fronds
+  if (finePointer) {
+    const heroF = fronds.filter((f) => f.host.matches('.hero, .px-hero'));
+    const qs = heroF.map((f) => ({ x: gsap.quickTo(f.par, 'x', { duration: 1.4, ease: 'power3.out' }), y: gsap.quickTo(f.par, 'y', { duration: 1.4, ease: 'power3.out' }), d: f.depth }));
+    const hero = heroF[0] && heroF[0].host;
+    if (hero) hero.addEventListener('pointermove', (e) => {
+      const r = hero.getBoundingClientRect();
+      const nx = (e.clientX - r.left) / r.width - 0.5, ny = (e.clientY - r.top) / r.height - 0.5;
+      qs.forEach((q) => { q.x(-nx * 34 * q.d); q.y(-ny * 24 * q.d); });
+    });
+  }
+
+  /* --- project page: hero intro + image curtain reveals --- */
+  if (isProject) {
+    const inner = document.querySelectorAll('.px-hero-inner > *');
+    gsap.from(inner, { y: 34, opacity: 0, duration: 1.3, ease: 'power3.out', stagger: 0.09, delay: 0.25, clearProps: 'transform,opacity' });
+    const media = document.querySelector('.px-hero-media');
+    if (media) gsap.fromTo(media, { clipPath: 'inset(0 0 0 100%)' }, { clipPath: 'inset(0 0 0 0%)', duration: 1.6, ease: 'expo.inOut', clearProps: 'clipPath' });
+    if (hasST) {
+      document.querySelectorAll('.px-hl-img, .px-slider, .px-map').forEach((el) => {
+        gsap.fromTo(el, { clipPath: 'inset(12% 12% 12% 12%)' }, {
+          clipPath: 'inset(0% 0% 0% 0%)', duration: 1.6, ease: 'expo.out', clearProps: 'clipPath',
+          scrollTrigger: { trigger: el, start: 'top 82%', once: true },
+        });
+      });
+    }
+  }
+
+  if (hasST) window.addEventListener('load', () => ScrollTrigger.refresh());
 })();

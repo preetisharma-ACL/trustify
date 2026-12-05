@@ -36,8 +36,12 @@
           <div class="nav-item has-mega">
             <button type="button" class="nav-trigger" aria-expanded="false" aria-controls="megaDevelopers" data-spy="#partners">Developers <i class="bi bi-chevron-down" aria-hidden="true"></i></button>
           </div>
-          <a href="projects.html">Projects</a>
+          <div class="nav-item has-mega">
+            <button type="button" class="nav-trigger" aria-expanded="false" aria-controls="megaProjects" data-spy="#projects">Projects <i class="bi bi-chevron-down" aria-hidden="true"></i></button>
+          </div>
           <a href="about.html">About Us</a>
+          <a href="blogs.html">Blogs</a>
+          <a href="careers.html">Careers</a>
           <a href="contact.html" class="active" aria-current="page">Contact Us</a>
         </nav>
         <button type="button" class="nav-search" data-search-open aria-label="Search projects, locations or developers" aria-expanded="false" aria-controls="headerSearch"><i class="bi bi-search"></i></button>
@@ -66,6 +70,7 @@
               <button type="button" class="mega-city" data-city-tab="noida" aria-pressed="false"><span class="mega-city-name">Noida</span><small>Planned, green, connected</small></button>
               <button type="button" class="mega-city" data-city-tab="greater-noida" aria-pressed="false"><span class="mega-city-name">Greater Noida</span><small>Wide boulevards, new launches</small></button>
               <button type="button" class="mega-city" data-city-tab="delhi" aria-pressed="false"><span class="mega-city-name">Delhi</span><small>The capital's addresses</small></button>
+              <a href="locations.html" class="mega-all mega-all--loc">Explore all locations</a>
           </div>
           <div class="mega-sets">
               <div class="mega-set is-active" data-city-set="gurgaon">
@@ -157,6 +162,43 @@
         </div>
       </div>
     </div>
+    <!-- Mega menu: Projects -->
+    <div class="mega mega--proj" id="megaProjects" role="region" aria-label="Projects">
+      <div class="mega-card">
+        <div class="mega-grid">
+          <div class="mega-intro">
+            <span class="mega-label">Browse projects</span>
+            <h4>Every listing, <em>verified first.</em></h4>
+            <p>RERA-registered homes, commercial spaces and plots across Delhi NCR, priced direct from the developer.</p>
+            <a href="projects.html" class="mega-all">All projects (06)</a>
+          </div>
+          <div class="mega-cats">
+              <a href="property-type.html?type=residential" class="mega-cat"><span class="mega-cat-img"><img src="assets/images/img-2-lg.webp" alt="" style="object-position:32% 50%" loading="lazy" /><b>06 projects</b></span><span class="mega-cat-name">Residential</span><small>Apartments, penthouses and residences</small></a>
+              <a href="property-type.html?type=commercial" class="mega-cat"><span class="mega-cat-img"><img src="assets/images/image.webp" alt="" style="object-position:50% 50%" loading="lazy" /><b>00 projects</b></span><span class="mega-cat-name">Commercial</span><small>Shops, offices and retail</small></a>
+              <a href="property-type.html?type=plots" class="mega-cat"><span class="mega-cat-img"><img src="assets/images/cta.webp" alt="" style="object-position:50% 50%" loading="lazy" /><b>00 projects</b></span><span class="mega-cat-name">Plots</span><small>Land to build on</small></a>
+          </div>
+          <div class="mega-now">
+            <span class="mega-label">Now selling</span>
+            <ul class="mega-proj-list">
+                <li><a href="project-aurelia.html"><span>Aurelia</span><small>Gurgaon</small></a></li>
+                <li><a href="project-the-crest.html"><span>The Crest</span><small>Gurgaon</small></a></li>
+                <li><a href="project-greens.html"><span>Greens</span><small>Noida</small></a></li>
+                <li><a href="project-skyline-one.html"><span>Skyline One</span><small>Noida</small></a></li>
+                <li><a href="project-elysian.html"><span>Elysian</span><small>Greater Noida</small></a></li>
+                <li><a href="project-regalia.html"><span>Regalia</span><small>Delhi</small></a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="mega-foot">
+          <span class="mega-label">Popular</span>
+          <a href="projects.html?status=ready-to-move">Ready to Move</a>
+          <a href="projects.html?status=new-launch">New Launches</a>
+          <a href="projects.html?status=under-construction">Under Construction</a>
+          <a href="projects.html?budget=under-2">Under ₹2 Cr</a>
+          <a href="projects.html?budget=5-plus">₹5 Cr +</a>
+        </div>
+      </div>
+    </div>
   </header>
   <div class="mega-scrim" aria-hidden="true"></div>
 
@@ -170,13 +212,17 @@
       <nav class="mobile-links">
         <details class="m-acc">
           <summary>Locations <i class="bi bi-plus-lg" aria-hidden="true"></i></summary>
-          <div class="m-acc-body m-list"><a href="projects.html?city=gurgaon">Gurgaon</a><a href="projects.html?city=noida">Noida</a><a href="projects.html?city=greater-noida">Greater Noida</a><a href="projects.html?city=delhi">Delhi</a></div>
+          <div class="m-acc-body m-list"><a href="locations.html">All Locations</a><a href="projects.html?city=gurgaon">Gurgaon</a><a href="projects.html?city=noida">Noida</a><a href="projects.html?city=greater-noida">Greater Noida</a><a href="projects.html?city=delhi">Delhi</a></div>
         </details>
         <details class="m-acc">
           <summary>Developers <i class="bi bi-plus-lg" aria-hidden="true"></i></summary>
           <div class="m-acc-body m-list"><button type="button" data-bs-toggle="modal" data-bs-target="#enquiryModal" data-project="DLF Projects">DLF</button><button type="button" data-bs-toggle="modal" data-bs-target="#enquiryModal" data-project="M3M India Projects">M3M India</button><button type="button" data-bs-toggle="modal" data-bs-target="#enquiryModal" data-project="Godrej Properties Projects">Godrej Properties</button><button type="button" data-bs-toggle="modal" data-bs-target="#enquiryModal" data-project="Sobha Projects">Sobha</button><button type="button" data-bs-toggle="modal" data-bs-target="#enquiryModal" data-project="Signature Global Projects">Signature Global</button><button type="button" data-bs-toggle="modal" data-bs-target="#enquiryModal" data-project="Emaar India Projects">Emaar India</button><button type="button" data-bs-toggle="modal" data-bs-target="#enquiryModal" data-project="Elan Group Projects">Elan Group</button><button type="button" data-bs-toggle="modal" data-bs-target="#enquiryModal" data-project="AIPL Projects">AIPL</button><button type="button" data-bs-toggle="modal" data-bs-target="#enquiryModal" data-project="Tata Housing Projects">Tata Housing</button><button type="button" data-bs-toggle="modal" data-bs-target="#enquiryModal" data-project="Smartworld Projects">Smartworld</button></div>
         </details>
-        <a href="projects.html">Projects</a><a href="about.html">About Us</a><a href="contact.html" class="active" aria-current="page">Contact Us</a>
+        <details class="m-acc">
+          <summary>Projects <i class="bi bi-plus-lg" aria-hidden="true"></i></summary>
+          <div class="m-acc-body m-list"><a href="projects.html" class="m-drop">All Projects</a><a href="property-type.html?type=residential">Residential</a><a href="property-type.html?type=commercial">Commercial</a><a href="property-type.html?type=plots">Plots</a></div>
+        </details>
+        <a href="about.html">About Us</a><a href="blogs.html">Blogs</a><a href="careers.html">Careers</a><a href="contact.html" class="active" aria-current="page">Contact Us</a>
       </nav>
       <div class="mobile-contact">
         <a href="tel:+919876543210"><i class="bi bi-telephone"></i> +91 98765 43210</a>
@@ -189,19 +235,25 @@
   <main>
 
     <!-- ================= PAGE HERO ================= -->
-    <section class="ph ph--contact">
+    <section class="ph ph--about">
       <div class="ph-media"><img src="assets/images/hero-6.webp" alt="" fetchpriority="high" /></div>
       <div class="ph-shade"></div>
       <div class="container ph-inner">
-        <h1 class="ph-title"><span class="ph-line"><span>Contact Us</span></span></h1>
-        <p class="ph-sub">Tell us what you are looking for. An advisor calls you back, usually within 30 minutes during working hours.</p>
         <nav class="ph-crumb" aria-label="Breadcrumb"><a href="index.html">Home</a><i aria-hidden="true"></i><span aria-current="page">Contact Us</span></nav>
+        <h1 class="ph-title">
+          <span class="ph-line"><span>Get in touch</span></span>
+          <span class="ph-line ph-line--indent"><span>with an <em>advisor</em></span></span>
+        </h1>
+        <div class="ph-foot">
+          <p class="ph-lead">Tell us what you are looking for and an advisor calls you back, usually within 30 minutes during working hours, with honest answers.</p>
+          <a href="#content" class="ph-scroll"><span>Scroll to discover</span><i aria-hidden="true"></i></a>
+        </div>
       </div>
       <span class="img-tag">Artistic impression</span>
     </section>
 
     <!-- ================= INFO + FORM ================= -->
-    <section class="ct-main">
+    <section class="ct-main" id="content">
       <div class="container ct-main-grid">
         <div class="ct-infos">
           <div class="ct-info">
@@ -286,11 +338,11 @@
         </div>
         <div class="col-6 col-md-4 col-lg-2">
           <h4>Quick Links</h4>
-          <ul class="footer-links"><li><a href="index.html">Home</a></li><li><a href="about.html">About Us</a></li><li><a href="projects.html">Projects</a></li><li><a href="index.html#insights">Blogs</a></li><li><a href="contact.html">Contact Us</a></li></ul>
+          <ul class="footer-links"><li><a href="index.html">Home</a></li><li><a href="about.html">About Us</a></li><li><a href="projects.html">Projects</a></li><li><a href="blogs.html">Blogs</a></li><li><a href="careers.html">Careers</a></li><li><a href="contact.html">Contact Us</a></li></ul>
         </div>
         <div class="col-6 col-md-4 col-lg-3">
           <h4>Our Residences</h4>
-          <ul class="footer-links"><li><a href="projects.html?city=gurgaon">Projects in Gurgaon</a></li><li><a href="projects.html?city=noida">Projects in Noida</a></li><li><a href="projects.html?city=greater-noida">Greater Noida</a></li><li><a href="projects.html?city=delhi">Delhi</a></li><li><a href="#">EMI Calculator</a></li><li><a href="contact.html?topic=nri">NRI Corner</a></li></ul>
+          <ul class="footer-links"><li><a href="projects.html?city=gurgaon">Projects in Gurgaon</a></li><li><a href="projects.html?city=noida">Projects in Noida</a></li><li><a href="projects.html?city=greater-noida">Greater Noida</a></li><li><a href="projects.html?city=delhi">Delhi</a></li><li><a href="locations.html">All Locations</a></li><li><a href="#">EMI Calculator</a></li><li><a href="contact.html?topic=nri">NRI Corner</a></li></ul>
         </div>
         <div class="col-md-4 col-lg-3">
           <h4>Contact Us</h4>
@@ -302,8 +354,8 @@
         </div>
       </div>
       <div class="footer-bottom">
-        <span>© 2026 Trustify Developers. All rights reserved. RERA Reg. No.: XXXX/2026/0000</span>
-        <div><a href="#">Privacy Policy</a><a href="#">Terms &amp; Conditions</a><a href="#">Disclaimer</a></div>
+        <span>© 2026 Trustify Developers. All rights reserved. RERA Reg. No.: XXXX/2026/0000<i class="footer-sep" aria-hidden="true">|</i>Developed by <a href="https://aajneeti.social" target="_blank" rel="noopener" class="footer-credit">AAJneeti Connect Limited</a></span>
+        <div><a href="#">Privacy Policy</a><a href="#">Terms &amp; Conditions</a></div>
       </div>
       <p class="footer-disclaimer">Disclaimer: The content on this website is for information only and does not constitute an offer or contract. Prices, plans and specifications are subject to change without notice. Images are artistic impressions or representative stock images. Please verify project details on the HARERA / UP RERA portals before purchase.</p>
     </div>
@@ -311,7 +363,7 @@
 
   <!-- Floating actions -->
   <a href="https://wa.me/919876543210?text=Hi!%20I%20need%20help%20choosing%20a%20Trustify%20home." target="_blank" rel="noopener" class="float-wa" aria-label="Chat on WhatsApp"><i class="bi bi-whatsapp"></i></a>
-  <button class="float-enquire d-none d-md-inline-flex" data-bs-toggle="modal" data-bs-target="#enquiryModal">Enquire Now</button>
+  <a href="tel:+919876543210" class="float-call" aria-label="Call us on +91 98765 43210"><i class="bi bi-telephone-fill" aria-hidden="true"></i></a>
 
   <!-- ================= ENQUIRY MODAL ================= -->
   <div class="modal fade" id="enquiryModal" tabindex="-1" aria-labelledby="enquiryTitle" aria-hidden="true" data-lenis-prevent>
