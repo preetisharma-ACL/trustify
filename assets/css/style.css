@@ -1135,3 +1135,21 @@ a.project-img { display: block; }
 .mega-card::before { display: none; }
 .mega-feature, .mega-cat-img { border-radius: 4px; }
 .mega-feature-btn, .mega-foot a { border-radius: 4px; }
+
+/* ===== Project details: header menu = in-page sections ===== */
+.nav-links--px a { padding: 8px 11px; font-size: .74rem; letter-spacing: .12em; white-space: nowrap; }
+.nav-links--px a::after { left: 11px; right: 11px; }
+@media (max-width: 1399.98px) { .nav-links--px a { padding: 8px 8px; font-size: .7rem; letter-spacing: .08em; } .nav-links--px a::after { left: 8px; right: 8px; } }
+@media (max-width: 1199.98px) { .nav-links--px a { padding: 8px 6px; font-size: .64rem; letter-spacing: .05em; } .nav-links--px a::after { left: 6px; right: 6px; } }
+.m-px { display: flex; flex-direction: column; margin-bottom: 26px; }
+.m-px-label { margin-bottom: 4px; font-size: .64rem; font-weight: 600; letter-spacing: .24em; text-transform: uppercase; color: var(--copper); }
+.m-px a { padding: 13px 0; border-bottom: 1px solid var(--line); font-size: 1rem; color: var(--ink); transition: color .3s, padding .3s; }
+.m-px a:hover, .m-px a.active { color: var(--copper); padding-left: 6px; }
+.m-px { padding-top: 6px; }
+
+/* Locations mega: "All <city> projects" + "Explore all locations" as buttons */
+#megaLocations .mega-all, #megaDevelopers .mega-all, #megaProjects .mega-all { align-self: flex-start; padding: 13px 20px; border: 1px solid var(--forest); border-radius: 4px; background: var(--forest); font-size: .66rem; font-weight: 600; letter-spacing: .18em; color: #fff; transition: background .3s, border-color .3s, color .3s; }
+#megaLocations .mega-all:hover, #megaDevelopers .mega-all:hover, #megaProjects .mega-all:hover { background: var(--copper); border-color: var(--copper); color: #fff; }
+#megaLocations .mega-all--loc { margin-top: 18px; background: transparent; color: var(--forest); }
+#megaLocations .mega-all--loc:hover { background: var(--forest); border-color: var(--forest); color: #fff; }
+#megaLocations .mega-all--loc { white-space: nowrap; letter-spacing: .14em; padding: 13px 18px; }

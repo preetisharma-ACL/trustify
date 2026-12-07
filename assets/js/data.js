@@ -163,7 +163,8 @@ window.TRUSTIFY_DATA = {
         "noida",
         "greater-noida",
         "delhi"
-      ]
+      ],
+      "desc": "Our own developments: RERA-registered homes across Gurgaon, Noida, Greater Noida and Delhi, sold developer-direct with zero brokerage."
     },
     {
       "key": "dlf",
@@ -173,7 +174,8 @@ window.TRUSTIFY_DATA = {
       "cities": [
         "gurgaon",
         "delhi"
-      ]
+      ],
+      "desc": "One of India's largest listed real-estate developers, behind many of Gurgaon's best-known addresses."
     },
     {
       "key": "m3m-india",
@@ -183,7 +185,8 @@ window.TRUSTIFY_DATA = {
       "cities": [
         "gurgaon",
         "noida"
-      ]
+      ],
+      "desc": "A Gurgaon-based developer known for large mixed-use townships and luxury residences."
     },
     {
       "key": "godrej-properties",
@@ -195,7 +198,8 @@ window.TRUSTIFY_DATA = {
         "noida",
         "greater-noida",
         "delhi"
-      ]
+      ],
+      "desc": "The real-estate arm of the Godrej Group, with residential projects across Delhi NCR."
     },
     {
       "key": "sobha",
@@ -204,7 +208,8 @@ window.TRUSTIFY_DATA = {
       "lh": 30,
       "cities": [
         "gurgaon"
-      ]
+      ],
+      "desc": "A developer known for building its projects largely in-house, from design to finishing."
     },
     {
       "key": "signature-global",
@@ -213,7 +218,8 @@ window.TRUSTIFY_DATA = {
       "lh": 52,
       "cities": [
         "gurgaon"
-      ]
+      ],
+      "desc": "A Gurgaon developer focused on affordable and mid-segment housing."
     },
     {
       "key": "emaar-india",
@@ -222,7 +228,8 @@ window.TRUSTIFY_DATA = {
       "lh": 54,
       "cities": [
         "gurgaon"
-      ]
+      ],
+      "desc": "The Indian arm of Dubai's Emaar, with premium residential communities in Gurgaon."
     },
     {
       "key": "elan-group",
@@ -231,7 +238,8 @@ window.TRUSTIFY_DATA = {
       "lh": 96,
       "cities": [
         "gurgaon"
-      ]
+      ],
+      "desc": "A Gurgaon developer known for retail destinations and luxury residences."
     },
     {
       "key": "aipl",
@@ -240,7 +248,8 @@ window.TRUSTIFY_DATA = {
       "lh": 56,
       "cities": [
         "gurgaon"
-      ]
+      ],
+      "desc": "Advance India Projects: commercial hubs, retail and residential projects in Gurgaon."
     },
     {
       "key": "tata-housing",
@@ -250,7 +259,8 @@ window.TRUSTIFY_DATA = {
       "cities": [
         "gurgaon",
         "noida"
-      ]
+      ],
+      "desc": "The housing arm of the Tata Group, with residential projects in Gurgaon and Noida."
     },
     {
       "key": "smartworld",
@@ -259,7 +269,8 @@ window.TRUSTIFY_DATA = {
       "lh": 40,
       "cities": [
         "gurgaon"
-      ]
+      ],
+      "desc": "A Gurgaon developer with large residential launches in recent years."
     }
   ]
 };

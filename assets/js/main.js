@@ -239,7 +239,7 @@
     })));
     const devs = $$('.mega-logo').map((b) => ({
       type: 'dev', name: $('span', b).textContent.trim(), sub: 'Developer partner', tag: 'Developer',
-      img: $('img', b).getAttribute('src'), project: b.dataset.project,
+      img: $('img', b).getAttribute('src'), href: b.getAttribute('href'),
     }));
     [...projects, ...cities, ...markets, ...devs].forEach((r) => { r.hay = norm([r.name, r.sub, r.tag, r.extra].join(' ')); r.nName = norm(r.name); });
 
@@ -334,7 +334,7 @@
       input.value = '';
       if (r.type === 'project') {
         const el = $('[data-slug="' + r.slug + '"]');
-        if (!el) { goTo('projects.html#' + r.slug); return; }
+        if (!el) { goTo('project-details.html?slug=' + r.slug); return; }
         if (window.TrustifyFilter) window.TrustifyFilter.reveal(el);
         setTimeout(() => {
           scrollToTarget(el);
@@ -345,7 +345,7 @@
         if (window.TrustifyFilter) window.TrustifyFilter.city(r.key);
         else goTo('projects.html?city=' + r.key);
       } else if (r.type === 'dev') {
-        bootstrap.Modal.getOrCreateInstance($('#enquiryModal')).show({ dataset: { project: r.project } });
+        goTo(r.href);
       }
     };
 

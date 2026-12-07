@@ -377,6 +377,20 @@
   }
 
   function project() {
+    // header menu: highlight the section in view
+    const spyLinks = $$('[data-px-spy]');
+    if (spyLinks.length) {
+      const secs = [...new Set(spyLinks.map((l) => l.getAttribute('href')))].map((h) => document.querySelector(h)).filter(Boolean);
+      const mark = () => {
+        const line = window.innerHeight * 0.35;
+        let cur = null;
+        secs.forEach((sec) => { if (sec.getBoundingClientRect().top <= line) cur = '#' + sec.id; });
+        spyLinks.forEach((l) => l.classList.toggle('active', l.getAttribute('href') === cur));
+      };
+      if (window.Trustify && window.Trustify.lenis) window.Trustify.lenis.on('scroll', mark);
+      window.addEventListener('scroll', mark, { passive: true });
+      mark();
+    }
     const T = window.Trustify || {};
     const lock = (on) => { document.documentElement.style.overflow = on ? 'hidden' : ''; if (on) { if (T.stopScroll) T.stopScroll(); } else if (T.startScroll) T.startScroll(); };
 
@@ -461,28 +475,6 @@
     riseIn('.pd-more .project-card', '.pd-more');
   }
 
-  function ptype() {
-    const VALID = ['all', 'residential', 'commercial', 'plots'];
-    const NAMES = { all: 'All <em>projects</em>', residential: 'Residential <em>projects</em>', commercial: 'Commercial <em>spaces</em>', plots: 'Plots &amp; <em>land</em>' };
-    const cols = $$('.pt-col');
-    const set = (type, push) => {
-      if (!VALID.includes(type)) type = 'all';
-      $$('.chips .chip').forEach((c) => { const on = c.dataset.type === type; c.classList.toggle('is-active', on); if (on) c.setAttribute('aria-current', 'page'); else c.removeAttribute('aria-current'); });
-      $$('.pt-info').forEach((p) => { p.hidden = p.dataset.type !== type; });
-      $('#ptTitle').innerHTML = NAMES[type];
-      let n = 0;
-      cols.forEach((c) => { const on = type === 'all' || c.dataset.cat === type; c.hidden = !on; if (on) n++; });
-      $('#ptEmpty').hidden = n > 0;
-      $('#ptAsk').dataset.project = type === 'all' ? '' : type.charAt(0).toUpperCase() + type.slice(1) + ' properties';
-      if (push) history.pushState(null, '', 'property-type.html?type=' + type);
-      ScrollTrigger.refresh();
-    };
-    $$('.chips .chip').forEach((c) => c.addEventListener('click', (e) => { e.preventDefault(); set(c.dataset.type, true); }));
-    window.addEventListener('popstate', () => set(new URLSearchParams(location.search).get('type') || 'all', false));
-    set(new URLSearchParams(location.search).get('type') || 'all', false);
-    riseIn('#ptGrid .pt-col:not([hidden])', '#ptGrid');
-  }
-
   function careers() {
     const role = $('#crRole');
     $$('[data-apply]').forEach((b) => b.addEventListener('click', () => {
@@ -511,8 +503,8 @@
     const card = (p) => {
       const ready = p.statusKey === 'ready-to-move' ? ' badge-ready' : '';
       return `<div class="col-md-6 col-lg-4"><article class="project-card">
-        <a class="project-img" href="project-${p.slug}.html"><img src="${p.img}" alt="${esc(p.name)}: artistic impression" loading="lazy" /><span class="badge-status${ready}">${esc(p.status)}</span></a>
-        <div class="project-body"><h3><a href="project-${p.slug}.html">${esc(p.name)}</a></h3>
+        <a class="project-img" href="project-details.html?slug=${p.slug}"><img src="${p.img}" alt="${esc(p.name)}: artistic impression" loading="lazy" /><span class="badge-status${ready}">${esc(p.status)}</span></a>
+        <div class="project-body"><h3><a href="project-details.html?slug=${p.slug}">${esc(p.name)}</a></h3>
         <p class="project-loc"><i class="bi bi-geo-alt"></i> ${esc(p.location)}</p>
         <ul class="project-specs"><li><i class="bi bi-door-open"></i>${esc(p.config)}</li><li><i class="bi bi-arrows-angle-expand"></i>${esc(p.size)}</li></ul>
         <div class="project-foot"><div><small>${esc(p.priceLabel)}</small><strong>${esc(p.price)}</strong></div><button class="arrow-btn" data-bs-toggle="modal" data-bs-target="#enquiryModal" data-project="${esc(p.name)}" aria-label="Enquire about ${esc(p.name)}"><i class="bi bi-arrow-up-right"></i></button></div>
@@ -523,6 +515,20 @@
       path.innerHTML = items.map(([label, href], i) => (i === items.length - 1 ? `<span aria-current="page">${label}</span>` : `<a href="${href}" data-lx>${label}</a><i class="bi bi-chevron-right" aria-hidden="true"></i>`)).join('');
     };
 
+    // developer dropdown for a city (All + every developer building there)
+    const devBar = (c, d) => {
+      const devs = D.developers.filter((v) => v.cities.includes(c));
+      const opt = (val, label, n, on) => `<option value="${val}"${on ? ' selected' : ''}>${label}${n ? ` (${n})` : ''}</option>`;
+      return `<div class="lx-devbar"><label class="pj-field lx-devsel"><span>Developer</span><select data-lx-dev="${c}" aria-label="Filter ${esc(city(c).name)} projects by developer">${opt('', 'All developers', projectsOf(c).length, !d)}${devs.map((v) => opt(v.key, esc(v.name), projectsOf(c, v.key).length, v.key === d)).join('')}</select><i class="bi bi-chevron-down" aria-hidden="true"></i></label></div>`;
+    };
+    document.addEventListener('change', (e) => {
+      const sel = e.target.closest('select[data-lx-dev]');
+      if (!sel) return;
+      history.pushState(null, '', link(sel.dataset.lxDev, sel.value || null));
+      fromUrl();
+      const s2 = $('select[data-lx-dev]');
+      if (s2) s2.focus({ preventScroll: true });
+    });
     const render = (c, d) => {
       const C = city(c);
       const V = C && d ? dev(d) : null;
@@ -536,25 +542,24 @@
           return `<a class="lx-city" href="${link(x.key)}" data-lx><span class="lx-city-img"><img src="${x.img}" alt="" loading="lazy" /></span><span class="lx-city-body"><small>${esc(x.tag)}</small><b>${esc(x.name)}</b><span>${nd} developers · ${np} project${np === 1 ? '' : 's'}</span></span></a>`;
         }).join('') + '</div>';
       } else if (!V) {
-        const devs = D.developers.filter((v) => v.cities.includes(c));
+        const list = projectsOf(c);
         crumbs([['All locations', link()], [C.name]]);
-        title.innerHTML = `Developers in <em>${esc(C.name)}</em>`;
-        lead.textContent = C.text + ' Choose a developer to see their projects.';
-        view.innerHTML = '<div class="lx-devs">' + devs.map((v) => {
-          const n = projectsOf(c, v.key).length;
-          return `<a class="lx-dev" href="${link(c, v.key)}" data-lx><span class="lx-dev-logo">${logo(v)}</span><b>${esc(v.name)}</b><small>${n ? n + (n === 1 ? ' project' : ' projects') : 'Projects on request'}</small></a>`;
-        }).join('') + '</div>';
+        title.innerHTML = `Projects in <em>${esc(C.name)}</em>`;
+        lead.textContent = C.text;
+        view.innerHTML = devBar(c, null) + (list.length
+          ? '<div class="row g-4">' + list.map(card).join('') + '</div>'
+          : `<p class="lx-none">New ${esc(C.name)} projects are being added. Pick a developer above, or talk to an advisor for current inventory.</p>`);
       } else {
         const list = projectsOf(c, d);
         crumbs([['All locations', link()], [C.name, link(c)], [V.name]]);
         title.innerHTML = `${esc(V.name)} in <em>${esc(C.name)}</em>`;
         if (list.length) {
           lead.textContent = `${list.length} ${list.length === 1 ? 'project' : 'projects'} by ${V.name} in ${C.name}.`;
-          view.innerHTML = '<div class="row g-4">' + list.map(card).join('') + '</div>';
+          view.innerHTML = devBar(c, d) + '<div class="row g-4">' + list.map(card).join('') + '</div>';
         } else {
           const others = projectsOf(c);
           lead.textContent = `Current ${V.name} inventory in ${C.name}, shared by our advisors.`;
-          view.innerHTML = `<div class="lx-empty"><span class="lx-empty-logo">${logo(V)}</span><div>
+          view.innerHTML = devBar(c, d) + `<div class="lx-empty"><span class="lx-empty-logo">${logo(V)}</span><div>
             <h3>${esc(V.name)} projects in ${esc(C.name)}</h3>
             <p>Our advisors share ${esc(V.name)}'s live ${esc(C.name)} inventory, with price sheets, floor plans and availability, on request.</p>
             <div class="lx-empty-btns"><button type="button" class="btn-accent" data-bs-toggle="modal" data-bs-target="#enquiryModal" data-project="${esc(V.name)} Projects in ${esc(C.name)}">Request ${esc(V.name)} projects <i class="bi bi-arrow-up-right"></i></button><a class="btn-outline" href="${link(c)}" data-lx>Other developers</a></div>
@@ -577,6 +582,105 @@
     $$('.lx-city').forEach((a) => a.setAttribute('data-lx', ''));
     if (location.search) { fromUrl(); setTimeout(() => scrollToTarget($('#explore')), 300); }
   }
+  /* ===== Developers ===== */
+  const DEV_MARK = '<span class="lx-dev-mark"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M4 22 24 6l20 16" /><path d="M14 22h20M24 22v20" /></svg><span>TRUSTIFY</span></span>';
+  const devLogo = (d) => (d.logo ? `<img src="${d.logo}" alt="" style="--lh:${d.lh}px" loading="lazy" />` : DEV_MARK);
+  const projectCard = (p) => {
+    const ready = p.statusKey === 'ready-to-move' ? ' badge-ready' : '';
+    const href = 'project-details.html?slug=' + p.slug;
+    return `<div class="col-md-6 col-lg-4" data-status="${p.statusKey}"><article class="project-card">
+      <a class="project-img" href="${href}"><img src="${p.img}" alt="${esc(p.name)}: artistic impression" loading="lazy" /><span class="badge-status${ready}">${esc(p.status)}</span></a>
+      <div class="project-body"><h3><a href="${href}">${esc(p.name)}</a></h3>
+      <p class="project-loc"><i class="bi bi-geo-alt"></i> ${esc(p.location)}</p>
+      <ul class="project-specs"><li><i class="bi bi-door-open"></i>${esc(p.config)}</li><li><i class="bi bi-arrows-angle-expand"></i>${esc(p.size)}</li></ul>
+      <div class="project-foot"><div><small>${esc(p.priceLabel)}</small><strong>${esc(p.price)}</strong></div><button class="arrow-btn" data-bs-toggle="modal" data-bs-target="#enquiryModal" data-project="${esc(p.name)}" aria-label="Enquire about ${esc(p.name)}"><i class="bi bi-arrow-up-right"></i></button></div>
+      </div></article></div>`;
+  };
+
+  // developers.html: filter the cards by city
+  function developers() {
+    const btns = $$('.dv-filter button');
+    const cards = $$('.dv-card');
+    btns.forEach((b) => b.addEventListener('click', () => {
+      const c = b.dataset.dvCity;
+      btns.forEach((x) => { const on = x === b; x.classList.toggle('is-active', on); x.setAttribute('aria-pressed', on); });
+      cards.forEach((k) => { k.hidden = c !== 'all' && !k.dataset.cities.split(' ').includes(c); });
+      if (!reduceMotion) gsap.from(cards.filter((k) => !k.hidden), { y: 24, opacity: 0, duration: 0.7, stagger: 0.04, ease: 'expo.out', clearProps: 'transform,opacity' });
+      requestAnimationFrame(() => ScrollTrigger.refresh());
+    }));
+    riseIn('.dv-card', '.dv-grid', 'top 85%');
+  }
+
+  // developer-details.html?slug=<key>: one template, filled from TRUSTIFY_DATA (the backend can take this over later)
+  function developer() {
+    const D = window.TRUSTIFY_DATA;
+    const view = $('#dvView');
+    if (!D || !view) return;
+    const slug = new URLSearchParams(location.search).get('slug');
+    const V = D.developers.find((d) => d.key === slug) || D.developers[0];
+    const cityName = (k) => (D.cities.find((c) => c.key === k) || {}).name || k;
+    const list = D.projects.filter((p) => p.developer === V.key);
+    const count = (k) => list.filter((p) => p.statusKey === k).length;
+
+    document.title = `${V.name} Projects | Trustify Realty`;
+    $$('[data-dv-name], [data-dv-crumb]').forEach((el) => { el.textContent = V.name; });
+    $$('[data-dv-lead]').forEach((el) => { el.textContent = V.desc; });
+
+    const cityStat = [V.cities.length, V.cities.length === 1 ? 'City' : 'Cities'];
+    const stats = list.length
+      ? [[list.length, 'Projects listed'], [count('under-construction') + count('new-launch'), 'Launching & building'], [count('ready-to-move') + count('nearing-possession'), 'Ready & nearing possession'], cityStat]
+      : [['On request', 'Projects'], cityStat, ['Developer-direct', 'Pricing']];
+    const order = ['new-launch', 'under-construction', 'nearing-possession', 'ready-to-move'];
+    const present = order.filter((k) => count(k));
+    const label = (k) => (list.find((p) => p.statusKey === k) || {}).status;
+    const tabs = list.length > 1 && present.length > 1
+      ? `<div class="dvd-tabs" role="group" aria-label="Filter by status"><button type="button" class="is-active" data-dv-status="all" aria-pressed="true">All <b>${list.length}</b></button>${present.map((k) => `<button type="button" data-dv-status="${k}" aria-pressed="false">${esc(label(k))} <b>${count(k)}</b></button>`).join('')}</div>`
+      : '';
+    // developers with no listed projects show only the About block (no projects section)
+    const projects = list.length
+      ? `<div class="dvd-projects" id="projects">
+        <div class="dvd-bar">
+          <h2 class="sx-title">Projects by <em>${esc(V.name)}</em></h2>
+          ${tabs}
+        </div>
+        <div class="row g-4 dvd-grid">${list.map(projectCard).join('')}</div>
+      </div>`
+      : '';
+
+    view.innerHTML = `
+      <div class="dvp">
+        <div class="dvp-body">
+          <h2 class="sx-title dvp-name"><span>About <em>Developer</em></span></h2>
+          <p>${esc(V.desc)}</p>
+          <p class="dvp-where"><i class="bi bi-geo-alt" aria-hidden="true"></i>Builds in ${V.cities.map(cityName).join(' · ')}</p>
+        </div>
+      </div>
+      <dl class="dvp-stats" style="--n:${stats.length}">${stats.map(([n, t]) => `<div><dt>${esc(t)}</dt><dd${typeof n === 'number' ? ` data-count="${n}"` : ''}>${typeof n === 'number' ? String(n).padStart(2, '0') : esc(n)}</dd></div>`).join('')}</dl>
+
+      ${projects}`;
+
+    $$('.dvd-tabs button', view).forEach((b) => b.addEventListener('click', () => {
+      const k = b.dataset.dvStatus;
+      $$('.dvd-tabs button', view).forEach((x) => { const on = x === b; x.classList.toggle('is-active', on); x.setAttribute('aria-pressed', on); });
+      $$('.dvd-grid > [data-status]', view).forEach((c) => { c.hidden = k !== 'all' && c.dataset.status !== k; });
+      requestAnimationFrame(() => ScrollTrigger.refresh());
+    }));
+    if (!reduceMotion) {
+      const tl = gsap.timeline({ defaults: { ease: 'expo.out' }, scrollTrigger: { trigger: '.dvp', start: 'top 85%', once: true } });
+      tl.from('.dvp-name span', { yPercent: 110, duration: 1.1, clearProps: 'transform' })
+        .from('.dvp-body p', { y: 22, opacity: 0, duration: 1, stagger: 0.1, clearProps: 'transform,opacity' }, '-=0.7')
+        .from('.dvp-stats div', { y: 26, opacity: 0, duration: 1, stagger: 0.08, clearProps: 'transform,opacity' }, '-=0.7');
+      $$('.dvp-stats dd[data-count]', view).forEach((dd) => {
+        const o = { v: 0 };
+        const end = +dd.dataset.count;
+        dd.textContent = '00';
+        tl.to(o, { v: end, duration: 1.4, ease: 'power2.out', onUpdate: () => { dd.textContent = String(Math.round(o.v)).padStart(2, '0'); } }, '<');
+      });
+    }
+    if (list.length) riseIn('.dvd-grid > *', '.dvd-projects', 'top 85%');
+    requestAnimationFrame(() => ScrollTrigger.refresh());
+  }
+
   /* ===== /v2 pages ===== */
 
   shared();
@@ -587,8 +691,9 @@
   if (page === 'blogs') blogs();
   if (page === 'blog') blog();
   if (page === 'project') project();
-  if (page === 'property-type') ptype();
   if (page === 'careers') careers();
   if (page === 'locations') locations();
+  if (page === 'developers') developers();
+  if (page === 'developer') developer();
   window.addEventListener('load', () => ScrollTrigger.refresh());
 })();
