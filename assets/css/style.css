@@ -2785,3 +2785,18 @@ body.enq-open .enq-tab { transform: translate(110%, -50%); }
 body:not(.page-inner) .project-card .badge-status, [data-page="projects"] .project-card .badge-status { background: var(--forest); }
 body:not(.page-inner) .project-card .arrow-btn, [data-page="projects"] .project-card .arrow-btn { background: var(--forest); }
 body:not(.page-inner) .project-card .arrow-btn:hover, [data-page="projects"] .project-card .arrow-btn:hover { background: var(--copper); }
+
+/* home insights: swipe slider on phones (next card peeks in) */
+@media (max-width: 767.98px) {
+  .insights .ins-row { flex-wrap: nowrap; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-left: calc(var(--bs-gutter-x) * .5); overscroll-behavior-x: contain; scrollbar-width: none; padding-bottom: 6px; }
+  .insights .ins-row::-webkit-scrollbar { display: none; }
+  .insights .ins-row > [class*="col-"] { flex: 0 0 84%; max-width: 84%; scroll-snap-align: start; }
+}
+
+/* why choose us: swipe slider on phones (desktop keeps the pinned image swap) */
+@media (max-width: 767.98px) {
+  .why-list { display: grid; grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 84%; gap: 26px 16px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-left: 6px; overscroll-behavior-x: contain; scrollbar-width: none; padding: 6px 6px 4px; margin: -6px -6px 0; }
+  .why-list::-webkit-scrollbar { display: none; }
+  .why-item { grid-row: 1; scroll-snap-align: start; }
+  .why-cta { grid-row: 2; grid-column: 1; position: sticky; left: 0; }
+}
