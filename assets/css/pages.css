@@ -1210,3 +1210,18 @@ body.enq-open .enq-tab { transform: translate(110%, -50%); }
 .px-feat-sec .px-feat li:hover i { background: var(--px-sand); color: var(--forest); }
 /* the light floor-plans band now follows a dark one: give it its top spacing back */
 [data-page="project"] .px-plans-sec { padding-top: clamp(46px, 5.6vw, 80px); }
+
+/* ===== v11 BLOG ARTICLE: light top ===== */
+[data-page="blog"] .site-header { background: rgba(9, 28, 23, .96); }
+[data-page="blog"] .ar-top { padding: 160px 0 0; color: var(--forest); background: #fff; }
+[data-page="blog"] .ar-top .ph-crumb { color: var(--body); }
+[data-page="blog"] .ar-top .ph-crumb a:hover, [data-page="blog"] .ar-top .ph-crumb span { color: var(--copper); }
+[data-page="blog"] .ar-top .ph-crumb i { background: rgba(180, 100, 58, .45); }
+[data-page="blog"] .ar-top-tag { border-color: rgba(180, 100, 58, .4); color: var(--copper); }
+.page-inner[data-page="blog"] .ar-top-title { color: var(--forest); }
+[data-page="blog"] .ar-top-sub { color: var(--body); }
+[data-page="blog"] .ar-top-meta { color: var(--body); }
+[data-page="blog"] .ar-top-meta i { color: var(--copper); }
+[data-page="blog"] .ar-hero { padding-top: clamp(40px, 5vw, 64px); background: #fff; }
+[data-page="blog"] .ar-fig { margin: 0; }
+@media (max-width: 767.98px) { [data-page="blog"] .ar-top { padding-top: 120px; } [data-page="blog"] .ar-hero { padding-top: 32px; } [data-page="blog"] .ar-fig { aspect-ratio: 4 / 3; } [data-page="blog"] .ar-top .ph-crumb { gap: 10px; letter-spacing: .16em; } [data-page="blog"] .ar-top .ph-crumb i { width: 22px; } }
