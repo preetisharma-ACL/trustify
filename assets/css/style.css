@@ -1153,3 +1153,10 @@ a.project-img { display: block; }
 #megaLocations .mega-all--loc { margin-top: 18px; background: transparent; color: var(--forest); }
 #megaLocations .mega-all--loc:hover { background: var(--forest); border-color: var(--forest); color: #fff; }
 #megaLocations .mega-all--loc { white-space: nowrap; letter-spacing: .14em; padding: 13px 18px; }
+.enquiry-modal { border-radius: 8px; }
+
+/* enquiry popup: dark, smaller submit + dark checkbox */
+#enquiryForm .btn-accent { width: auto !important; padding: 12px 26px; font-size: .88rem; background: var(--forest); border-color: var(--forest); box-shadow: none; }
+#enquiryForm .btn-accent:hover { background: #0B221D; border-color: #0B221D; }
+#enquiryForm .form-check-input:checked { background-color: var(--forest); border-color: var(--forest); }
+#enquiryForm .form-check-input:focus { box-shadow: 0 0 0 .2rem rgba(15,46,39,.18); }

@@ -299,18 +299,6 @@
     });
     $$('#cfName, #cfPhone', form).forEach((i) => i.addEventListener('input', () => i.classList.remove('is-invalid')));
 
-    // newsletter
-    const news = $('#newsForm');
-    const msg = $('#newsMsg');
-    news.addEventListener('submit', (e) => {
-      e.preventDefault();
-      const email = $('#nlEmail');
-      if (!email.value.trim() || !email.checkValidity()) { msg.textContent = 'Please enter a valid email address.'; email.focus(); return; }
-      // TODO: send the address to the client's newsletter service here.
-      news.reset();
-      msg.textContent = 'Thank you. You are on the list.';
-    });
-
     if (reduceMotion) return;
     const rise = (targets, trigger, start = 'top 82%') => gsap.from(targets, {
       y: 34, opacity: 0, duration: 1.1, stagger: 0.09, ease: 'expo.out', clearProps: 'transform,opacity',
@@ -403,7 +391,7 @@
       lastFocus = document.activeElement;
       const t = $('[data-enq-topic]', dlg); if (t) t.value = topic || 'Enquiry';
       const h = $('#enqTitle', dlg);
-      if (h) h.innerHTML = /brochure/i.test(topic) ? 'Get the <em>brochure</em>' : /floor/i.test(topic) ? 'Unlock the <em>floor plans</em>' : /price/i.test(topic) ? 'Get the <em>price sheet</em>' : 'Get a call back from <em>our expert</em>';
+      if (h) h.innerHTML = /brochure/i.test(topic) ? 'Get the brochure' : /floor/i.test(topic) ? 'Unlock the floor plans' : /price/i.test(topic) ? 'Get the price sheet' : 'Tell us how to reach you';
       dlg.classList.add('is-open'); document.body.classList.add('enq-open');
       if (tab) tab.setAttribute('aria-expanded', 'true');
       lock(true);
@@ -626,10 +614,32 @@
     $$('[data-dv-name], [data-dv-crumb]').forEach((el) => { el.textContent = V.name; });
     $$('[data-dv-lead]').forEach((el) => { el.textContent = V.desc; });
 
-    const cityStat = [V.cities.length, V.cities.length === 1 ? 'City' : 'Cities'];
-    const stats = list.length
-      ? [[list.length, 'Projects listed'], [count('under-construction') + count('new-launch'), 'Launching & building'], [count('ready-to-move') + count('nearing-possession'), 'Ready & nearing possession'], cityStat]
-      : [['On request', 'Projects'], cityStat, ['Developer-direct', 'Pricing']];
+    // banner: developer photo, logo badge, key facts and actions
+    const heroImg = $('.ph-media img');
+    if (heroImg && V.banner) heroImg.src = V.banner;
+    const n = list.length;
+    const eyebrow = $('#dvEyebrow');
+    if (eyebrow) eyebrow.textContent = (V.key === 'trustify' ? 'Our developments' : 'Partner developer') + (V.since ? ` \u00b7 Since ${V.since}` : '');
+    // key facts in a frosted panel: only what we know for this developer
+    const heroBox = $('#dvHero');
+    if (heroBox) {
+      const facts = [
+        V.since && ['Since', V.since],
+        V.hq && ['Headquarters', V.hq],
+        ['Builds in', V.cities.map(cityName).join(', ')],
+        ['Live projects', n ? String(n) : 'On request'],
+      ].filter(Boolean);
+      heroBox.innerHTML = `<dl class="ph-dv-facts">${facts.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>`;
+    }
+
+    // stat strip: Live Projects, Under Construction, Ready to Move, Cities
+    const has = list.length > 0;
+    const stats = [
+      [has ? list.length : 'On request', 'Live Projects'],
+      [has ? count('under-construction') : '—', 'Under Construction'],
+      [has ? count('ready-to-move') : '—', 'Ready to Move'],
+      [V.cities.length, V.cities.length === 1 ? 'City' : 'Cities'],
+    ];
     const order = ['new-launch', 'under-construction', 'nearing-possession', 'ready-to-move'];
     const present = order.filter((k) => count(k));
     const label = (k) => (list.find((p) => p.statusKey === k) || {}).status;
@@ -655,7 +665,7 @@
           <p class="dvp-where"><i class="bi bi-geo-alt" aria-hidden="true"></i>Builds in ${V.cities.map(cityName).join(' · ')}</p>
         </div>
       </div>
-      <dl class="dvp-stats" style="--n:${stats.length}">${stats.map(([n, t]) => `<div><dt>${esc(t)}</dt><dd${typeof n === 'number' ? ` data-count="${n}"` : ''}>${typeof n === 'number' ? String(n).padStart(2, '0') : esc(n)}</dd></div>`).join('')}</dl>
+      <dl class="dvp-stats" style="--n:4">${stats.map(([n, t]) => `<div><dt>${esc(t)}</dt><dd${typeof n === 'number' ? ` data-count="${n}"` : ' class="is-text"'}>${typeof n === 'number' ? n : esc(n)}</dd></div>`).join('')}</dl>
 
       ${projects}`;
 
@@ -673,8 +683,8 @@
       $$('.dvp-stats dd[data-count]', view).forEach((dd) => {
         const o = { v: 0 };
         const end = +dd.dataset.count;
-        dd.textContent = '00';
-        tl.to(o, { v: end, duration: 1.4, ease: 'power2.out', onUpdate: () => { dd.textContent = String(Math.round(o.v)).padStart(2, '0'); } }, '<');
+        dd.textContent = '0';
+        tl.to(o, { v: end, duration: 1.4, ease: 'power2.out', onUpdate: () => { dd.textContent = String(Math.round(o.v)); } }, '<');
       });
     }
     if (list.length) riseIn('.dvd-grid > *', '.dvd-projects', 'top 85%');

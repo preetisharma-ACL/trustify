@@ -164,7 +164,10 @@ window.TRUSTIFY_DATA = {
         "greater-noida",
         "delhi"
       ],
-      "desc": "Our own developments: RERA-registered homes across Gurgaon, Noida, Greater Noida and Delhi, sold developer-direct with zero brokerage."
+      "desc": "Our own developments: RERA-registered homes across Gurgaon, Noida, Greater Noida and Delhi, sold developer-direct with zero brokerage.",
+      "since": "",
+      "hq": "",
+      "banner": "assets/images/pd/pd-4.webp"
     },
     {
       "key": "dlf",
@@ -175,7 +178,10 @@ window.TRUSTIFY_DATA = {
         "gurgaon",
         "delhi"
       ],
-      "desc": "One of India's largest listed real-estate developers, behind many of Gurgaon's best-known addresses."
+      "desc": "One of India's largest listed real-estate developers, behind many of Gurgaon's best-known addresses.",
+      "since": "1946",
+      "hq": "Gurugram",
+      "banner": "assets/images/developers/dlf-lg.webp"
     },
     {
       "key": "m3m-india",
@@ -186,7 +192,10 @@ window.TRUSTIFY_DATA = {
         "gurgaon",
         "noida"
       ],
-      "desc": "A Gurgaon-based developer known for large mixed-use townships and luxury residences."
+      "desc": "A Gurgaon-based developer known for large mixed-use townships and luxury residences.",
+      "since": "2010",
+      "hq": "Gurugram",
+      "banner": "assets/images/developers/m3m-india-lg.webp"
     },
     {
       "key": "godrej-properties",
@@ -199,7 +208,10 @@ window.TRUSTIFY_DATA = {
         "greater-noida",
         "delhi"
       ],
-      "desc": "The real-estate arm of the Godrej Group, with residential projects across Delhi NCR."
+      "desc": "The real-estate arm of the Godrej Group, with residential projects across Delhi NCR.",
+      "since": "1990",
+      "hq": "Mumbai",
+      "banner": "assets/images/developers/godrej-properties-lg.webp"
     },
     {
       "key": "sobha",
@@ -209,7 +221,10 @@ window.TRUSTIFY_DATA = {
       "cities": [
         "gurgaon"
       ],
-      "desc": "A developer known for building its projects largely in-house, from design to finishing."
+      "desc": "A developer known for building its projects largely in-house, from design to finishing.",
+      "since": "1995",
+      "hq": "Bengaluru",
+      "banner": "assets/images/developers/sobha-lg.webp"
     },
     {
       "key": "signature-global",
@@ -219,7 +234,10 @@ window.TRUSTIFY_DATA = {
       "cities": [
         "gurgaon"
       ],
-      "desc": "A Gurgaon developer focused on affordable and mid-segment housing."
+      "desc": "A Gurgaon developer focused on affordable and mid-segment housing.",
+      "since": "2014",
+      "hq": "Gurugram",
+      "banner": "assets/images/developers/signature-global-lg.webp"
     },
     {
       "key": "emaar-india",
@@ -229,7 +247,10 @@ window.TRUSTIFY_DATA = {
       "cities": [
         "gurgaon"
       ],
-      "desc": "The Indian arm of Dubai's Emaar, with premium residential communities in Gurgaon."
+      "desc": "The Indian arm of Dubai's Emaar, with premium residential communities in Gurgaon.",
+      "since": "2005",
+      "hq": "Gurugram",
+      "banner": "assets/images/developers/emaar-india-lg.webp"
     },
     {
       "key": "elan-group",
@@ -239,7 +260,10 @@ window.TRUSTIFY_DATA = {
       "cities": [
         "gurgaon"
       ],
-      "desc": "A Gurgaon developer known for retail destinations and luxury residences."
+      "desc": "A Gurgaon developer known for retail destinations and luxury residences.",
+      "since": "2013",
+      "hq": "Gurugram",
+      "banner": "assets/images/developers/elan-group-lg.webp"
     },
     {
       "key": "aipl",
@@ -249,7 +273,10 @@ window.TRUSTIFY_DATA = {
       "cities": [
         "gurgaon"
       ],
-      "desc": "Advance India Projects: commercial hubs, retail and residential projects in Gurgaon."
+      "desc": "Advance India Projects: commercial hubs, retail and residential projects in Gurgaon.",
+      "since": "1991",
+      "hq": "Gurugram",
+      "banner": "assets/images/developers/aipl-lg.webp"
     },
     {
       "key": "tata-housing",
@@ -260,7 +287,10 @@ window.TRUSTIFY_DATA = {
         "gurgaon",
         "noida"
       ],
-      "desc": "The housing arm of the Tata Group, with residential projects in Gurgaon and Noida."
+      "desc": "The housing arm of the Tata Group, with residential projects in Gurgaon and Noida.",
+      "since": "1984",
+      "hq": "Mumbai",
+      "banner": "assets/images/developers/tata-housing-lg.webp"
     },
     {
       "key": "smartworld",
@@ -270,7 +300,10 @@ window.TRUSTIFY_DATA = {
       "cities": [
         "gurgaon"
       ],
-      "desc": "A Gurgaon developer with large residential launches in recent years."
+      "desc": "A Gurgaon developer with large residential launches in recent years.",
+      "since": "2021",
+      "hq": "Gurugram",
+      "banner": "assets/images/developers/smartworld-lg.webp"
     }
   ]
 };

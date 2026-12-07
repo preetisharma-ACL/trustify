@@ -237,7 +237,6 @@
     <!-- ================= ARTICLE HEADER ================= -->
     <section class="ar-top">
       <div class="container ar-top-inner">
-        <nav class="ph-crumb" aria-label="Breadcrumb"><a href="index.html">Home</a><i aria-hidden="true"></i><a href="blogs.html" class="active" aria-current="page">Blogs</a><i aria-hidden="true"></i><span aria-current="page">Expert Advice</span></nav>
         <span class="ar-top-tag">Expert Advice</span>
         <h1 class="ar-top-title">Dwarka Expressway in 2027: Prices, Possession Timelines &amp; What to Watch</h1>
         <p class="ar-top-sub">The corridor has moved from promise to address. Here is how to read prices, delivery dates and the gap between brochure and reality.</p>
@@ -245,7 +244,7 @@
       </div>
     </section>
     <section class="ar-hero">
-      <div class="container"><figure class="ar-fig"><img src="assets/images/img-2-lg.webp" alt="" fetchpriority="high" /><figcaption>Representative image</figcaption></figure></div>
+      <div class="container"><figure class="ar-fig"><img src="assets/images/img-2-lg.webp" alt="" fetchpriority="high" /></figure></div>
     </section>
 
     <!-- ================= ARTICLE ================= -->
@@ -357,7 +356,7 @@
         <span>© 2026 Trustify Developers. All rights reserved. RERA Reg. No.: XXXX/2026/0000<i class="footer-sep" aria-hidden="true">|</i>Developed by <a href="https://aajneeti.social" target="_blank" rel="noopener" class="footer-credit">AAJneeti Connect Limited</a></span>
         <div><a href="#">Privacy Policy</a><a href="#">Terms &amp; Conditions</a></div>
       </div>
-      <p class="footer-disclaimer">Disclaimer: The content on this website is for information only and does not constitute an offer or contract. Prices, plans and specifications are subject to change without notice. Images are artistic impressions or representative stock images. Please verify project details on the HARERA / UP RERA portals before purchase.</p>
+      <p class="footer-disclaimer">Disclaimer: The content on this website is for information only and does not constitute an offer or contract. Prices, plans and specifications are subject to change without notice. Please verify project details on the HARERA / UP RERA portals before purchase.</p>
     </div>
   </footer>
 
@@ -382,18 +381,10 @@
               <form id="enquiryForm" novalidate>
                 <span class="eyebrow">Book a Site Visit</span>
                 <h3 id="enquiryTitle">Tell us how to reach you</h3>
-                <div class="mb-3"><label class="form-label" for="efName">Full name*</label><input class="form-control" id="efName" name="name" required /></div>
-                <div class="row g-3 mb-3">
-                  <div class="col-sm-6"><label class="form-label" for="efPhone">Phone*</label><input class="form-control" id="efPhone" name="phone" type="tel" required pattern="[0-9+\s\-]{8,15}" /></div>
-                  <div class="col-sm-6"><label class="form-label" for="efEmail">Email</label><input class="form-control" id="efEmail" name="email" type="email" /></div>
-                </div>
-                <div class="mb-3"><label class="form-label" for="efProject">Interested in</label>
-                  <select class="form-select" id="efProject" name="project">
-                    <option value="">Help me choose</option>
-                    <option>Trustify Aurelia</option><option>Trustify The Crest</option><option>Trustify Greens</option><option>Trustify Skyline One</option><option>Trustify Elysian</option><option>Trustify Regalia</option>
-                    <optgroup label="Partner developers"><option>DLF Projects</option><option>M3M India Projects</option><option>Godrej Properties Projects</option><option>Sobha Projects</option><option>Signature Global Projects</option><option>Emaar India Projects</option><option>Elan Group Projects</option><option>AIPL Projects</option><option>Tata Housing Projects</option><option>Smartworld Projects</option></optgroup>
-                  </select>
-                </div>
+                <div class="mb-3"><label class="visually-hidden" for="efName">Full name</label><input class="form-control" id="efName" name="name" placeholder="Full name*" autocomplete="name" required /></div>
+                <div class="mb-3"><label class="visually-hidden" for="efPhone">Phone</label><input class="form-control" id="efPhone" name="phone" type="tel" placeholder="Phone*" autocomplete="tel" required pattern="[0-9+\s\-]{8,15}" /></div>
+                <div class="mb-3"><label class="visually-hidden" for="efCity">City</label><input class="form-control" id="efCity" name="city" placeholder="City" autocomplete="address-level2" /></div>
+                <input type="hidden" id="efProject" name="project" value="" />
                 <input type="text" name="website" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true" />
                 <div class="form-check mb-4"><input class="form-check-input" type="checkbox" id="efConsent" checked required /><label class="form-check-label" for="efConsent">I agree to be contacted by Trustify Developers about my enquiry.</label></div>
                 <button type="submit" class="btn-accent w-100 justify-content-center">Request a Call Back <i class="bi bi-arrow-right"></i></button>
