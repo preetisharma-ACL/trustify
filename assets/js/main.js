@@ -776,12 +776,54 @@
     });
   }
 
+  /* ---------- Mobile: hero search as a bottom sheet ---------- */
+  function initMobileSearch() {
+    const form = $('.hx-search'), trig = $('.hx-msearch');
+    if (!form || !trig) return;
+    const mark = document.createComment('hx-search');
+    form.parentNode.insertBefore(mark, form);
+    const sheet = document.createElement('div');
+    sheet.className = 'hx-sheet';
+    sheet.innerHTML = '<div class="hx-sheet-bg" data-sheet-close></div><div class="hx-sheet-panel" role="dialog" aria-modal="true" aria-labelledby="hxSheetTitle"><div class="hx-sheet-head"><span id="hxSheetTitle">Find your <em>property</em></span><button type="button" class="hx-sheet-x" data-sheet-close aria-label="Close search"><i class="bi bi-x-lg" aria-hidden="true"></i></button></div></div>';
+    document.body.appendChild(sheet);
+    const panel = sheet.querySelector('.hx-sheet-panel');
+    const mq = window.matchMedia('(max-width: 767.98px)');
+    let open = false;
+    const close = () => {
+      if (!open) return;
+      open = false;
+      sheet.classList.remove('is-open');
+      trig.setAttribute('aria-expanded', 'false');
+      startScroll();
+      document.documentElement.style.overflow = '';
+      trig.focus({ preventScroll: true });
+    };
+    const show = () => {
+      open = true;
+      sheet.classList.add('is-open');
+      trig.setAttribute('aria-expanded', 'true');
+      stopScroll();
+      document.documentElement.style.overflow = 'hidden';
+      setTimeout(() => { const f = form.querySelector('select'); if (f) f.focus({ preventScroll: true }); }, 350);
+    };
+    // phones: the form lives in the sheet; wider screens: back in the hero
+    const place = () => {
+      if (mq.matches) panel.appendChild(form);
+      else { close(); mark.parentNode.insertBefore(form, mark.nextSibling); }
+    };
+    trig.addEventListener('click', show);
+    sheet.addEventListener('click', (e) => { if (e.target.closest('[data-sheet-close]')) close(); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') close(); });
+    if (mq.addEventListener) mq.addEventListener('change', place); else mq.addListener(place);
+    place();
+  }
+
   /* ---------- Boot ---------- */
   // shared with pages.js (About / Projects / Contact)
   window.Trustify = { $, $$, lenis, reduceMotion, scrollToTarget, stopScroll, startScroll, goTo, introFired: false };
   warmImages();
   initSearch(initMega());
-  if (isHome) initHero();
+  if (isHome) { initHero(); initMobileSearch(); }
   initReveals();
   initCounters();
   if (isHome) {

@@ -1225,3 +1225,10 @@ body.enq-open .enq-tab { transform: translate(110%, -50%); }
 [data-page="blog"] .ar-hero { padding-top: clamp(40px, 5vw, 64px); background: #fff; }
 [data-page="blog"] .ar-fig { margin: 0; }
 @media (max-width: 767.98px) { [data-page="blog"] .ar-top { padding-top: 120px; } [data-page="blog"] .ar-hero { padding-top: 32px; } [data-page="blog"] .ar-fig { aspect-ratio: 4 / 3; } [data-page="blog"] .ar-top .ph-crumb { gap: 10px; letter-spacing: .16em; } [data-page="blog"] .ar-top .ph-crumb i { width: 22px; } }
+
+/* ===== v12 category tabs: pill follows the tab in x and y; 2x2 grid when one row can't fit ===== */
+.pj-pill, .pj-tabs .pj-pill { top: 0; bottom: auto; transition: transform .6s var(--ease), width .6s var(--ease), height .6s var(--ease); }
+@media (max-width: 479.98px) {
+  .pj-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; border-radius: 20px; }
+  .pj-tabs button { justify-content: space-between; padding: 9px 10px 9px 14px; }
+}

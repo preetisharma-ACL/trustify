@@ -145,7 +145,8 @@
       const a = tabs.find((b) => b.dataset.cat === state.cat);
       if (!a || !a.offsetWidth) return;
       pill.style.width = a.offsetWidth + 'px';
-      pill.style.transform = 'translateX(' + a.offsetLeft + 'px)';
+      pill.style.height = a.offsetHeight + 'px';
+      pill.style.transform = 'translate(' + a.offsetLeft + 'px, ' + a.offsetTop + 'px)';
     };
 
     const renderPager = (total, pages) => {
