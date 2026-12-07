@@ -11,17 +11,27 @@
   const isHome = !!document.querySelector('.hero');
 
   gsap.registerPlugin(ScrollTrigger);
+  // phones: the address bar showing / hiding must not re-measure every trigger (that made the page jump)
+  ScrollTrigger.config({ ignoreMobileResize: true });
 
   /* ---------- Lenis smooth scroll ---------- */
   let lenis = null;
   if (!reduceMotion && typeof Lenis !== 'undefined') {
-    lenis = new Lenis({ lerp: 0.1, smoothWheel: true });
+    lenis = new Lenis({ lerp: 0.12, smoothWheel: true, syncTouch: false });
     lenis.on('scroll', ScrollTrigger.update);
     gsap.ticker.add((t) => lenis.raf(t * 1000));
     gsap.ticker.lagSmoothing(0);
   }
   const stopScroll = () => lenis && lenis.stop();
   const startScroll = () => lenis && lenis.start();
+  const overlayOpen = () => !!document.querySelector('.modal.show, .offcanvas.show, .offcanvas.showing, .site-header.search-open, .hx-sheet.is-open, body.enq-open, .px-pop.is-open, [aria-modal="true"].is-open');
+  const unstick = () => {
+    if (overlayOpen()) return;
+    if (lenis && lenis.isStopped) lenis.start();
+    if (document.documentElement.style.overflow === 'hidden') document.documentElement.style.overflow = '';
+    if (!document.querySelector('.modal.show') && document.body.style.overflow === 'hidden') { document.body.style.overflow = ''; document.body.style.paddingRight = ''; }
+  };
+  ['wheel', 'touchstart', 'keydown'].forEach((ev) => window.addEventListener(ev, unstick, { passive: true, capture: true }));
   const scrollToTarget = (target) => {
     const offset = target === 0 || (target && target.id === 'top') ? 0 : -90;
     if (lenis) lenis.scrollTo(target, { offset, duration: 1.4 });
@@ -498,20 +508,9 @@
     const mm = gsap.matchMedia();
     mm.add('(min-width: 992px)', () => {
       if (reduceMotion) return;
-      const st = ScrollTrigger.create({
-        trigger: '.values', start: 'top top', end: '+=' + window.innerHeight * 3,
-        pin: true, anticipatePin: 1,
-        onUpdate: (self) => setActive(Math.min(cols.length - 1, Math.floor(self.progress * cols.length))),
-      });
-      const handlers = cols.map((c, i) => {
-        const h = () => {
-          const y = st.start + (st.end - st.start) * ((i + 0.5) / cols.length);
-          lenis ? lenis.scrollTo(y, { duration: 1 }) : window.scrollTo({ top: y, behavior: 'smooth' });
-        };
-        c.addEventListener('click', h);
-        return h;
-      });
-      return () => cols.forEach((c, i) => c.removeEventListener('click', handlers[i]));
+      // no scroll-driven stepping: a letter opens only on hover / click
+      const on = cols.map((c, i) => { const h = () => setActive(i); c.addEventListener('mouseenter', h); c.addEventListener('click', h); return h; });
+      return () => cols.forEach((c, i) => { c.removeEventListener('mouseenter', on[i]); c.removeEventListener('click', on[i]); });
     });
     mm.add('(max-width: 991.98px)', () => {
       // On smaller screens the columns are stacked; rotate the background gently.
@@ -635,7 +634,7 @@
   }
   const mmBuild = gsap.matchMedia();
 
-  /* ---------- Why: Northwind-style pinned image swap ---------- */
+  /* ---------- Why: pinned image swap (mouse / trackpad desktops; touch screens get the stacked list) ---------- */
   function initWhy() {
     const section = $('.why');
     const shots = $$('.why-shot', section);
@@ -643,7 +642,7 @@
     const n = shots.length;
     const mm = gsap.matchMedia();
 
-    mm.add('(min-width: 992px)', () => {
+    mm.add('(min-width: 992px) and (hover: hover) and (pointer: fine)', () => {
       if (reduceMotion) return;
       section.classList.add('is-pinned');
       // Every shot keeps the "main" box (left 13%, top 2%, 33% x 96% of the stage, set in CSS) and moves
@@ -670,9 +669,9 @@
       const tl = gsap.timeline({
         defaults: { ease: 'sine.inOut' },
         scrollTrigger: {
-          trigger: section, start: 'top top', end: () => '+=' + window.innerHeight * (n - 1) * 0.85,
+          trigger: section, start: 'top top', end: () => '+=' + window.innerHeight * (n - 1) * 0.5,
           // anticipatePin is for native scrolling and makes a pinned section jump under Lenis.
-          pin: true, scrub: 0.9, invalidateOnRefresh: true,
+          pin: true, scrub: 0.5, invalidateOnRefresh: true,
         },
       });
       for (let k = 0; k < n - 1; k++) {
@@ -695,7 +694,7 @@
       };
     });
 
-    mm.add('(max-width: 991.98px)', () => {
+    mm.add('(max-width: 991.98px), (hover: none), (pointer: coarse)', () => {
       if (reduceMotion) return;
       $$('.why-item', section).forEach((item) => {
         gsap.from($('.why-shot', item), { clipPath: 'inset(100% 0% 0% 0% round 18px)', duration: 1.3, ease: 'expo.out', scrollTrigger: { trigger: item, start: 'top 85%', once: true } });
@@ -803,7 +802,7 @@
       trig.setAttribute('aria-expanded', 'true');
       stopScroll();
       document.documentElement.style.overflow = 'hidden';
-      setTimeout(() => { const f = form.querySelector('select'); if (f) f.focus({ preventScroll: true }); }, 350);
+      setTimeout(() => { const f = form.querySelector('input, select'); if (f) f.focus({ preventScroll: true }); }, 350);
     };
     // phones: the form lives in the sheet; wider screens: back in the hero
     const place = () => {
