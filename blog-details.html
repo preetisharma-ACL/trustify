@@ -28,21 +28,23 @@
       <a href="index.html" class="brand" aria-label="Trustify Realty home"><img class="brand-logo" src="assets/images/brand/logo-header-light.webp" alt="" width="240" height="172" /></a>
       <div class="header-right">
         <nav class="nav-links d-none d-lg-flex" aria-label="Primary">
-          <div class="nav-item has-mega">
-            <button type="button" class="nav-trigger" aria-expanded="false" aria-controls="megaLocations" data-spy="#locations">Locations <i class="bi bi-chevron-down" aria-hidden="true"></i></button>
-          </div>
-          <div class="nav-item has-mega">
-            <button type="button" class="nav-trigger" aria-expanded="false" aria-controls="megaDevelopers" data-spy="#partners">Developers <i class="bi bi-chevron-down" aria-hidden="true"></i></button>
-          </div>
-          <div class="nav-item has-mega">
-            <button type="button" class="nav-trigger" aria-expanded="false" aria-controls="megaProjects" data-spy="#projects">Projects <i class="bi bi-chevron-down" aria-hidden="true"></i></button>
-          </div>
+          <a href="index.html" data-home>Home</a>
           <a href="about.html">About Us</a>
+          <div class="nav-item has-mega">
+            <button type="button" class="nav-trigger" aria-expanded="false" aria-controls="megaLocations">Locations <i class="bi bi-chevron-down" aria-hidden="true"></i></button>
+          </div>
+          <div class="nav-item has-mega">
+            <button type="button" class="nav-trigger" aria-expanded="false" aria-controls="megaDevelopers">Developers <i class="bi bi-chevron-down" aria-hidden="true"></i></button>
+          </div>
+          <div class="nav-item has-mega">
+            <button type="button" class="nav-trigger" aria-expanded="false" aria-controls="megaProjects">Projects <i class="bi bi-chevron-down" aria-hidden="true"></i></button>
+          </div>
           <a href="blogs.html" class="active" aria-current="page">Blogs</a>
           <a href="careers.html">Careers</a>
-          <a href="contact.html">Contact Us</a>
+          <a href="contact.html">Contact</a>
         </nav>
         <button type="button" class="nav-search" data-search-open aria-label="Search projects, locations or developers" aria-expanded="false" aria-controls="headerSearch"><i class="bi bi-search"></i></button>
+        <a class="nav-call d-none d-lg-inline-flex" href="tel:+919876543210" aria-label="Call +91 98765 43210"><i class="bi bi-telephone" aria-hidden="true"></i><span>+91 98765 43210</span></a>
         <button type="button" class="nav-burger d-lg-none" data-bs-toggle="offcanvas" data-bs-target="#mobileNav" aria-label="Open menu"><span></span><span></span><span></span></button>
       </div>
 
@@ -58,17 +60,30 @@
         <div class="sbar-panel" id="searchResults" role="listbox" aria-label="Search results" data-lenis-prevent></div>
       </div>
     </div>
+    <!-- Mega menu: Projects -->
+    <div class="mega mega--proj" id="megaProjects" role="region" aria-label="Projects">
+      <div class="mega-card">
+        <div class="mega-grid">
+          <div class="mega-types">
+            <div class="mega-head"><span class="mega-label">Browse by type</span><a href="projects.html" class="mega-all">All projects (06)</a></div>
+            <div class="mega-cats">
+              <a href="projects.html?cat=residential" class="mega-cat"><span class="mega-cat-img"><img src="assets/images/img-2-lg.webp" alt="" style="object-position:32% 50%" loading="lazy" /><b>06 projects</b></span><span class="mega-cat-name">Residential</span></a>
+              <a href="projects.html?cat=commercial" class="mega-cat"><span class="mega-cat-img"><img src="assets/images/image.webp" alt="" style="object-position:50% 50%" loading="lazy" /></span><span class="mega-cat-name">Commercial</span></a>
+              <a href="projects.html?cat=plots" class="mega-cat"><span class="mega-cat-img"><img src="assets/images/cta.webp" alt="" style="object-position:50% 50%" loading="lazy" /></span><span class="mega-cat-name">Plots</span></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
     <!-- Mega menu: Locations -->
     <div class="mega mega--loc" id="megaLocations" role="region" aria-label="Locations">
       <div class="mega-card">
         <div class="mega-grid">
           <div class="mega-cities">
             <span class="mega-label">Choose a city</span>
-              <button type="button" class="mega-city is-active" data-city-tab="gurgaon" aria-pressed="true"><span class="mega-city-name">Gurgaon</span><small>The Millennium City</small></button>
-              <button type="button" class="mega-city" data-city-tab="noida" aria-pressed="false"><span class="mega-city-name">Noida</span><small>Planned, green, connected</small></button>
-              <button type="button" class="mega-city" data-city-tab="greater-noida" aria-pressed="false"><span class="mega-city-name">Greater Noida</span><small>Wide boulevards, new launches</small></button>
-              <button type="button" class="mega-city" data-city-tab="delhi" aria-pressed="false"><span class="mega-city-name">Delhi</span><small>The capital's addresses</small></button>
-              <a href="locations.html" class="mega-all mega-all--loc">Explore all locations</a>
+              <a href="projects.html?city=gurgaon" class="mega-city is-active" data-city-tab="gurgaon"><span class="mega-city-name">Gurgaon</span><small>03 projects</small></a>
+              <a href="projects.html?city=noida" class="mega-city" data-city-tab="noida"><span class="mega-city-name">Noida</span><small>03 projects</small></a>
+              <a href="locations.html" class="mega-all mega-all--loc">All locations</a>
           </div>
           <div class="mega-sets">
               <div class="mega-set is-active" data-city-set="gurgaon">
@@ -86,65 +101,24 @@
               <div class="mega-set" data-city-set="noida">
                 <span class="mega-label">Micro-markets in Noida</span>
                 <ul class="mega-markets-list">
+                  <li><a href="projects.html?city=noida">Noida</a></li>
                   <li><a href="projects.html?city=noida">Noida Expressway</a></li>
-                  <li><a href="projects.html?city=noida">Sector 150</a></li>
-                  <li><a href="projects.html?city=noida">Sector 128</a></li>
-                  <li><a href="projects.html?city=noida">Sector 94</a></li>
-                  <li><a href="projects.html?city=noida">Sector 62</a></li>
-                  <li><a href="projects.html?city=noida">Sector 75</a></li>
+                  <li><a href="projects.html?city=noida">Central Noida</a></li>
+                  <li><a href="projects.html?city=noida">Greater Noida West</a></li>
+                  <li><a href="projects.html?city=noida">Greater Noida</a></li>
+                  <li><a href="projects.html?city=noida">Yamuna Expressway</a></li>
                 </ul>
                 <a href="projects.html?city=noida" class="mega-all">All Noida projects</a>
               </div>
-              <div class="mega-set" data-city-set="greater-noida">
-                <span class="mega-label">Micro-markets in Greater Noida</span>
-                <ul class="mega-markets-list">
-                  <li><a href="projects.html?city=greater-noida">Greater Noida West</a></li>
-                  <li><a href="projects.html?city=greater-noida">Yamuna Expressway</a></li>
-                  <li><a href="projects.html?city=greater-noida">Knowledge Park</a></li>
-                  <li><a href="projects.html?city=greater-noida">Pari Chowk</a></li>
-                </ul>
-                <a href="projects.html?city=greater-noida" class="mega-all">All Greater Noida projects</a>
-              </div>
-              <div class="mega-set" data-city-set="delhi">
-                <span class="mega-label">Micro-markets in Delhi</span>
-                <ul class="mega-markets-list">
-                  <li><a href="projects.html?city=delhi">Dwarka</a></li>
-                  <li><a href="projects.html?city=delhi">South Delhi</a></li>
-                  <li><a href="projects.html?city=delhi">Central Delhi</a></li>
-                  <li><a href="projects.html?city=delhi">West Delhi</a></li>
-                </ul>
-                <a href="projects.html?city=delhi" class="mega-all">All Delhi projects</a>
-              </div>
           </div>
-          <aside class="mega-feature">
-            <i class="bi bi-compass mega-feature-icon" aria-hidden="true"></i>
-            <span class="mega-feature-eyebrow">Not sure where to buy?</span>
-            <h4>A micro-market read, <em>before you shortlist.</em></h4>
-            <p>Price trends, connectivity timelines and each developer's delivery record, compared for you. Free, and without a sales pitch.</p>
-            <button type="button" class="mega-feature-btn" data-bs-toggle="modal" data-bs-target="#enquiryModal">Talk to an Advisor</button>
-          </aside>
-        </div>
-        <div class="mega-foot">
-          <span class="mega-label">Popular</span>
-          <a href="projects.html?status=ready-to-move">Ready to Move</a>
-          <a href="projects.html?budget=under-2">Under ₹2 Cr</a>
-          <a href="projects.html?status=new-launch">New Launches</a>
-          <a href="projects.html">Luxury Apartments</a>
-          <a href="contact.html?topic=nri">NRI Buyers</a>
         </div>
       </div>
     </div>
-
     <!-- Mega menu: Developers -->
     <div class="mega mega--dev" id="megaDevelopers" role="region" aria-label="Developers">
       <div class="mega-card">
         <div class="mega-grid">
-          <div class="mega-intro">
-            <span class="mega-label">Developers we represent</span>
-            <h4>NCR's finest names, <em>one trusted desk.</em></h4>
-            <p>Verified inventory, developer-direct pricing and early access to new launches from the region's most respected builders.</p>
-            <a href="developers.html" class="mega-all">All developers</a>
-          </div>
+          <div class="mega-head"><span class="mega-label">Developers we represent</span><a href="developers.html" class="mega-all">All developers</a></div>
           <div class="mega-logos">
               <a class="mega-logo" href="developer-details.html?slug=dlf"><img src="assets/images/partners/dlf.png" alt="" style="--lh:52px" loading="lazy" /><span>DLF</span></a>
               <a class="mega-logo" href="developer-details.html?slug=m3m-india"><img src="assets/images/partners/m3m-india.png" alt="" style="--lh:70px" loading="lazy" /><span>M3M India</span></a>
@@ -160,43 +134,6 @@
         </div>
       </div>
     </div>
-    <!-- Mega menu: Projects -->
-    <div class="mega mega--proj" id="megaProjects" role="region" aria-label="Projects">
-      <div class="mega-card">
-        <div class="mega-grid">
-          <div class="mega-intro">
-            <span class="mega-label">Browse projects</span>
-            <h4>Every listing, <em>verified first.</em></h4>
-            <p>RERA-registered homes, commercial spaces and plots across Delhi NCR, priced direct from the developer.</p>
-            <a href="projects.html" class="mega-all">All projects (06)</a>
-          </div>
-          <div class="mega-cats">
-              <a href="projects.html?cat=residential" class="mega-cat"><span class="mega-cat-img"><img src="assets/images/img-2-lg.webp" alt="" style="object-position:32% 50%" loading="lazy" /><b>06 projects</b></span><span class="mega-cat-name">Residential</span><small>Apartments, penthouses and residences</small></a>
-              <a href="projects.html?cat=commercial" class="mega-cat"><span class="mega-cat-img"><img src="assets/images/image.webp" alt="" style="object-position:50% 50%" loading="lazy" /><b>00 projects</b></span><span class="mega-cat-name">Commercial</span><small>Shops, offices and retail</small></a>
-              <a href="projects.html?cat=plots" class="mega-cat"><span class="mega-cat-img"><img src="assets/images/cta.webp" alt="" style="object-position:50% 50%" loading="lazy" /><b>00 projects</b></span><span class="mega-cat-name">Plots</span><small>Land to build on</small></a>
-          </div>
-          <div class="mega-now">
-            <span class="mega-label">Now selling</span>
-            <ul class="mega-proj-list">
-                <li><a href="project-details.html?slug=dlf-privana-south"><span>Privana South</span><small>Gurgaon</small></a></li>
-                <li><a href="project-details.html?slug=sobha-crescent"><span>SOBHA Crescent</span><small>Gurgaon</small></a></li>
-                <li><a href="project-details.html?slug=godrej-tropical-isle"><span>Tropical Isle</span><small>Noida</small></a></li>
-                <li><a href="project-details.html?slug=m3m-the-cullinan"><span>The Cullinan</span><small>Noida</small></a></li>
-                <li><a href="project-details.html?slug=godrej-majesty"><span>Godrej Majesty</span><small>Greater Noida</small></a></li>
-                <li><a href="project-details.html?slug=dlf-one-midtown"><span>One Midtown</span><small>Delhi</small></a></li>
-            </ul>
-          </div>
-        </div>
-        <div class="mega-foot">
-          <span class="mega-label">Popular</span>
-          <a href="projects.html?status=ready-to-move">Ready to Move</a>
-          <a href="projects.html?status=new-launch">New Launches</a>
-          <a href="projects.html?status=under-construction">Under Construction</a>
-          <a href="projects.html?budget=under-2">Under ₹2 Cr</a>
-          <a href="projects.html?budget=5-plus">₹5 Cr +</a>
-        </div>
-      </div>
-    </div>
   </header>
   <div class="mega-scrim" aria-hidden="true"></div>
 
@@ -208,19 +145,17 @@
     </div>
     <div class="offcanvas-body">
       <nav class="mobile-links">
+        <a href="index.html">Home</a><a href="about.html">About Us</a>
         <details class="m-acc">
           <summary>Locations <i class="bi bi-plus-lg" aria-hidden="true"></i></summary>
-          <div class="m-acc-body m-list"><a href="locations.html">All Locations</a><a href="projects.html?city=gurgaon">Gurgaon</a><a href="projects.html?city=noida">Noida</a><a href="projects.html?city=greater-noida">Greater Noida</a><a href="projects.html?city=delhi">Delhi</a></div>
+          <div class="m-acc-body m-list"><a href="projects.html?city=gurgaon">Gurgaon</a><a href="projects.html?city=noida">Noida</a><a href="locations.html" class="m-drop">All Locations</a></div>
         </details>
-        <details class="m-acc">
-          <summary>Developers <i class="bi bi-plus-lg" aria-hidden="true"></i></summary>
-          <div class="m-acc-body m-list"><a href="developers.html" class="m-drop">All Developers</a><a href="developer-details.html?slug=dlf">DLF</a><a href="developer-details.html?slug=m3m-india">M3M India</a><a href="developer-details.html?slug=godrej-properties">Godrej Properties</a><a href="developer-details.html?slug=sobha">Sobha</a><a href="developer-details.html?slug=signature-global">Signature Global</a><a href="developer-details.html?slug=emaar-india">Emaar India</a><a href="developer-details.html?slug=elan-group">Elan Group</a><a href="developer-details.html?slug=aipl">AIPL</a><a href="developer-details.html?slug=tata-housing">Tata Housing</a><a href="developer-details.html?slug=smartworld">Smartworld</a></div>
-        </details>
+        <a href="developers.html">Developers</a>
         <details class="m-acc">
           <summary>Projects <i class="bi bi-plus-lg" aria-hidden="true"></i></summary>
-          <div class="m-acc-body m-list"><a href="projects.html" class="m-drop">All Projects</a><a href="projects.html?cat=residential">Residential</a><a href="projects.html?cat=commercial">Commercial</a><a href="projects.html?cat=plots">Plots</a></div>
+          <div class="m-acc-body m-list"><a href="projects.html" class="m-drop">All Projects</a><a href="projects.html?cat=residential">Residential</a><a href="projects.html?cat=commercial">Commercial</a></div>
         </details>
-        <a href="about.html">About Us</a><a href="blogs.html" class="active" aria-current="page">Blogs</a><a href="careers.html">Careers</a><a href="contact.html">Contact Us</a>
+        <a href="blogs.html" class="active" aria-current="page">Blogs</a><a href="careers.html">Careers</a><a href="contact.html">Contact</a>
       </nav>
       <div class="mobile-contact">
         <a href="tel:+919876543210"><i class="bi bi-telephone"></i> +91 98765 43210</a>

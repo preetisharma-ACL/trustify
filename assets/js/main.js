@@ -90,7 +90,7 @@
     });
   });
 
-  /* ---------- Mega menus (Locations, Developers) ----------
+  /* ---------- Mega menus (Projects, Locations, Developers) ----------
      Open on hover with a short grace period so the pointer can travel from the trigger to the card,
      and on click / keyboard. Esc, the scrim, scrolling, or picking a link closes them. */
   function initMega() {
@@ -155,13 +155,12 @@
     const tabs = $$('[data-city-tab]');
     const sets = $$('[data-city-set]');
     const pick = (tab) => {
-      tabs.forEach((t) => { const on = t === tab; t.classList.toggle('is-active', on); t.setAttribute('aria-pressed', on); });
+      tabs.forEach((t) => t.classList.toggle('is-active', t === tab));
       sets.forEach((s) => s.classList.toggle('is-active', s.dataset.citySet === tab.dataset.cityTab));
     };
     tabs.forEach((t) => {
       t.addEventListener('mouseenter', () => pick(t));
       t.addEventListener('focus', () => pick(t));
-      t.addEventListener('click', () => pick(t));
     });
     return { close };
   }
@@ -234,8 +233,9 @@
     const norm = (s) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/gurugram/g, 'gurgaon');
 
     // ---- index
-    $$('[data-city-tab]').forEach((t) => { cityName[t.dataset.cityTab] = $('.mega-city-name', t).textContent.trim(); });
-    const data = (window.TRUSTIFY_DATA && window.TRUSTIFY_DATA.projects) || [];
+    const D = window.TRUSTIFY_DATA || {};
+    (D.cities || []).forEach((c) => { cityName[c.key] = c.name; });
+    const data = D.projects || [];
     const countIn = (key) => data.filter((p) => p.city === key).length;
     const plural = (n, w) => n + ' ' + w + (n === 1 ? '' : 's');
     const projects = data.map((p) => ({
@@ -244,12 +244,9 @@
     const cities = Object.keys(cityName).map((key) => ({
       type: 'city', key, name: cityName[key], sub: countIn(key) ? plural(countIn(key), 'project') + ' listed' : 'City', tag: 'City',
     }));
-    const markets = $$('[data-city-set]').flatMap((set) => $$('.mega-markets-list a', set).map((a) => ({
-      type: 'market', key: set.dataset.citySet, name: a.textContent.trim(), sub: cityName[set.dataset.citySet], tag: 'Area',
-    })));
-    const devs = $$('.mega-logo').map((b) => ({
-      type: 'dev', name: $('span', b).textContent.trim(), sub: 'Developer partner', tag: 'Developer',
-      img: $('img', b).getAttribute('src'), href: b.getAttribute('href'),
+    const markets = (D.cities || []).flatMap((c) => (c.markets || []).map((m) => ({ type: 'market', key: c.key, name: m, sub: c.name, tag: 'Area' })));
+    const devs = (D.developers || []).map((d) => ({
+      type: 'dev', name: d.name, sub: 'Developer partner', tag: 'Developer', img: d.logo, href: 'developer-details.html?slug=' + d.key,
     }));
     [...projects, ...cities, ...markets, ...devs].forEach((r) => { r.hay = norm([r.name, r.sub, r.tag, r.extra].join(' ')); r.nName = norm(r.name); });
 
@@ -577,11 +574,40 @@
     gsap.from('.about-ai, .about-foot', { opacity: 0, y: 20, duration: 1, scrollTrigger: { trigger: frame, start: 'top 40%', once: true } });
   }
 
-  /* ---------- What We Build: luxury expanding panels ---------- */
+  /* ---------- Who We Are: ornament draws, title rises letter by letter, text lights up, counters run ---------- */
   function initBuild() {
-    const section = $('.build');
+    const section = $('.who');
+    if (!section || reduceMotion) return;
+    const tl = gsap.timeline({ scrollTrigger: { trigger: section, start: 'top 72%', once: true } });
+    tl.from('.who-orn i', { scaleX: 0, duration: 1.2, ease: 'expo.out', transformOrigin: (i) => (i ? 'left' : 'right') })
+      .from('.who-orn svg', { scale: 0, rotate: -180, duration: 1, ease: 'back.out(2)' }, 0.1)
+      .from('.who-eyebrow', { letterSpacing: '1em', opacity: 0, duration: 1.3, ease: 'expo.out' }, 0.2)
+      .fromTo('.who-script', { clipPath: 'inset(-30% 100% -30% 0%)' }, { clipPath: 'inset(-30% 0% -30% 0%)', duration: 1.5, ease: 'power2.inOut' }, 0.35)
+      .from(splitChars($('[data-who-chars]', section)), { yPercent: 110, rotateX: -70, opacity: 0, transformOrigin: '50% 100%', duration: 1.1, stagger: 0.035, ease: 'expo.out' }, 0.55);
+
+    // description lights up word by word as it scrolls through
+    gsap.fromTo(splitWords($('[data-who-words]', section)), { opacity: 0.18 }, {
+      opacity: 1, stagger: 0.05, ease: 'none',
+      scrollTrigger: { trigger: '.who-lead', start: 'top 85%', end: 'bottom 55%', scrub: true },
+    });
+    gsap.from('.who-text', { y: 24, opacity: 0, duration: 1, ease: 'expo.out', scrollTrigger: { trigger: '.who-text', start: 'top 88%', once: true } });
+
+    // counters run up once they are in view
+    const stats = $('.who-stats', section);
+    gsap.from(stats, { opacity: 0, y: 20, duration: 0.9, ease: 'expo.out', scrollTrigger: { trigger: stats, start: 'top 88%', once: true } });
+    $$('[data-who-count]', stats).forEach((el) => {
+      const end = +el.dataset.whoCount, pad = +(el.dataset.pad || 0), o = { v: 0 };
+      el.textContent = String(0).padStart(pad, '0');
+      gsap.to(o, { v: end, duration: 1.8, ease: 'power2.out', scrollTrigger: { trigger: stats, start: 'top 88%', once: true },
+        onUpdate: () => { el.textContent = String(Math.round(o.v)).padStart(pad, '0'); } });
+    });
+  }
+  /* ---------- What We Offer: luxury expanding panels ---------- */
+  function initOffer() {
+    const section = $('.offer');
     if (!section) return;
-    const panels = $$('.build-panel', section);
+    const q = (s) => $(s, section), qa = (s) => $$(s, section);
+    const panels = qa('.build-panel');
     const desktop = window.matchMedia('(min-width: 992px)');
     const activate = (p) => panels.forEach((x) => {
       const on = x === p;
@@ -596,42 +622,39 @@
     });
     if (reduceMotion) return;
 
-    const head = $('.build-head', section);
-    const tl = gsap.timeline({ scrollTrigger: { trigger: head, start: 'top 80%', once: true } });
-    tl.from('.build-orn i', { scaleX: 0, duration: 1.2, ease: 'expo.out', transformOrigin: (i) => (i ? 'left' : 'right') })
-      .from('.build-orn svg', { scale: 0, rotate: -180, duration: 1, ease: 'back.out(2)' }, 0.1)
-      .from('.build-eyebrow', { letterSpacing: '1em', opacity: 0, duration: 1.3, ease: 'expo.out' }, 0.2)
-      .fromTo('.build-script', { clipPath: 'inset(-30% 100% -30% 0%)' }, { clipPath: 'inset(-30% 0% -30% 0%)', duration: 1.6, ease: 'power2.inOut' }, 0.35);
+    const tl = gsap.timeline({ scrollTrigger: { trigger: q('.build-head'), start: 'top 80%', once: true } });
+    tl.from(qa('.build-orn i'), { scaleX: 0, duration: 1.2, ease: 'expo.out', transformOrigin: (i) => (i ? 'left' : 'right') })
+      .from(q('.build-orn svg'), { scale: 0, rotate: -180, duration: 1, ease: 'back.out(2)' }, 0.1)
+      .from(q('.build-eyebrow'), { letterSpacing: '1em', opacity: 0, duration: 1.3, ease: 'expo.out' }, 0.2)
+      .fromTo(q('.build-script'), { clipPath: 'inset(-30% 100% -30% 0%)' }, { clipPath: 'inset(-30% 0% -30% 0%)', duration: 1.6, ease: 'power2.inOut' }, 0.35);
 
-    const chars = splitChars($('[data-build-chars]', section));
-    gsap.from(chars, {
+    gsap.from(splitChars(q('[data-build-chars]')), {
       yPercent: 110, rotateX: -70, opacity: 0, transformOrigin: '50% 100%',
       duration: 1.1, stagger: 0.03, ease: 'expo.out',
-      scrollTrigger: { trigger: '.build-title', start: 'top 82%', once: true },
+      scrollTrigger: { trigger: q('.build-title'), start: 'top 82%', once: true },
     });
-
-    const words = splitWords($('[data-build-words]', section));
-    gsap.fromTo(words, { opacity: 0.18 }, {
+    gsap.fromTo(splitWords(q('[data-build-words]')), { opacity: 0.18 }, {
       opacity: 1, stagger: 0.05, ease: 'none',
-      scrollTrigger: { trigger: '.build-lead', start: 'top 82%', end: 'bottom 45%', scrub: true },
+      scrollTrigger: { trigger: q('.build-lead'), start: 'top 82%', end: 'bottom 45%', scrub: true },
     });
-    gsap.from('.build-stem', { scaleY: 0, ease: 'none', scrollTrigger: { trigger: '.build-stem', start: 'top 90%', end: 'bottom 60%', scrub: true } });
+    gsap.from(q('.build-stem'), { scaleY: 0, ease: 'none', scrollTrigger: { trigger: q('.build-stem'), start: 'top 90%', end: 'bottom 60%', scrub: true } });
 
     // panels rise open like curtains, photos settle from a zoom
-    const ptl = gsap.timeline({ scrollTrigger: { trigger: '.build-panels', start: 'top 78%', once: true } });
+    const ptl = gsap.timeline({ scrollTrigger: { trigger: q('.build-panels'), start: 'top 78%', once: true } });
     ptl.fromTo(panels, { clipPath: 'inset(100% 0% 0% 0% round 22px)' }, { clipPath: 'inset(0% 0% 0% 0% round 22px)', duration: 1.5, stagger: 0.16, ease: 'expo.inOut', clearProps: 'clipPath' }, 0)
-      .fromTo($$('.build-img', section), { scale: 1.4 }, { scale: 1, duration: 2, stagger: 0.16, ease: 'expo.out' }, 0.3)
-      .from($$('.build-panel h3', section), { y: 30, opacity: 0, duration: 1, stagger: 0.06, ease: 'expo.out' }, 0.9)
-      .from('.build-foot', { y: 20, opacity: 0, duration: 1, ease: 'expo.out' }, 1.2);
+      .fromTo(qa('.build-img'), { scale: 1.4 }, { scale: 1, duration: 2, stagger: 0.16, ease: 'expo.out' }, 0.3)
+      .from(qa('.build-panel h3'), { y: 30, opacity: 0, duration: 1, stagger: 0.06, ease: 'expo.out' }, 0.9)
+      .from(q('.build-foot'), { y: 20, opacity: 0, duration: 1, ease: 'expo.out' }, 1.2);
 
     // gentle parallax on the photos while scrolling past
     mmBuild.add('(min-width: 992px)', () => {
-      gsap.fromTo($$('.build-img img', section), { yPercent: -4 }, {
+      gsap.fromTo(qa('.build-img img'), { yPercent: -4 }, {
         yPercent: 4, ease: 'none',
-        scrollTrigger: { trigger: '.build-panels', start: 'top bottom', end: 'bottom top', scrub: true },
+        scrollTrigger: { trigger: q('.build-panels'), start: 'top bottom', end: 'bottom top', scrub: true },
       });
     });
   }
+
   const mmBuild = gsap.matchMedia();
 
   /* ---------- Why: pinned image swap (mouse / trackpad desktops; touch screens get the stacked list) ---------- */
@@ -827,6 +850,7 @@
   if (isHome) {
     initAbout();
     initBuild();
+    initOffer();
     initWhy();
     initPartners();
     initValues();
@@ -1080,8 +1104,106 @@
   /* =========================================================
      ABOUT
      ========================================================= */
+  // Property buying journey, "the road home": the road is drawn through each milestone, a little
+  // house rides it with the scroll, and every milestone it reaches lights up.
+  function journey() {
+    const sec = $('.aj');
+    if (!sec) return;
+    const track = $('.aj-track', sec);
+    const svg = $('.aj-road', sec);
+    const paths = $$('path', svg);
+    const done = $('.aj-road-done', svg);
+    const car = $('.aj-car', sec);
+    const endIc = $('.aj-end-ic', sec);
+    const steps = $$('.aj-step', sec);
+    const medals = steps.map((s) => $('.aj-medal', s));
+    const narrow = window.matchMedia('(max-width: 767.98px)');
+    let len = 0, marks = [], prog = reduceMotion ? 1 : 0, cur = -2;
+
+    const paint = () => {
+      if (!len) return;
+      const l = len * prog;
+      done.style.strokeDashoffset = String(len - l);
+      const pt = done.getPointAtLength(l);
+      car.style.transform = 'translate(' + pt.x + 'px, ' + pt.y + 'px)';
+      let i = -1;
+      marks.forEach((m, k) => { if (l >= m - 2) i = k; });
+      if (i !== cur) {
+        cur = i;
+        steps.forEach((s, k) => { s.classList.toggle('is-on', k === i); s.classList.toggle('is-done', k < i); });
+      }
+      sec.classList.toggle('is-home', prog > 0.985);
+    };
+    const build = () => {
+      const tr = track.getBoundingClientRect();
+      const W = tr.width, H = track.offsetHeight;
+      if (!W) return;
+      svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+      svg.setAttribute('width', W);
+      svg.setAttribute('height', H);
+      const cx = narrow.matches ? 22 : W / 2;
+      const A = narrow.matches ? 7 : 44;
+      const pts = [[cx, 0]];
+      steps.forEach((s, i) => {
+        const c = $('.aj-card', s).getBoundingClientRect();
+        const x = cx + (narrow.matches ? (i % 2 ? A : -A) : (i % 2 ? A : -A));
+        const y = c.top - tr.top + Math.min(c.height / 2, 96);
+        pts.push([x, y]);
+        medals[i].style.left = x + 'px';
+        medals[i].style.top = y + 'px';
+      });
+      const e = endIc.getBoundingClientRect();
+      pts.push([e.left - tr.left + e.width / 2, e.top - tr.top + e.height / 2]);
+      let d = 'M' + pts[0][0] + ',' + pts[0][1];
+      for (let k = 1; k < pts.length; k++) {
+        const [x0, y0] = pts[k - 1], [x1, y1] = pts[k], m = (y1 - y0) / 2;
+        d += ' C' + x0 + ',' + (y0 + m) + ' ' + x1 + ',' + (y1 - m) + ' ' + x1 + ',' + y1;
+      }
+      paths.forEach((p) => p.setAttribute('d', d));
+      len = done.getTotalLength();
+      done.style.strokeDasharray = String(len);
+      // how far along the road each milestone sits (the road only ever runs downwards)
+      const at = (y) => { let lo = 0, hi = len; for (let n = 0; n < 22; n++) { const mid = (lo + hi) / 2; if (done.getPointAtLength(mid).y < y) lo = mid; else hi = mid; } return lo; };
+      marks = pts.slice(1, -1).map((pt) => at(pt[1]));
+      cur = -2;
+      paint();
+    };
+    build();
+    window.addEventListener('load', build);
+    if (document.fonts) document.fonts.ready.then(build);
+    if ('ResizeObserver' in window) new ResizeObserver(() => build()).observe(track);
+    narrow.addEventListener('change', build);
+
+    if (reduceMotion) return;
+    ScrollTrigger.create({
+      trigger: track, start: 'top 62%', end: 'bottom 62%',
+      onUpdate: (self) => { prog = self.progress; paint(); },
+      onRefresh: (self) => { prog = self.progress; paint(); },
+    });
+    const tl = gsap.timeline({ scrollTrigger: { trigger: sec, start: 'top 75%', once: true } });
+    tl.from($$('.aj-orn i', sec), { scaleX: 0, duration: 1.2, ease: 'expo.out', transformOrigin: (i) => (i ? 'left' : 'right') })
+      .from($('.aj-orn svg', sec), { scale: 0, rotate: -180, duration: 1, ease: 'back.out(2)' }, 0.1)
+      .from($('.aj-eyebrow', sec), { letterSpacing: '.8em', opacity: 0, duration: 1.2, ease: 'expo.out' }, 0.15)
+      .from($('.aj-title', sec), { y: 34, opacity: 0, duration: 1.2, ease: 'expo.out', clearProps: 'transform,opacity' }, 0.25)
+      .fromTo($('.aj-title em', sec), { clipPath: 'inset(-30% 100% -30% 0%)' }, { clipPath: 'inset(-30% 0% -30% 0%)', duration: 1.5, ease: 'power2.inOut' }, 0.6)
+      .from($('.aj-lead', sec), { y: 24, opacity: 0, duration: 1, ease: 'expo.out', clearProps: 'transform,opacity' }, 0.5);
+    steps.forEach((s) => {
+      const card = $('.aj-card', s);
+      gsap.from(card, {
+        x: narrow.matches ? 0 : (s.classList.contains('aj-step--r') ? 60 : -60), y: narrow.matches ? 30 : 0, opacity: 0,
+        duration: 1.1, ease: 'expo.out', clearProps: 'transform,opacity',
+        scrollTrigger: { trigger: card, start: 'top 86%', once: true },
+      });
+      gsap.fromTo($('.aj-arch', s), { clipPath: 'inset(100% 0% 0% 0% round 999px 999px 4px 4px)' }, {
+        clipPath: 'inset(0% 0% 0% 0% round 999px 999px 4px 4px)', duration: 1.4, ease: 'expo.inOut', clearProps: 'clipPath',
+        scrollTrigger: { trigger: card, start: 'top 86%', once: true },
+      });
+    });
+  }
+
   function about() {
     values();
+    journey();
     if (reduceMotion) return;
     // quiet fade-ups, one group at a time
     const rise = (targets, trigger, start = 'top 80%') => gsap.from(targets, {
@@ -1564,7 +1686,7 @@
         view.innerHTML = '<div class="lx-cities">' + D.cities.map((x) => {
           const nd = D.developers.filter((v) => v.cities.includes(x.key)).length;
           const np = projectsOf(x.key).length;
-          return `<a class="lx-city" href="${link(x.key)}" data-lx><span class="lx-city-img"><img src="${x.img}" alt="" loading="lazy" /></span><span class="lx-city-body"><small>${esc(x.tag)}</small><b>${esc(x.name)}</b><span>${nd} developers · ${np} project${np === 1 ? '' : 's'}</span></span></a>`;
+          return `<a class="lx-city" href="projects.html?city=${x.key}"><span class="lx-city-img"><img src="${x.img}" alt="" loading="lazy" /></span><span class="lx-city-body"><small>${esc(x.tag)}</small><b>${esc(x.name)}</b><span>${nd} developers · ${np} project${np === 1 ? '' : 's'}</span></span></a>`;
         }).join('') + '</div>';
       } else if (!V) {
         const list = projectsOf(c);
@@ -1604,7 +1726,7 @@
       scrollToTarget($('#explore'));
     });
     window.addEventListener('popstate', fromUrl);
-    $$('.lx-city').forEach((a) => a.setAttribute('data-lx', ''));
+    // city cards are plain links to projects.html?city=…
     if (location.search) { fromUrl(); setTimeout(() => scrollToTarget($('#explore')), 300); }
   }
   /* ===== Developers ===== */

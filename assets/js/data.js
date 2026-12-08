@@ -82,42 +82,42 @@ window.TRUSTIFY_DATA = {
       "cat": "residential"
     },
     {
-      "slug": "godrej-majesty",
-      "name": "Godrej Majesty",
-      "city": "greater-noida",
-      "cityName": "Greater Noida",
-      "location": "Sector 12, Greater Noida West",
+      "slug": "godrej-woods",
+      "name": "Godrej Woods",
+      "city": "noida",
+      "cityName": "Noida",
+      "location": "Sector 43, Noida",
       "status": "Under Construction",
       "statusKey": "under-construction",
-      "config": "3 & 4 BHK",
-      "size": "1,754+ sq.ft.",
+      "config": "4 & 5 BHK",
+      "size": "2,354+ sq.ft.",
       "priceLabel": "Starting from",
-      "price": "₹3.54 Cr*",
-      "priceValue": 3.54,
+      "price": "₹6.70 Cr*",
+      "priceValue": 6.7,
       "type": "Apartments",
-      "desc": "Three and four bedroom homes by Godrej Properties in Sector 12, Greater Noida West.",
-      "img": "assets/images/pj-godrej-majesty.webp",
-      "thumb": "assets/images/pj-godrej-majesty.webp",
+      "desc": "Four and five bedroom residences by Godrej Properties in Sector 43, in established central Noida close to Sector 18.",
+      "img": "assets/images/pj-godrej-woods.webp",
+      "thumb": "assets/images/pj-godrej-woods.webp",
       "developer": "godrej-properties",
       "cat": "residential"
     },
     {
-      "slug": "dlf-one-midtown",
-      "name": "DLF One Midtown",
-      "city": "delhi",
-      "cityName": "Delhi",
-      "location": "Moti Nagar, New Delhi",
+      "slug": "dlf-the-crest",
+      "name": "DLF The Crest",
+      "city": "gurgaon",
+      "cityName": "Gurgaon",
+      "location": "Sector 54, Golf Course Road, Gurgaon",
       "status": "Ready to Move",
       "statusKey": "ready-to-move",
-      "config": "2, 3 & 4 BHK",
-      "size": "918+ sq.ft.",
+      "config": "3 & 4 BHK",
+      "size": "2,225+ sq.ft.",
       "priceLabel": "Starting from",
-      "price": "₹3.21 Cr*",
-      "priceValue": 3.21,
+      "price": "₹9.50 Cr*",
+      "priceValue": 9.5,
       "type": "Apartments",
-      "desc": "Ready two, three and four bedroom residences by DLF in Moti Nagar, West Delhi: a rare new address inside the capital.",
-      "img": "assets/images/pj-dlf-one-midtown.webp",
-      "thumb": "assets/images/pj-dlf-one-midtown.webp",
+      "desc": "Ready three and four bedroom residences by DLF in Sector 54, right on Golf Course Road.",
+      "img": "assets/images/pj-dlf-the-crest.webp",
+      "thumb": "assets/images/pj-dlf-the-crest.webp",
       "developer": "dlf",
       "cat": "residential"
     }
@@ -128,28 +128,30 @@ window.TRUSTIFY_DATA = {
       "name": "Gurgaon",
       "tag": "The Millennium City",
       "img": "assets/images/pj-dlf-privana-south.webp",
-      "text": "Golf Course Road, Golf Course Extension Road and the fast-growing Dwarka Expressway belt."
+      "text": "Golf Course Road, Golf Course Extension Road and the fast-growing Dwarka Expressway belt.",
+      "markets": [
+        "Golf Course Road",
+        "Golf Course Extension Road",
+        "Dwarka Expressway",
+        "Southern Peripheral Road",
+        "Sohna Road",
+        "New Gurgaon"
+      ]
     },
     {
       "key": "noida",
       "name": "Noida",
       "tag": "Planned, green, connected",
       "img": "assets/images/pj-godrej-tropical-isle.webp",
-      "text": "Expressway sectors with wide roads, metro links and some of NCR's greenest neighbourhoods."
-    },
-    {
-      "key": "greater-noida",
-      "name": "Greater Noida",
-      "tag": "Wide boulevards, new launches",
-      "img": "assets/images/pj-godrej-majesty.webp",
-      "text": "Planned sectors, open land and the growing residential belt of Greater Noida West."
-    },
-    {
-      "key": "delhi",
-      "name": "Delhi",
-      "tag": "The capital's addresses",
-      "img": "assets/images/pj-dlf-one-midtown.webp",
-      "text": "Established neighbourhoods and the rare new home within the capital."
+      "text": "Expressway sectors with wide roads, metro links and some of NCR's greenest neighbourhoods.",
+      "markets": [
+        "Noida",
+        "Noida Expressway",
+        "Central Noida",
+        "Greater Noida West",
+        "Greater Noida",
+        "Yamuna Expressway"
+      ]
     }
   ],
   "developers": [
@@ -159,8 +161,7 @@ window.TRUSTIFY_DATA = {
       "logo": "assets/images/partners/dlf.png",
       "lh": 52,
       "cities": [
-        "gurgaon",
-        "delhi"
+        "gurgaon"
       ],
       "desc": "One of India's largest listed real-estate developers, behind many of Gurgaon's best-known addresses.",
       "since": "1946",
@@ -188,9 +189,7 @@ window.TRUSTIFY_DATA = {
       "lh": 46,
       "cities": [
         "gurgaon",
-        "noida",
-        "greater-noida",
-        "delhi"
+        "noida"
       ],
       "desc": "The real-estate arm of the Godrej Group, with residential projects across Delhi NCR.",
       "since": "1990",

@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>About Us | Trustify Realty: Delhi NCR Property Advisory</title>
-  <meta name="description" content="Since 2011 Trustify Realty has helped 500+ families across Gurgaon, Noida, Greater Noida and Delhi buy, sell and invest with verified homes and honest advice." />
+  <meta name="description" content="Since 2011 Trustify Realty has helped 500+ families across Gurgaon and Noida buy, sell and invest with verified homes and honest advice." />
   <meta name="theme-color" content="#161742" />
   <script>document.documentElement.classList.add('js');</script>
 
@@ -28,21 +28,23 @@
       <a href="index.html" class="brand" aria-label="Trustify Realty home"><img class="brand-logo" src="assets/images/brand/logo-header-light.webp" alt="" width="240" height="172" /></a>
       <div class="header-right">
         <nav class="nav-links d-none d-lg-flex" aria-label="Primary">
-          <div class="nav-item has-mega">
-            <button type="button" class="nav-trigger" aria-expanded="false" aria-controls="megaLocations" data-spy="#locations">Locations <i class="bi bi-chevron-down" aria-hidden="true"></i></button>
-          </div>
-          <div class="nav-item has-mega">
-            <button type="button" class="nav-trigger" aria-expanded="false" aria-controls="megaDevelopers" data-spy="#partners">Developers <i class="bi bi-chevron-down" aria-hidden="true"></i></button>
-          </div>
-          <div class="nav-item has-mega">
-            <button type="button" class="nav-trigger" aria-expanded="false" aria-controls="megaProjects" data-spy="#projects">Projects <i class="bi bi-chevron-down" aria-hidden="true"></i></button>
-          </div>
+          <a href="index.html" data-home>Home</a>
           <a href="about.html" class="active" aria-current="page">About Us</a>
+          <div class="nav-item has-mega">
+            <button type="button" class="nav-trigger" aria-expanded="false" aria-controls="megaLocations">Locations <i class="bi bi-chevron-down" aria-hidden="true"></i></button>
+          </div>
+          <div class="nav-item has-mega">
+            <button type="button" class="nav-trigger" aria-expanded="false" aria-controls="megaDevelopers">Developers <i class="bi bi-chevron-down" aria-hidden="true"></i></button>
+          </div>
+          <div class="nav-item has-mega">
+            <button type="button" class="nav-trigger" aria-expanded="false" aria-controls="megaProjects">Projects <i class="bi bi-chevron-down" aria-hidden="true"></i></button>
+          </div>
           <a href="blogs.html">Blogs</a>
           <a href="careers.html">Careers</a>
-          <a href="contact.html">Contact Us</a>
+          <a href="contact.html">Contact</a>
         </nav>
         <button type="button" class="nav-search" data-search-open aria-label="Search projects, locations or developers" aria-expanded="false" aria-controls="headerSearch"><i class="bi bi-search"></i></button>
+        <a class="nav-call d-none d-lg-inline-flex" href="tel:+919876543210" aria-label="Call +91 98765 43210"><i class="bi bi-telephone" aria-hidden="true"></i><span>+91 98765 43210</span></a>
         <button type="button" class="nav-burger d-lg-none" data-bs-toggle="offcanvas" data-bs-target="#mobileNav" aria-label="Open menu"><span></span><span></span><span></span></button>
       </div>
 
@@ -58,17 +60,30 @@
         <div class="sbar-panel" id="searchResults" role="listbox" aria-label="Search results" data-lenis-prevent></div>
       </div>
     </div>
+    <!-- Mega menu: Projects -->
+    <div class="mega mega--proj" id="megaProjects" role="region" aria-label="Projects">
+      <div class="mega-card">
+        <div class="mega-grid">
+          <div class="mega-types">
+            <div class="mega-head"><span class="mega-label">Browse by type</span><a href="projects.html" class="mega-all">All projects (06)</a></div>
+            <div class="mega-cats">
+              <a href="projects.html?cat=residential" class="mega-cat"><span class="mega-cat-img"><img src="assets/images/img-2-lg.webp" alt="" style="object-position:32% 50%" loading="lazy" /><b>06 projects</b></span><span class="mega-cat-name">Residential</span></a>
+              <a href="projects.html?cat=commercial" class="mega-cat"><span class="mega-cat-img"><img src="assets/images/image.webp" alt="" style="object-position:50% 50%" loading="lazy" /></span><span class="mega-cat-name">Commercial</span></a>
+              <a href="projects.html?cat=plots" class="mega-cat"><span class="mega-cat-img"><img src="assets/images/cta.webp" alt="" style="object-position:50% 50%" loading="lazy" /></span><span class="mega-cat-name">Plots</span></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
     <!-- Mega menu: Locations -->
     <div class="mega mega--loc" id="megaLocations" role="region" aria-label="Locations">
       <div class="mega-card">
         <div class="mega-grid">
           <div class="mega-cities">
             <span class="mega-label">Choose a city</span>
-              <button type="button" class="mega-city is-active" data-city-tab="gurgaon" aria-pressed="true"><span class="mega-city-name">Gurgaon</span><small>The Millennium City</small></button>
-              <button type="button" class="mega-city" data-city-tab="noida" aria-pressed="false"><span class="mega-city-name">Noida</span><small>Planned, green, connected</small></button>
-              <button type="button" class="mega-city" data-city-tab="greater-noida" aria-pressed="false"><span class="mega-city-name">Greater Noida</span><small>Wide boulevards, new launches</small></button>
-              <button type="button" class="mega-city" data-city-tab="delhi" aria-pressed="false"><span class="mega-city-name">Delhi</span><small>The capital's addresses</small></button>
-              <a href="locations.html" class="mega-all mega-all--loc">Explore all locations</a>
+              <a href="projects.html?city=gurgaon" class="mega-city is-active" data-city-tab="gurgaon"><span class="mega-city-name">Gurgaon</span><small>03 projects</small></a>
+              <a href="projects.html?city=noida" class="mega-city" data-city-tab="noida"><span class="mega-city-name">Noida</span><small>03 projects</small></a>
+              <a href="locations.html" class="mega-all mega-all--loc">All locations</a>
           </div>
           <div class="mega-sets">
               <div class="mega-set is-active" data-city-set="gurgaon">
@@ -86,65 +101,24 @@
               <div class="mega-set" data-city-set="noida">
                 <span class="mega-label">Micro-markets in Noida</span>
                 <ul class="mega-markets-list">
+                  <li><a href="projects.html?city=noida">Noida</a></li>
                   <li><a href="projects.html?city=noida">Noida Expressway</a></li>
-                  <li><a href="projects.html?city=noida">Sector 150</a></li>
-                  <li><a href="projects.html?city=noida">Sector 128</a></li>
-                  <li><a href="projects.html?city=noida">Sector 94</a></li>
-                  <li><a href="projects.html?city=noida">Sector 62</a></li>
-                  <li><a href="projects.html?city=noida">Sector 75</a></li>
+                  <li><a href="projects.html?city=noida">Central Noida</a></li>
+                  <li><a href="projects.html?city=noida">Greater Noida West</a></li>
+                  <li><a href="projects.html?city=noida">Greater Noida</a></li>
+                  <li><a href="projects.html?city=noida">Yamuna Expressway</a></li>
                 </ul>
                 <a href="projects.html?city=noida" class="mega-all">All Noida projects</a>
               </div>
-              <div class="mega-set" data-city-set="greater-noida">
-                <span class="mega-label">Micro-markets in Greater Noida</span>
-                <ul class="mega-markets-list">
-                  <li><a href="projects.html?city=greater-noida">Greater Noida West</a></li>
-                  <li><a href="projects.html?city=greater-noida">Yamuna Expressway</a></li>
-                  <li><a href="projects.html?city=greater-noida">Knowledge Park</a></li>
-                  <li><a href="projects.html?city=greater-noida">Pari Chowk</a></li>
-                </ul>
-                <a href="projects.html?city=greater-noida" class="mega-all">All Greater Noida projects</a>
-              </div>
-              <div class="mega-set" data-city-set="delhi">
-                <span class="mega-label">Micro-markets in Delhi</span>
-                <ul class="mega-markets-list">
-                  <li><a href="projects.html?city=delhi">Dwarka</a></li>
-                  <li><a href="projects.html?city=delhi">South Delhi</a></li>
-                  <li><a href="projects.html?city=delhi">Central Delhi</a></li>
-                  <li><a href="projects.html?city=delhi">West Delhi</a></li>
-                </ul>
-                <a href="projects.html?city=delhi" class="mega-all">All Delhi projects</a>
-              </div>
           </div>
-          <aside class="mega-feature">
-            <i class="bi bi-compass mega-feature-icon" aria-hidden="true"></i>
-            <span class="mega-feature-eyebrow">Not sure where to buy?</span>
-            <h4>A micro-market read, <em>before you shortlist.</em></h4>
-            <p>Price trends, connectivity timelines and each developer's delivery record, compared for you. Free, and without a sales pitch.</p>
-            <button type="button" class="mega-feature-btn" data-bs-toggle="modal" data-bs-target="#enquiryModal">Talk to an Advisor</button>
-          </aside>
-        </div>
-        <div class="mega-foot">
-          <span class="mega-label">Popular</span>
-          <a href="projects.html?status=ready-to-move">Ready to Move</a>
-          <a href="projects.html?budget=under-2">Under ₹2 Cr</a>
-          <a href="projects.html?status=new-launch">New Launches</a>
-          <a href="projects.html">Luxury Apartments</a>
-          <a href="contact.html?topic=nri">NRI Buyers</a>
         </div>
       </div>
     </div>
-
     <!-- Mega menu: Developers -->
     <div class="mega mega--dev" id="megaDevelopers" role="region" aria-label="Developers">
       <div class="mega-card">
         <div class="mega-grid">
-          <div class="mega-intro">
-            <span class="mega-label">Developers we represent</span>
-            <h4>NCR's finest names, <em>one trusted desk.</em></h4>
-            <p>Verified inventory, developer-direct pricing and early access to new launches from the region's most respected builders.</p>
-            <a href="developers.html" class="mega-all">All developers</a>
-          </div>
+          <div class="mega-head"><span class="mega-label">Developers we represent</span><a href="developers.html" class="mega-all">All developers</a></div>
           <div class="mega-logos">
               <a class="mega-logo" href="developer-details.html?slug=dlf"><img src="assets/images/partners/dlf.png" alt="" style="--lh:52px" loading="lazy" /><span>DLF</span></a>
               <a class="mega-logo" href="developer-details.html?slug=m3m-india"><img src="assets/images/partners/m3m-india.png" alt="" style="--lh:70px" loading="lazy" /><span>M3M India</span></a>
@@ -160,43 +134,6 @@
         </div>
       </div>
     </div>
-    <!-- Mega menu: Projects -->
-    <div class="mega mega--proj" id="megaProjects" role="region" aria-label="Projects">
-      <div class="mega-card">
-        <div class="mega-grid">
-          <div class="mega-intro">
-            <span class="mega-label">Browse projects</span>
-            <h4>Every listing, <em>verified first.</em></h4>
-            <p>RERA-registered homes, commercial spaces and plots across Delhi NCR, priced direct from the developer.</p>
-            <a href="projects.html" class="mega-all">All projects (06)</a>
-          </div>
-          <div class="mega-cats">
-              <a href="projects.html?cat=residential" class="mega-cat"><span class="mega-cat-img"><img src="assets/images/img-2-lg.webp" alt="" style="object-position:32% 50%" loading="lazy" /><b>06 projects</b></span><span class="mega-cat-name">Residential</span><small>Apartments, penthouses and residences</small></a>
-              <a href="projects.html?cat=commercial" class="mega-cat"><span class="mega-cat-img"><img src="assets/images/image.webp" alt="" style="object-position:50% 50%" loading="lazy" /><b>00 projects</b></span><span class="mega-cat-name">Commercial</span><small>Shops, offices and retail</small></a>
-              <a href="projects.html?cat=plots" class="mega-cat"><span class="mega-cat-img"><img src="assets/images/cta.webp" alt="" style="object-position:50% 50%" loading="lazy" /><b>00 projects</b></span><span class="mega-cat-name">Plots</span><small>Land to build on</small></a>
-          </div>
-          <div class="mega-now">
-            <span class="mega-label">Now selling</span>
-            <ul class="mega-proj-list">
-                <li><a href="project-details.html?slug=dlf-privana-south"><span>Privana South</span><small>Gurgaon</small></a></li>
-                <li><a href="project-details.html?slug=sobha-crescent"><span>SOBHA Crescent</span><small>Gurgaon</small></a></li>
-                <li><a href="project-details.html?slug=godrej-tropical-isle"><span>Tropical Isle</span><small>Noida</small></a></li>
-                <li><a href="project-details.html?slug=m3m-the-cullinan"><span>The Cullinan</span><small>Noida</small></a></li>
-                <li><a href="project-details.html?slug=godrej-majesty"><span>Godrej Majesty</span><small>Greater Noida</small></a></li>
-                <li><a href="project-details.html?slug=dlf-one-midtown"><span>One Midtown</span><small>Delhi</small></a></li>
-            </ul>
-          </div>
-        </div>
-        <div class="mega-foot">
-          <span class="mega-label">Popular</span>
-          <a href="projects.html?status=ready-to-move">Ready to Move</a>
-          <a href="projects.html?status=new-launch">New Launches</a>
-          <a href="projects.html?status=under-construction">Under Construction</a>
-          <a href="projects.html?budget=under-2">Under ₹2 Cr</a>
-          <a href="projects.html?budget=5-plus">₹5 Cr +</a>
-        </div>
-      </div>
-    </div>
   </header>
   <div class="mega-scrim" aria-hidden="true"></div>
 
@@ -208,19 +145,17 @@
     </div>
     <div class="offcanvas-body">
       <nav class="mobile-links">
+        <a href="index.html">Home</a><a href="about.html" class="active" aria-current="page">About Us</a>
         <details class="m-acc">
           <summary>Locations <i class="bi bi-plus-lg" aria-hidden="true"></i></summary>
-          <div class="m-acc-body m-list"><a href="locations.html">All Locations</a><a href="projects.html?city=gurgaon">Gurgaon</a><a href="projects.html?city=noida">Noida</a><a href="projects.html?city=greater-noida">Greater Noida</a><a href="projects.html?city=delhi">Delhi</a></div>
+          <div class="m-acc-body m-list"><a href="projects.html?city=gurgaon">Gurgaon</a><a href="projects.html?city=noida">Noida</a><a href="locations.html" class="m-drop">All Locations</a></div>
         </details>
-        <details class="m-acc">
-          <summary>Developers <i class="bi bi-plus-lg" aria-hidden="true"></i></summary>
-          <div class="m-acc-body m-list"><a href="developers.html" class="m-drop">All Developers</a><a href="developer-details.html?slug=dlf">DLF</a><a href="developer-details.html?slug=m3m-india">M3M India</a><a href="developer-details.html?slug=godrej-properties">Godrej Properties</a><a href="developer-details.html?slug=sobha">Sobha</a><a href="developer-details.html?slug=signature-global">Signature Global</a><a href="developer-details.html?slug=emaar-india">Emaar India</a><a href="developer-details.html?slug=elan-group">Elan Group</a><a href="developer-details.html?slug=aipl">AIPL</a><a href="developer-details.html?slug=tata-housing">Tata Housing</a><a href="developer-details.html?slug=smartworld">Smartworld</a></div>
-        </details>
+        <a href="developers.html">Developers</a>
         <details class="m-acc">
           <summary>Projects <i class="bi bi-plus-lg" aria-hidden="true"></i></summary>
-          <div class="m-acc-body m-list"><a href="projects.html" class="m-drop">All Projects</a><a href="projects.html?cat=residential">Residential</a><a href="projects.html?cat=commercial">Commercial</a><a href="projects.html?cat=plots">Plots</a></div>
+          <div class="m-acc-body m-list"><a href="projects.html" class="m-drop">All Projects</a><a href="projects.html?cat=residential">Residential</a><a href="projects.html?cat=commercial">Commercial</a></div>
         </details>
-        <a href="about.html" class="active" aria-current="page">About Us</a><a href="blogs.html">Blogs</a><a href="careers.html">Careers</a><a href="contact.html">Contact Us</a>
+        <a href="blogs.html">Blogs</a><a href="careers.html">Careers</a><a href="contact.html">Contact</a>
       </nav>
       <div class="mobile-contact">
         <a href="tel:+919876543210"><i class="bi bi-telephone"></i> +91 98765 43210</a>
@@ -260,7 +195,7 @@
           <div class="as-story-text">
             <h2 class="as-title">We help families buy, sell and invest in Delhi NCR with complete clarity.</h2>
             <p>Since 2011, Trustify Realty has guided more than 500 families to the right home. We began with a simple idea: the biggest decision most families make deserves an adviser on their side of the table. Not a sales desk. Not a script.</p>
-            <p>Today we work with ten of the region's most respected developers across Gurgaon, Noida, Greater Noida and Delhi, so every option we bring you is verified, priced direct and explained in plain language.</p>
+            <p>Today we work with ten of the region's most respected developers across Gurgaon and Noida, so every option we bring you is verified, priced direct and explained in plain language.</p>
             <button type="button" class="as-call" data-bs-toggle="modal" data-bs-target="#enquiryModal"><span class="as-call-ic" aria-hidden="true"><i class="bi bi-telephone"></i></span>Schedule a call</button>
           </div>
           <div class="as-story-cards">
@@ -293,6 +228,100 @@
             <div class="as-vm-item"><h3>Vision</h3><p>To be the most trusted name in Delhi NCR real estate: the adviser families recommend to the people they love.</p></div>
             <div class="as-vm-item"><h3>Mission</h3><p>To make every property decision clear and fair, with verified homes, transparent pricing, and expert legal and loan support at every step.</p></div>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= PROPERTY BUYING JOURNEY (the road home) ================= -->
+    <section class="aj" id="journey">
+      <div class="container">
+        <div class="aj-head">
+          <div class="aj-orn" aria-hidden="true"><i></i><svg viewBox="0 0 16 16"><path d="M8 0 16 8 8 16 0 8Z" /></svg><i></i></div>
+          <span class="aj-eyebrow">Property Buying Journey</span>
+          <h2 class="aj-title">The Journey to <span class="aj-nw">Your Property,</span> <em>Made Clearer</em></h2>
+          <p class="aj-lead">Six honest steps from the first conversation to the day you hold the keys, with one advisor beside you the whole way.</p>
+        </div>
+        <div class="aj-track">
+          <svg class="aj-road" aria-hidden="true"><path class="aj-road-base" /><path class="aj-road-line" /><path class="aj-road-done" /></svg>
+          <span class="aj-car" aria-hidden="true"><i class="bi bi-house-door"></i></span>
+          <ol class="aj-steps">
+              <li class="aj-step aj-step--l">
+                <span class="aj-medal" aria-hidden="true"><b>01</b></span>
+                <article class="aj-card">
+                  <figure class="aj-arch"><img src="assets/images/val-2.webp" alt="" loading="lazy" /></figure>
+                  <div class="aj-body">
+                    <span class="aj-phase">Step 01 · The brief</span>
+                    <h3>Discover</h3>
+                    <p>We start with your life, not a listing: who the home is for, the daily commute, schools, and a budget you are genuinely comfortable with.</p>
+                    <ul class="aj-gets"><li><i class="bi bi-check2" aria-hidden="true"></i>Needs &amp; budget map</li><li><i class="bi bi-check2" aria-hidden="true"></i>Location fit</li></ul>
+                  </div>
+                </article>
+              </li>
+              <li class="aj-step aj-step--r">
+                <span class="aj-medal" aria-hidden="true"><b>02</b></span>
+                <article class="aj-card">
+                  <figure class="aj-arch"><img src="assets/images/val-6.webp" alt="" loading="lazy" /></figure>
+                  <div class="aj-body">
+                    <span class="aj-phase">Step 02 · The shortlist</span>
+                    <h3>Shortlist</h3>
+                    <p>A handful of RERA-verified options across Gurgaon and Noida, compared honestly on price, delivery record and neighbourhood.</p>
+                    <ul class="aj-gets"><li><i class="bi bi-check2" aria-hidden="true"></i>Verified options only</li><li><i class="bi bi-check2" aria-hidden="true"></i>Side-by-side comparison</li></ul>
+                  </div>
+                </article>
+              </li>
+              <li class="aj-step aj-step--l">
+                <span class="aj-medal" aria-hidden="true"><b>03</b></span>
+                <article class="aj-card">
+                  <figure class="aj-arch"><img src="assets/images/val-9.webp" alt="" loading="lazy" /></figure>
+                  <div class="aj-body">
+                    <span class="aj-phase">Step 03 · The visit</span>
+                    <h3>Experience</h3>
+                    <p>Private, accompanied site visits at your pace, with an advisor who asks the questions you might not think to ask.</p>
+                    <ul class="aj-gets"><li><i class="bi bi-check2" aria-hidden="true"></i>Pick-up on request</li><li><i class="bi bi-check2" aria-hidden="true"></i>Written visit notes</li></ul>
+                  </div>
+                </article>
+              </li>
+              <li class="aj-step aj-step--r">
+                <span class="aj-medal" aria-hidden="true"><b>04</b></span>
+                <article class="aj-card">
+                  <figure class="aj-arch"><img src="assets/images/val-4.webp" alt="" loading="lazy" /></figure>
+                  <div class="aj-body">
+                    <span class="aj-phase">Step 04 · The checks</span>
+                    <h3>Verify</h3>
+                    <p>Title, approvals and the builder-buyer agreement are checked line by line by our legal desk before you commit a rupee.</p>
+                    <ul class="aj-gets"><li><i class="bi bi-check2" aria-hidden="true"></i>Title &amp; approvals</li><li><i class="bi bi-check2" aria-hidden="true"></i>Agreement review</li></ul>
+                  </div>
+                </article>
+              </li>
+              <li class="aj-step aj-step--l">
+                <span class="aj-medal" aria-hidden="true"><b>05</b></span>
+                <article class="aj-card">
+                  <figure class="aj-arch"><img src="assets/images/val-1.webp" alt="" loading="lazy" /></figure>
+                  <div class="aj-body">
+                    <span class="aj-phase">Step 05 · The decision</span>
+                    <h3>Decide</h3>
+                    <p>Developer-direct pricing with zero brokerage, and a loan desk that makes lenders compete for your file.</p>
+                    <ul class="aj-gets"><li><i class="bi bi-check2" aria-hidden="true"></i>Zero brokerage</li><li><i class="bi bi-check2" aria-hidden="true"></i>Loan comparison</li></ul>
+                  </div>
+                </article>
+              </li>
+              <li class="aj-step aj-step--r">
+                <span class="aj-medal" aria-hidden="true"><b>06</b></span>
+                <article class="aj-card">
+                  <figure class="aj-arch"><img src="assets/images/val-10.webp" alt="" loading="lazy" /></figure>
+                  <div class="aj-body">
+                    <span class="aj-phase">Step 06 · The keys</span>
+                    <h3>Belong</h3>
+                    <p>Registration, possession and a careful handover, and the same advisor on call long after you have moved in.</p>
+                    <ul class="aj-gets"><li><i class="bi bi-check2" aria-hidden="true"></i>Possession support</li><li><i class="bi bi-check2" aria-hidden="true"></i>Advisor for life</li></ul>
+                  </div>
+                </article>
+              </li>
+          </ol>
+          <div class="aj-end"><span class="aj-end-ic" aria-hidden="true"><i class="bi bi-key"></i></span><b>Welcome Home</b><span>Keys in hand, advisor still a call away</span></div>
+        </div>
+        <div class="aj-cta">
+          <button type="button" class="btn-accent" data-bs-toggle="modal" data-bs-target="#enquiryModal">Start My Journey <i class="bi bi-arrow-up-right" aria-hidden="true"></i></button>
         </div>
       </div>
     </section>
