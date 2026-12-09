@@ -1147,7 +1147,7 @@
       steps.forEach((s, i) => {
         const c = $('.aj-card', s).getBoundingClientRect();
         const x = cx + (narrow.matches ? (i % 2 ? A : -A) : (i % 2 ? A : -A));
-        const y = c.top - tr.top + Math.min(c.height / 2, 96);
+        const y = c.top - tr.top + (narrow.matches ? 34 : c.height / 2); // middle of the card (top on phones)
         pts.push([x, y]);
         medals[i].style.left = x + 'px';
         medals[i].style.top = y + 'px';
@@ -1180,23 +1180,17 @@
       onUpdate: (self) => { prog = self.progress; paint(); },
       onRefresh: (self) => { prog = self.progress; paint(); },
     });
-    const tl = gsap.timeline({ scrollTrigger: { trigger: sec, start: 'top 75%', once: true } });
-    tl.from($$('.aj-orn i', sec), { scaleX: 0, duration: 1.2, ease: 'expo.out', transformOrigin: (i) => (i ? 'left' : 'right') })
-      .from($('.aj-orn svg', sec), { scale: 0, rotate: -180, duration: 1, ease: 'back.out(2)' }, 0.1)
-      .from($('.aj-eyebrow', sec), { letterSpacing: '.8em', opacity: 0, duration: 1.2, ease: 'expo.out' }, 0.15)
-      .from($('.aj-title', sec), { y: 34, opacity: 0, duration: 1.2, ease: 'expo.out', clearProps: 'transform,opacity' }, 0.25)
-      .fromTo($('.aj-title em', sec), { clipPath: 'inset(-30% 100% -30% 0%)' }, { clipPath: 'inset(-30% 0% -30% 0%)', duration: 1.5, ease: 'power2.inOut' }, 0.6)
-      .from($('.aj-lead', sec), { y: 24, opacity: 0, duration: 1, ease: 'expo.out', clearProps: 'transform,opacity' }, 0.5);
+    gsap.from($$('.aj-head-title > *, .aj-head-note > *', sec), {
+      y: 30, opacity: 0, duration: 1.1, stagger: 0.08, ease: 'expo.out', clearProps: 'transform,opacity',
+      scrollTrigger: { trigger: sec, start: 'top 75%', once: true },
+    });
+    // cards: zoom in (grow from smaller) into place while scrolling (scrubbed, so it follows the scroll both ways).
+    // Scaled from the centre, so the road's milestone points (card centres) don't move.
     steps.forEach((s) => {
       const card = $('.aj-card', s);
-      gsap.from(card, {
-        x: narrow.matches ? 0 : (s.classList.contains('aj-step--r') ? 60 : -60), y: narrow.matches ? 30 : 0, opacity: 0,
-        duration: 1.1, ease: 'expo.out', clearProps: 'transform,opacity',
-        scrollTrigger: { trigger: card, start: 'top 86%', once: true },
-      });
-      gsap.fromTo($('.aj-arch', s), { clipPath: 'inset(100% 0% 0% 0% round 999px 999px 4px 4px)' }, {
-        clipPath: 'inset(0% 0% 0% 0% round 999px 999px 4px 4px)', duration: 1.4, ease: 'expo.inOut', clearProps: 'clipPath',
-        scrollTrigger: { trigger: card, start: 'top 86%', once: true },
+      gsap.fromTo(card, { scale: () => (narrow.matches ? 0.88 : 0.8), opacity: 0 }, {
+        scale: 1, opacity: 1, ease: 'none', transformOrigin: '50% 50%',
+        scrollTrigger: { trigger: s, start: 'top 98%', end: 'top 58%', scrub: 0.6 },
       });
     });
   }
