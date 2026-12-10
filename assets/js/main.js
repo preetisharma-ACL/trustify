@@ -47,6 +47,9 @@
     document.body.classList.toggle('on-hero', y < window.innerHeight * 0.6);
     if (y > 300 && y > lastY + 4) header.classList.add('is-hidden');
     else if (y < lastY - 4 || y < 300) header.classList.remove('is-hidden');
+    // phones: the Call / WhatsApp buttons step aside while reading down, like the header, and return at the end
+    const atEnd = y + window.innerHeight > document.documentElement.scrollHeight - 140;
+    document.body.classList.toggle('fab-away', header.classList.contains('is-hidden') && !atEnd);
     lastY = y;
   };
   if (lenis) lenis.on('scroll', ({ scroll }) => onScroll(scroll));
@@ -371,7 +374,10 @@
     });
     form.addEventListener('submit', (e) => {
       e.preventDefault();
-      if (items.length) choose(items[active >= 0 ? active : 0]);
+      if (items.length) { choose(items[active >= 0 ? active : 0]); return; }
+      // no match: open the project list searched for the term (its empty state offers an advisor)
+      const term = input.value.trim();
+      if (term) { close(); goTo('projects.html?q=' + encodeURIComponent(term)); }
     });
     input.addEventListener('keydown', (e) => {
       if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
@@ -762,6 +768,99 @@
     });
   }
 
+  /* ---------- Form checks: one set of rules and messages for every form ----------
+     Each problem shows a short message under its field (linked with aria-describedby).
+     Phone numbers must be Indian mobiles; email and links are checked only when filled;
+     the consent box must be ticked by the visitor; a CV must be PDF or Word, up to 5 MB. */
+  const FORM_MSG = {
+    name: 'Please enter your name.',
+    phoneEmpty: 'Please enter your mobile number.',
+    phone: 'Enter a valid 10-digit mobile number, like 98xxxxxxxx.',
+    emailEmpty: 'Please enter your email address.',
+    email: 'Enter a valid email address, like name@example.com.',
+    url: 'Enter the full link, starting with https://',
+    consent: 'Please tick this box so we can contact you.',
+    file: 'Attach a PDF or Word file of up to 5 MB.',
+    select: 'Please choose an option.',
+    other: 'Please fill in this field.',
+  };
+  const phoneOk = (v) => /^(\+?91|0)?[6-9]\d{9}$/.test(v.replace(/[\s\-().]/g, ''));
+  const emailOk = (v) => /^[^\s@]+@[^\s@.]+(\.[^\s@.]+)*\.[a-z]{2,}$/i.test(v);
+  function fieldError(el) {
+    const v = (el.value || '').trim();
+    if (el.type === 'checkbox') return el.required && !el.checked ? FORM_MSG.consent : '';
+    if (el.type === 'file') {
+      const f = el.files && el.files[0];
+      if (!f) return el.required ? FORM_MSG.file : '';
+      return /\.(pdf|docx?)$/i.test(f.name) && f.size <= 5 * 1024 * 1024 ? '' : FORM_MSG.file;
+    }
+    if (!v) {
+      if (!el.required) return '';
+      if (el.type === 'tel') return FORM_MSG.phoneEmpty;
+      if (el.type === 'email') return FORM_MSG.emailEmpty;
+      if (el.tagName === 'SELECT') return FORM_MSG.select;
+      return el.name === 'name' ? FORM_MSG.name : FORM_MSG.other;
+    }
+    if (el.type === 'tel') return phoneOk(v) ? '' : FORM_MSG.phone;
+    if (el.type === 'email') return emailOk(v) ? '' : FORM_MSG.email;
+    if (el.type === 'url') return /^https?:\/\/[^\s.]+\.\S+$/i.test(v) ? '' : FORM_MSG.url;
+    return '';
+  }
+  let feSeq = 0;
+  function showFieldError(el, msg) {
+    el.classList.toggle('is-invalid', !!msg);
+    if (msg) el.setAttribute('aria-invalid', 'true'); else el.removeAttribute('aria-invalid');
+    if (!msg) {
+      if (el.feMsg) { el.feMsg.remove(); el.feMsg = null; el.removeAttribute('aria-describedby'); }
+      return;
+    }
+    if (!el.feMsg) {
+      const m = document.createElement('small');
+      m.className = 'fe-msg';
+      m.id = 'feMsg' + (++feSeq);
+      // the underline field style draws its line on the label, so its message goes after it
+      const after = el.closest('.enq-in');
+      const box = el.closest('.ct-in, .cr-file, .form-check, .enq-consent, .mb-3');
+      if (after) after.after(m);
+      else if (box) box.appendChild(m);
+      else el.after(m);
+      el.feMsg = m;
+      el.setAttribute('aria-describedby', m.id);
+    }
+    el.feMsg.textContent = msg;
+  }
+  const formFields = (form) => $$('input:not([type="hidden"]):not(.hp-field), select, textarea', form);
+  function checkForm(form) {
+    let first = null;
+    formFields(form).forEach((el) => {
+      const msg = fieldError(el);
+      showFieldError(el, msg);
+      if (msg && !first) first = el;
+    });
+    if (first) first.focus();
+    return !first;
+  }
+  function watchForm(form) {
+    formFields(form).forEach((el) => {
+      const live = el.type === 'checkbox' || el.type === 'file' || el.tagName === 'SELECT' ? 'change' : 'input';
+      // messages appear on submit; once shown, a message updates as the visitor types.
+      // (no check on leaving a field: a message appearing then would move the Submit button away from the click)
+      el.addEventListener(live, () => { if (el.feMsg) showFieldError(el, fieldError(el)); });
+    });
+  }
+  function clearForm(form) {
+    form.reset();
+    formFields(form).forEach((el) => showFieldError(el, ''));
+  }
+  // after a successful send, move focus to the thank-you note (keeps Esc working in dialogs, and screen readers in place)
+  function focusNote(el) {
+    if (!el) return;
+    el.setAttribute('tabindex', '-1');
+    el.setAttribute('role', 'status');
+    el.focus({ preventScroll: true });
+  }
+  window.TrustifyForms = { checkForm, watchForm, clearForm, focusNote, showFieldError, fieldError };
+
   /* ---------- Enquiry modal ---------- */
   function initModal() {
     const modalEl = $('#enquiryModal');
@@ -775,25 +874,20 @@
     });
     modalEl.addEventListener('hidden.bs.modal', () => {
       startScroll();
+      formFields(form).forEach((el) => showFieldError(el, ''));
       form.classList.remove('d-none');
       success.classList.add('d-none');
     });
+    watchForm(form);
     form.addEventListener('submit', (e) => {
       e.preventDefault();
       if (form.website.value) return; // spam honeypot
-      let ok = true;
-      ['efName', 'efPhone'].forEach((id) => {
-        const input = $('#' + id);
-        const valid = input.value.trim() !== '' && input.checkValidity();
-        input.classList.toggle('is-invalid', !valid);
-        if (!valid) ok = false;
-      });
-      if (!$('#efConsent').checked) ok = false;
-      if (!ok) return;
+      if (!checkForm(form)) return;
       // TODO: send the form data to the client's CRM / email service here.
-      form.reset();
+      clearForm(form);
       form.classList.add('d-none');
       success.classList.remove('d-none');
+      focusNote(success);
     });
   }
 
@@ -857,6 +951,18 @@
     initTestimonials();
   }
   initModal();
+
+  // footer year stays current
+  $$('[data-year]').forEach((el) => { el.textContent = new Date().getFullYear(); });
+
+  // home "All Projects" tiles: counts come from the project list itself
+  const DATA = window.TRUSTIFY_DATA;
+  if (DATA && DATA.projects) {
+    $$('[data-status-count]').forEach((el) => {
+      const n = DATA.projects.filter((p) => p.statusKey === el.dataset.statusCount).length;
+      el.textContent = String(n).padStart(2, '0') + (n === 1 ? ' Project' : ' Projects');
+    });
+  }
   ready();
 
   window.addEventListener('load', () => ScrollTrigger.refresh());
@@ -1068,6 +1174,7 @@
   const T = window.Trustify;
   if (!T || typeof gsap === 'undefined') return;
   const { $, $$, reduceMotion, scrollToTarget } = T;
+  const { checkForm, watchForm, clearForm, focusNote, showFieldError, fieldError } = window.TrustifyForms;
   const page = document.body.dataset.page;
   if (!page) return; // home page: everything it needs is in the site module
   const DESKTOP = '(min-width: 992px)';
@@ -1272,6 +1379,15 @@
     const countLabel = $('#pjCountLabel');
     const pager = $('#pjPages');
     const PER = 6; // residences a page
+    const emptyScript = $('.cta-band-script', empty);
+    const emptyText = $('p', empty);
+    const emptyReset = $('[data-pj-clear]', empty);
+    const emptyAsk = $('.btn-accent', empty);
+    const EMPTY_DEF = { script: emptyScript.textContent, text: emptyText.textContent, reset: emptyReset.textContent, ask: 'Ask an Advisor' };
+    const EMPTY_REQ = {
+      commercial: { script: 'Shared on request', text: 'Commercial spaces are shared privately. Tell us the size, budget and location you need, and an advisor will send the current options.', reset: 'View All Projects', ask: 'Enquire for Commercial', project: 'Commercial enquiry' },
+      plots: { script: 'Shared on request', text: 'Plots are shared privately. Tell us the size, budget and location you need, and an advisor will send the current options.', reset: 'View All Projects', ask: 'Enquire for Plots', project: 'Plots enquiry' },
+    };
     const VALID = { cat: tabs.map((b) => b.dataset.cat) };
     Object.keys(sel).forEach((k) => { VALID[k] = [...sel[k].options].map((o) => o.value); });
     const BLANK = { cat: 'all', city: 'all', type: 'all', status: 'all', budget: 'all', q: '', page: 1 };
@@ -1331,6 +1447,19 @@
         $('b', b).textContent = rows.filter((r) => matches(r, b.dataset.cat)).length; // counts follow the other filters
       });
       Object.keys(sel).forEach((k) => { sel[k].value = state[k]; });
+      // each option says how many residences it would show; options with none are disabled
+      Object.keys(sel).forEach((k) => {
+        const keep = state[k];
+        [...sel[k].options].forEach((o) => {
+          if (o.value === 'all') return;
+          if (!o.dataset.label) o.dataset.label = o.textContent;
+          state[k] = o.value;
+          const n = rows.filter((r) => matches(r, state.cat)).length;
+          o.textContent = `${o.dataset.label} (${n})`;
+          o.disabled = n === 0 && o.value !== keep;
+        });
+        state[k] = keep;
+      });
       if (document.activeElement !== query) query.value = state.q;
       movePill();
       const found = rows.filter((r) => matches(r, state.cat));
@@ -1341,8 +1470,17 @@
       count.textContent = found.length;
       countLabel.textContent = found.length === 1 ? 'residence' : 'residences';
       empty.hidden = found.length > 0;
+      // Commercial and Plots are offered on request: their empty tab invites an enquiry instead
+      const onRequest = !found.length && EMPTY_REQ[state.cat] && FILTERS.every((k) => k === 'cat' || state[k] === BLANK[k]);
+      const E = onRequest ? EMPTY_REQ[state.cat] : EMPTY_DEF;
+      emptyScript.textContent = E.script;
+      emptyText.textContent = E.text;
+      emptyReset.textContent = E.reset;
+      emptyAsk.innerHTML = E.ask + ' <i class="bi bi-arrow-up-right" aria-hidden="true"></i>';
+      emptyAsk.dataset.project = E.project || '';
       renderPager(found.length, pages);
       reset.disabled = FILTERS.every((k) => state[k] === BLANK[k]);
+      form.dispatchEvent(new Event('pj:applied'));
       const q = new URLSearchParams();
       Object.keys(BLANK).forEach((k) => { if (state[k] !== BLANK[k]) q.set(k, state[k]); });
       try { history.replaceState(null, '', window.location.pathname + (q.toString() ? '?' + q : '')); } catch (e) { /* file:// in some browsers */ }
@@ -1352,6 +1490,28 @@
       requestAnimationFrame(() => ScrollTrigger.refresh());
     };
     const toList = () => setTimeout(() => scrollToTarget($('#residences')), 60);
+
+    // phones: the four dropdowns fold behind a "Filters" button so the listings start higher
+    const grid = $('.pj-f-grid', form);
+    const fBtn = document.createElement('button');
+    fBtn.type = 'button';
+    fBtn.className = 'pj-ftoggle';
+    fBtn.setAttribute('aria-expanded', 'false');
+    fBtn.setAttribute('aria-controls', 'pjFields');
+    grid.id = 'pjFields';
+    grid.before(fBtn);
+    const paintToggle = () => {
+      const n = Object.keys(sel).filter((k) => state[k] !== 'all').length;
+      fBtn.innerHTML = `<i class="bi bi-sliders" aria-hidden="true"></i> Filters${n ? ` <b>${n}</b>` : ''}<i class="bi bi-chevron-down pj-ftoggle-ic" aria-hidden="true"></i>`;
+    };
+    fBtn.addEventListener('click', () => {
+      const open = !form.classList.contains('is-fopen');
+      form.classList.toggle('is-fopen', open);
+      fBtn.setAttribute('aria-expanded', String(open));
+      requestAnimationFrame(() => ScrollTrigger.refresh());
+    });
+    Object.keys(sel).forEach((k) => sel[k].addEventListener('change', paintToggle));
+    form.addEventListener('pj:applied', paintToggle);
 
     tabs.forEach((b) => b.addEventListener('click', () => { state.cat = b.dataset.cat; apply(true); }));
     Object.keys(sel).forEach((k) => sel[k].addEventListener('change', () => { state[k] = sel[k].value; apply(true); }));
@@ -1434,24 +1594,17 @@
     pick($('#cfTopic'), params.get('topic'));
     pick($('#cfProject'), params.get('project'));
 
+    watchForm(form);
     form.addEventListener('submit', (e) => {
       e.preventDefault();
       if (form.website.value) return; // spam honeypot
-      let ok = true;
-      ['cfName', 'cfPhone'].forEach((id) => {
-        const input = $('#' + id);
-        const valid = input.value.trim() !== '' && input.checkValidity();
-        input.classList.toggle('is-invalid', !valid);
-        if (!valid) ok = false;
-      });
-      if (!$('#cfConsent').checked) ok = false;
-      if (!ok) { const bad = $('.is-invalid', form); if (bad) bad.focus(); return; }
+      if (!checkForm(form)) return;
       // TODO: send the form data to the client's CRM / email service here.
-      form.reset();
+      clearForm(form);
       form.classList.add('d-none');
       success.classList.remove('d-none');
+      focusNote(success);
     });
-    $$('#cfName, #cfPhone', form).forEach((i) => i.addEventListener('input', () => i.classList.remove('is-invalid')));
 
     if (reduceMotion) return;
     const rise = (targets, trigger, start = 'top 82%') => gsap.from(targets, {
@@ -1474,19 +1627,17 @@
   // TODO: send the form data to the client's CRM / HR inbox here.
   function leadForms() {
     $$('.js-lead').forEach((form) => {
+      watchForm(form);
       form.addEventListener('submit', (e) => {
         e.preventDefault();
         if (form.website && form.website.value) return; // spam honeypot
-        const bad = [...form.querySelectorAll('input[required], select[required]')].filter((i) => !i.value.trim() || !i.checkValidity());
-        form.querySelectorAll('.is-invalid').forEach((i) => i.classList.remove('is-invalid'));
-        if (bad.length) { bad.forEach((i) => i.classList.add('is-invalid')); bad[0].focus(); return; }
-        form.reset();
+        if (!checkForm(form)) return;
+        clearForm(form);
         const ok = $('.lead-ok', form);
-        if (ok) { ok.hidden = false; setTimeout(() => { ok.hidden = true; }, 8000); }
+        if (ok) { ok.hidden = false; focusNote(ok); setTimeout(() => { ok.hidden = true; }, 8000); }
         const name = $('#crCvName');
-        if (name) name.textContent = 'Attach your CV (PDF or Word)';
+        if (name) name.textContent = 'Attach your CV (PDF or Word, up to 5 MB)';
       });
-      form.querySelectorAll('input').forEach((i) => i.addEventListener('input', () => i.classList.remove('is-invalid')));
     });
   }
 
@@ -1624,7 +1775,10 @@
       setTimeout(() => $('#careerForm input[name="name"]').focus({ preventScroll: true }), 900);
     }));
     const cv = $('#crCv');
-    cv.addEventListener('change', () => { $('#crCvName').textContent = cv.files.length ? cv.files[0].name : 'Attach your CV (PDF or Word)'; });
+    cv.addEventListener('change', () => {
+      $('#crCvName').textContent = cv.files.length ? cv.files[0].name : 'Attach your CV (PDF or Word, up to 5 MB)';
+      showFieldError(cv, fieldError(cv)); // wrong type or too large: say so straight away
+    });
     riseIn('.cr-perk', '.cr-perks');
     riseIn('.cr-role', '.cr-roles');
   }
@@ -1644,7 +1798,7 @@
     const card = (p) => {
       const ready = p.statusKey === 'ready-to-move' ? ' badge-ready' : '';
       return `<div class="col-md-6 col-lg-4"><article class="project-card">
-        <a class="project-img" href="project-details.html?slug=${p.slug}"><img src="${p.img}" alt="${esc(p.name)}: artistic impression" loading="lazy" /><span class="badge-status${ready}">${esc(p.status)}</span></a>
+        <a class="project-img" href="project-details.html?slug=${p.slug}"><img src="${p.thumb || p.img}" alt="${esc(p.name)}: artistic impression" loading="lazy" /><span class="badge-status${ready}">${esc(p.status)}</span></a>
         <div class="project-body"><h3><a href="project-details.html?slug=${p.slug}">${esc(p.name)}</a></h3>
         <p class="project-loc"><i class="bi bi-geo-alt"></i> ${esc(p.location)}</p>
         <ul class="project-specs"><li><i class="bi bi-door-open"></i>${esc(p.config)}</li><li><i class="bi bi-arrows-angle-expand"></i>${esc(p.size)}</li></ul>
@@ -1730,7 +1884,7 @@
     const ready = p.statusKey === 'ready-to-move' ? ' badge-ready' : '';
     const href = 'project-details.html?slug=' + p.slug;
     return `<div class="col-md-6 col-lg-4" data-status="${p.statusKey}"><article class="project-card">
-      <a class="project-img" href="${href}"><img src="${p.img}" alt="${esc(p.name)}: artistic impression" loading="lazy" /><span class="badge-status${ready}">${esc(p.status)}</span></a>
+      <a class="project-img" href="${href}"><img src="${p.thumb || p.img}" alt="${esc(p.name)}: artistic impression" loading="lazy" /><span class="badge-status${ready}">${esc(p.status)}</span></a>
       <div class="project-body"><h3><a href="${href}">${esc(p.name)}</a></h3>
       <p class="project-loc"><i class="bi bi-geo-alt"></i> ${esc(p.location)}</p>
       <ul class="project-specs"><li><i class="bi bi-door-open"></i>${esc(p.config)}</li><li><i class="bi bi-arrows-angle-expand"></i>${esc(p.size)}</li></ul>
@@ -1758,7 +1912,17 @@
     const view = $('#dvView');
     if (!D || !view) return;
     const slug = new URLSearchParams(location.search).get('slug');
-    const V = D.developers.find((d) => d.key === slug) || D.developers[0];
+    const V = slug ? D.developers.find((d) => d.key === slug) : D.developers[0];
+    if (!V) {
+      // unknown developer link: say so plainly instead of showing another developer's page
+      document.title = 'Developer not found | Trustify Realty';
+      $$('[data-dv-name], [data-dv-crumb]').forEach((el) => { el.textContent = 'Developer not found'; });
+      $$('[data-dv-lead]').forEach((el) => { el.textContent = 'This developer link is not valid any more. Browse all our partner developers instead.'; });
+      const eb = $('#dvEyebrow'); if (eb) eb.textContent = 'Partner developer';
+      const hb = $('#dvHero'); if (hb) hb.innerHTML = '';
+      view.innerHTML = `<div class="dvd-empty"><span class="cta-band-script">Not found</span><p>We could not find that developer. Our partner list has every developer we work with in Gurgaon and Noida.</p><div class="pj-empty-btns"><a class="btn-outline" href="developers.html">All Developers</a><button type="button" class="btn-accent" data-bs-toggle="modal" data-bs-target="#enquiryModal">Ask an Advisor <i class="bi bi-arrow-up-right" aria-hidden="true"></i></button></div></div>`;
+      return;
+    }
     const cityName = (k) => (D.cities.find((c) => c.key === k) || {}).name || k;
     const list = D.projects.filter((p) => p.developer === V.key);
     const count = (k) => list.filter((p) => p.statusKey === k).length;
@@ -1799,7 +1963,7 @@
     const tabs = list.length > 1 && present.length > 1
       ? `<div class="dvd-tabs" role="group" aria-label="Filter by status"><button type="button" class="is-active" data-dv-status="all" aria-pressed="true">All <b>${list.length}</b></button>${present.map((k) => `<button type="button" data-dv-status="${k}" aria-pressed="false">${esc(label(k))} <b>${count(k)}</b></button>`).join('')}</div>`
       : '';
-    // developers with no listed projects show only the About block (no projects section)
+    // developers with no listed projects: a short note and an enquiry pre-filled with the developer
     const projects = list.length
       ? `<div class="dvd-projects" id="projects">
         <div class="dvd-bar">
@@ -1808,7 +1972,11 @@
         </div>
         <div class="row g-4 dvd-grid">${list.map(projectCard).join('')}</div>
       </div>`
-      : '';
+      : `<div class="dvd-projects dvd-empty" id="projects">
+        <span class="cta-band-script">Shared on request</span>
+        <p>${esc(V.name)} projects in ${esc(V.cities.map(cityName).join(' and '))} are shared privately, with current availability and price sheets. Tell us what you are looking for and an advisor will send the options.</p>
+        <div class="pj-empty-btns"><a class="btn-outline" href="projects.html">View All Projects</a><button type="button" class="btn-accent" data-bs-toggle="modal" data-bs-target="#enquiryModal" data-project="${esc(V.name)} projects">Enquire about ${esc(V.name)} <i class="bi bi-arrow-up-right" aria-hidden="true"></i></button></div>
+      </div>`;
 
     view.innerHTML = `
       <div class="dvp">

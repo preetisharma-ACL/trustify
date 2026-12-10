@@ -17,7 +17,7 @@ window.TRUSTIFY_DATA = {
       "type": "Apartments",
       "desc": "Four bedroom residences and penthouses by DLF, part of the 25-acre Privana development in Sector 77, off the Southern Peripheral Road.",
       "img": "assets/images/pj-dlf-privana-south.webp",
-      "thumb": "assets/images/pj-dlf-privana-south.webp",
+      "thumb": "assets/images/pj-dlf-privana-south-card.webp",
       "developer": "dlf",
       "cat": "residential"
     },
@@ -37,7 +37,7 @@ window.TRUSTIFY_DATA = {
       "type": "Apartments",
       "desc": "SOBHA's new launch on Golf Course Extension Road: three and four bedroom residences on a 12-acre site looking towards the Aravallis.",
       "img": "assets/images/pj-sobha-crescent.webp",
-      "thumb": "assets/images/pj-sobha-crescent.webp",
+      "thumb": "assets/images/pj-sobha-crescent-card.webp",
       "developer": "sobha",
       "cat": "residential"
     },
@@ -57,7 +57,7 @@ window.TRUSTIFY_DATA = {
       "type": "Apartments",
       "desc": "Three and four bedroom homes by Godrej Properties in Sector 146, close to the Aqua Line metro on the Noida–Greater Noida Expressway.",
       "img": "assets/images/pj-godrej-tropical-isle.webp",
-      "thumb": "assets/images/pj-godrej-tropical-isle.webp",
+      "thumb": "assets/images/pj-godrej-tropical-isle-card.webp",
       "developer": "godrej-properties",
       "cat": "residential"
     },
@@ -77,7 +77,7 @@ window.TRUSTIFY_DATA = {
       "type": "Apartments",
       "desc": "Large three, four and five bedroom residences by M3M in Sector 94, at the Delhi end of the Noida Expressway.",
       "img": "assets/images/pj-m3m-the-cullinan.webp",
-      "thumb": "assets/images/pj-m3m-the-cullinan.webp",
+      "thumb": "assets/images/pj-m3m-the-cullinan-card.webp",
       "developer": "m3m-india",
       "cat": "residential"
     },
@@ -97,7 +97,7 @@ window.TRUSTIFY_DATA = {
       "type": "Apartments",
       "desc": "Four and five bedroom residences by Godrej Properties in Sector 43, in established central Noida close to Sector 18.",
       "img": "assets/images/pj-godrej-woods.webp",
-      "thumb": "assets/images/pj-godrej-woods.webp",
+      "thumb": "assets/images/pj-godrej-woods-card.webp",
       "developer": "godrej-properties",
       "cat": "residential"
     },
@@ -117,7 +117,7 @@ window.TRUSTIFY_DATA = {
       "type": "Apartments",
       "desc": "Ready three and four bedroom residences by DLF in Sector 54, right on Golf Course Road.",
       "img": "assets/images/pj-dlf-the-crest.webp",
-      "thumb": "assets/images/pj-dlf-the-crest.webp",
+      "thumb": "assets/images/pj-dlf-the-crest-card.webp",
       "developer": "dlf",
       "cat": "residential"
     }
