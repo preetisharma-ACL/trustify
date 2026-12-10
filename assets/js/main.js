@@ -600,6 +600,7 @@
 
     // counters run up once they are in view
     const stats = $('.who-stats', section);
+    if (!stats) return;
     gsap.from(stats, { opacity: 0, y: 20, duration: 0.9, ease: 'expo.out', scrollTrigger: { trigger: stats, start: 'top 88%', once: true } });
     $$('[data-who-count]', stats).forEach((el) => {
       const end = +el.dataset.whoCount, pad = +(el.dataset.pad || 0), o = { v: 0 };
@@ -947,9 +948,9 @@
     initOffer();
     initWhy();
     initPartners();
-    initValues();
     initTestimonials();
   }
+  if ($('.values')) initValues();
   initModal();
 
   // footer year stays current
@@ -1176,7 +1177,7 @@
   const { $, $$, reduceMotion, scrollToTarget } = T;
   const { checkForm, watchForm, clearForm, focusNote, showFieldError, fieldError } = window.TrustifyForms;
   const page = document.body.dataset.page;
-  if (!page) return; // home page: everything it needs is in the site module
+  if (!page) { journey(); return; } // home page: the rest of what it needs is in the site module
   const DESKTOP = '(min-width: 992px)';
 
   /* ---------- Shared scroll motion ---------- */

@@ -3361,3 +3361,17 @@ body[data-page="404"] .site-header { background: #13143A; }
 
 .nf { padding-top: clamp(170px, 24vh, 230px); }
 @media (max-width: 575.98px) { .nf { padding-top: 140px; } }
+
+/* ---------- Home partners: six logos, 3 x 2 grid ---------- */
+.partner-grid { grid-template-columns: repeat(3, 1fr); }
+.partner-cell:nth-child(n) { border-right: 1px solid #DDD2C2; border-bottom: 1px solid #DDD2C2; }
+.partner-cell:nth-child(3n) { border-right: 0; }
+.partner-cell:nth-child(n+4) { border-bottom: 0; }
+@media (max-width: 991.98px) {
+  .partner-grid { grid-template-columns: repeat(2, 1fr); }
+  .partner-cell:nth-child(n) { border-right: 1px solid #DDD2C2; border-bottom: 1px solid #DDD2C2; }
+  .partner-cell:nth-child(2n) { border-right: 0; }
+  .partner-cell:nth-child(n+5) { border-bottom: 0; }
+}
+/* Discover Trustify Realty now follows Why Choose Us */
+.why + .featured { padding-top: clamp(56px, 6vw, 88px); }
