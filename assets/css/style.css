@@ -3433,3 +3433,33 @@ body[data-page="404"] .site-header { background: #13143A; }
 
 /* journey: button sits under the intro text, top right */
 .aj-head-note .aj-head-btn { margin-top: 8px; }
+
+/* Hero on phones and tablets: keep the video clear. Shade only the top and bottom edges and a soft patch
+   behind the text (the old full-screen shade made the video look faded). */
+@media (max-width: 991.98px) {
+  .hero-shade {
+    background:
+      radial-gradient(ellipse 95% 30% at 50% 53%, rgba(0, 0, 0, .34) 0%, rgba(0, 0, 0, 0) 100%),
+      linear-gradient(180deg, rgba(0, 0, 0, .5) 0%, rgba(0, 0, 0, 0) 17%, rgba(0, 0, 0, 0) 82%, rgba(0, 0, 0, .5) 100%) !important;
+  }
+  .hx-title, .hx-lead { text-shadow: 0 2px 16px rgba(0, 0, 0, .55), 0 1px 3px rgba(0, 0, 0, .35); }
+  .hx-lead { color: #fff; }
+}
+
+/* Hero on phones: one screen tall. The headline and text keep their natural height at the bottom, on black;
+   the video takes all the space above them and fades into that black, so the text is always fully on screen,
+   whatever the phone's height. */
+@media (max-width: 767.98px) {
+  .hero { display: flex; flex-direction: column; height: auto; min-height: 100vh; min-height: 100svh; background: #000; }
+  .hero-media { position: relative; inset: auto; flex: 100 1 auto; height: auto; min-height: 300px; max-height: 70vh; max-height: 70svh; }
+  .hero-video { container-type: size; }
+  .hero-video iframe { width: max(100cqw, calc(100cqh * 16 / 9)); height: max(100cqh, calc(100cqw * 9 / 16)); }
+  .hero-shade {
+    background: linear-gradient(180deg, rgba(0, 0, 0, .45) 0%, rgba(0, 0, 0, 0) 16%, rgba(0, 0, 0, 0) 55%, rgba(0, 0, 0, .7) 80%, #000 94%) !important;
+  }
+  /* the video stops a little above the edge, under solid black: some phones round the video's clip and the
+     shade to different pixel rows and showed a bright 1px line across the headline */
+  .hero-scene { bottom: 16px; }
+  .hx { position: relative; inset: auto; min-height: 0; flex: 1 0 auto; justify-content: center; margin-top: -84px; }
+  .hx-inner { flex: none; padding-top: 0; padding-bottom: 28px; }
+}
