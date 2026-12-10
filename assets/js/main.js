@@ -325,10 +325,16 @@
     listen();
     placeMasks();
 
-    // no need to keep decoding video while the hero is off screen
-    if ('IntersectionObserver' in window) {
-      new IntersectionObserver(([en]) => { if (heard) send(en.isIntersecting ? 'playVideo' : 'pauseVideo'); }).observe(box.closest('.hero'));
-    }
+    // The video keeps playing while the hero is off screen: pausing and resuming it would make YouTube
+    // draw its pause button again when the visitor scrolls back. If the browser itself paused it (tab in the
+    // background, or the page restored with the Back button), start it again under the blur patches.
+    const wake = () => {
+      if (!heard) return;
+      maskOn(4300);
+      if (state !== 1) send('playVideo');
+    };
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) wake(); });
+    window.addEventListener('pageshow', (e) => { if (e.persisted) wake(); });
   }
 
   /* ---------- Hero: scroll shrink ---------- */
