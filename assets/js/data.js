@@ -145,7 +145,6 @@ window.TRUSTIFY_DATA = {
       "img": "assets/images/pj-godrej-tropical-isle.webp",
       "text": "Expressway sectors with wide roads, metro links and some of NCR's greenest neighbourhoods.",
       "markets": [
-        "Noida",
         "Noida Expressway",
         "Central Noida",
         "Greater Noida West",
