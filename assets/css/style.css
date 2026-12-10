@@ -3430,3 +3430,6 @@ body[data-page="404"] .site-header { background: #13143A; }
   .modal-form .form-check { margin-bottom: 18px !important; }
   .modal-form .form-check-label { font-size: .78rem; }
 }
+
+/* journey: button sits under the intro text, top right */
+.aj-head-note .aj-head-btn { margin-top: 8px; }
