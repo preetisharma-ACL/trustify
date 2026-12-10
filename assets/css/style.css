@@ -3387,7 +3387,9 @@ body[data-page="404"] .site-header { background: #13143A; }
   transform: translate(-50%, -50%);
 }
 .hero-video.is-failed { visibility: hidden; }
-/* soft blur patches over YouTube's own pause button / title / logo while it shows them (placed by main.js) */
+/* loading: still rendered (so YouTube starts normally) but transparent, so the photo underneath shows */
+.hero-video.is-loading { opacity: 0; }
+/* soft blur patches over YouTube's own pause button / title / logo / line while it shows them (placed by main.js) */
 .yt-mask {
   position: absolute; z-index: 2; pointer-events: none; opacity: 0;
   -webkit-backdrop-filter: blur(22px) brightness(.92); backdrop-filter: blur(22px) brightness(.92);
@@ -3395,6 +3397,7 @@ body[data-page="404"] .site-header { background: #13143A; }
   transition: opacity .8s ease;
 }
 .hero-video.is-masking .yt-mask { opacity: 1; transition: none; }
-.yt-mask--c { -webkit-backdrop-filter: blur(40px) brightness(.97); backdrop-filter: blur(40px) brightness(.97); }
-.yt-mask--h { -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); -webkit-mask-image: linear-gradient(transparent, #000 35%, #000 65%, transparent); mask-image: linear-gradient(transparent, #000 35%, #000 65%, transparent); }
+/* centre: lifted a little so the grey of YouTube's button does not leave a dark smudge; very soft edge */
+.yt-mask--c { -webkit-backdrop-filter: blur(34px) brightness(1.07); backdrop-filter: blur(34px) brightness(1.07); -webkit-mask-image: radial-gradient(closest-side, #000 48%, rgba(0,0,0,.5) 74%, transparent 100%); mask-image: radial-gradient(closest-side, #000 48%, rgba(0,0,0,.5) 74%, transparent 100%); }
+.yt-mask--h { -webkit-backdrop-filter: blur(1.5px); backdrop-filter: blur(1.5px); -webkit-mask-image: linear-gradient(transparent, #000 35%, #000 65%, transparent); mask-image: linear-gradient(transparent, #000 35%, #000 65%, transparent); }
 @media (prefers-reduced-motion: reduce) { .hero-video { display: none; } }
