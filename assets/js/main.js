@@ -203,8 +203,119 @@
           bgs[index].classList.add('is-active');
         }, 7000);
       },
+      stop: () => { clearInterval(timer); timer = null; },
     };
   })();
+
+  /* ---------- Hero: background video (YouTube, muted loop) ----------
+     The hero opens straight on the video, with no effect. The airport photo is a backup only:
+     it is downloaded and shown just when the video cannot play (reduced motion, data saver, or YouTube failing). */
+  function heroBackup(on) {
+    const bg = $('.hero-fallback');
+    if (!bg) return;
+    if (on) {
+      $$('source[data-srcset]', bg).forEach((el) => { el.srcset = el.dataset.srcset; delete el.dataset.srcset; });
+      $$('img[data-src]', bg).forEach((el) => { el.src = el.dataset.src; delete el.dataset.src; });
+    }
+    bg.classList.toggle('is-active', on);
+  }
+  function initHeroVideo() {
+    const box = $('.hero-video');
+    if (!box) return;
+    const conn = navigator.connection;
+    if (reduceMotion || (conn && conn.saveData)) { heroBackup(true); return; }
+    const id = box.dataset.yt;
+    const web = /^https?:$/.test(location.protocol);
+    const f = document.createElement('iframe');
+    f.src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&mute=1'
+      + '&controls=0&playsinline=1&rel=0&modestbranding=1&disablekb=1&iv_load_policy=3&fs=0&enablejsapi=1'
+      + (web ? '&origin=' + encodeURIComponent(location.origin) : '');
+    f.title = 'Trustify Realty background video';
+    f.allow = 'autoplay; encrypted-media; picture-in-picture';
+    f.referrerPolicy = 'strict-origin-when-cross-origin';
+    f.tabIndex = -1;
+    f.setAttribute('aria-hidden', 'true');
+
+    let heard = false, playing = false, time = 0, dur = 0, retries = 0, lastErr = null, state = null;
+    // Shown from the first moment, as it is. YouTube draws its own pause button (plus title and logo) over the
+    // first ~3 s of every start, loop and resume, and it cannot be turned off: soft blur patches cover those spots
+    // for that time. They are placed from the player's size, so they stay on target at every screen size.
+    const masks = ['c', 't', 'l', 'h'].map((k) => {
+      const m = document.createElement('span');
+      m.className = 'yt-mask yt-mask--' + k;
+      box.appendChild(m);
+      return m;
+    });
+    const placeMasks = () => {
+      const W = f.offsetWidth, H = f.offsetHeight;
+      if (!W) return;
+      const L = (box.offsetWidth - W) / 2, T = (box.offsetHeight - H) / 2;
+      const put = (m, x, y, w, h) => Object.assign(m.style, { left: x - w / 2 + 'px', top: y - h / 2 + 'px', width: w + 'px', height: h + 'px' });
+      put(masks[0], L + W / 2, T + H / 2, 200, 200);  // pause button, centre of the player
+      put(masks[1], L + 130, T + 38, 330, 120);       // channel avatar + title, top left
+      put(masks[2], L + W - 90, T + H - 36, 190, 90); // YouTube logo, bottom right
+      put(masks[3], box.offsetWidth / 2, T + H / 2, box.offsetWidth + 40, 22); // thin line YouTube draws across the middle
+    };
+    let maskTimer = null;
+    const maskOn = () => {
+      box.classList.add('is-masking');
+      clearTimeout(maskTimer);
+      maskTimer = setTimeout(() => box.classList.remove('is-masking'), 4200);
+    };
+    placeMasks();
+    maskOn();
+    window.addEventListener('resize', placeMasks);
+    const send = (func, args = []) => f.contentWindow && f.contentWindow.postMessage(JSON.stringify({ event: 'command', func, args }), '*');
+    // video failed: hide it, show the backup photo, then try to pick the video up where it stopped
+    const fail = () => {
+      playing = false;
+      box.classList.add('is-failed');
+      heroBackup(true);
+      if (retries++ < 2) setTimeout(() => send('loadVideoById', [{ videoId: id, startSeconds: Math.max(0, time - 0.5) }]), 1500);
+    };
+    // nothing playing after 8 seconds (blocked or offline): fall back to the photo
+    const stall = setTimeout(() => { if (!playing) fail(); }, 8000);
+    window.addEventListener('message', (e) => {
+      if (e.source !== f.contentWindow) return;
+      let d;
+      try { d = typeof e.data === 'string' ? JSON.parse(e.data) : e.data; } catch (err) { return; }
+      if (!d || d.info == null) return;
+      heard = true;
+      if (d.event === 'onError') { fail(); return; }
+      const info = typeof d.info === 'object' ? d.info : { playerState: d.info };
+      if (typeof info.duration === 'number' && info.duration) dur = info.duration;
+      if (typeof info.currentTime === 'number') time = info.currentTime;
+      const err = info.videoData && info.videoData.errorCode;
+      if (err && err !== lastErr) { lastErr = err; fail(); return; }
+      if (typeof info.playerState === 'number' && info.playerState !== state) {
+        // (re)entering "playing" after a start, buffering, loop or resume: YouTube shows its button again
+        if (info.playerState === 1) maskOn(); else if (info.playerState === 3 || info.playerState === 2) box.classList.add('is-masking');
+        state = info.playerState;
+      }
+      if (info.playerState === 1 && !playing) {
+        playing = true;
+        lastErr = null;
+        clearTimeout(stall);
+        box.classList.remove('is-failed');
+      }
+      if (playing && info.playerState === -1) { fail(); return; } // dropped back to "unstarted" mid-play
+      // loop by jumping back to the start ourselves (YouTube's own loop reloads the whole player)
+      if ((dur && time >= dur - 0.4) || info.playerState === 0) { time = 0; send('seekTo', [0, true]); send('playVideo'); }
+    });
+    f.addEventListener('load', () => {
+      let n = 0;
+      const ping = () => f.contentWindow.postMessage(JSON.stringify({ event: 'listening', id: 'heroVideo', channel: 'widget' }), '*');
+      ping();
+      const t = setInterval(() => { if (heard || ++n > 30) { clearInterval(t); return; } ping(); }, 400);
+    });
+    box.insertBefore(f, box.firstChild);
+    placeMasks();
+
+    // no need to keep decoding video while the hero is off screen
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(([en]) => { if (heard) send(en.isIntersecting ? 'playVideo' : 'pauseVideo'); }).observe(box.closest('.hero'));
+    }
+  }
 
   /* ---------- Hero: scroll shrink ---------- */
   function initHero() {
@@ -939,7 +1050,10 @@
   window.Trustify = { $, $$, lenis, reduceMotion, scrollToTarget, stopScroll, startScroll, goTo, introFired: false };
   warmImages();
   initSearch(initMega());
-  if (isHome) { initHero(); initMobileSearch(); }
+  if (isHome) {
+    initHero(); initMobileSearch();
+    initHeroVideo(); // starts loading at once, so it can take over from the opening image after 2 seconds
+  }
   initReveals();
   initCounters();
   if (isHome) {

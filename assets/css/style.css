@@ -3375,3 +3375,26 @@ body[data-page="404"] .site-header { background: #13143A; }
 }
 /* Discover Trustify Realty now follows Why Choose Us */
 .why + .featured { padding-top: clamp(56px, 6vw, 88px); }
+
+/* ---------- Hero background video: shown from the start, as it is, no effect ---------- */
+.hero-video {
+  --hh: max(100svh, 620px);
+  position: absolute; inset: 0; z-index: 1; overflow: hidden; pointer-events: none;
+}
+.hero-video iframe {
+  position: absolute; top: 50%; left: 50%; border: 0;
+  width: max(100%, calc(var(--hh) * 16 / 9)); height: max(100%, calc(100vw * 9 / 16));
+  transform: translate(-50%, -50%);
+}
+.hero-video.is-failed { visibility: hidden; }
+/* soft blur patches over YouTube's own pause button / title / logo while it shows them (placed by main.js) */
+.yt-mask {
+  position: absolute; z-index: 2; pointer-events: none; opacity: 0;
+  -webkit-backdrop-filter: blur(22px) brightness(.92); backdrop-filter: blur(22px) brightness(.92);
+  -webkit-mask-image: radial-gradient(closest-side, #000 62%, transparent 100%); mask-image: radial-gradient(closest-side, #000 62%, transparent 100%);
+  transition: opacity .8s ease;
+}
+.hero-video.is-masking .yt-mask { opacity: 1; transition: none; }
+.yt-mask--c { -webkit-backdrop-filter: blur(40px) brightness(.97); backdrop-filter: blur(40px) brightness(.97); }
+.yt-mask--h { -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); -webkit-mask-image: linear-gradient(transparent, #000 35%, #000 65%, transparent); mask-image: linear-gradient(transparent, #000 35%, #000 65%, transparent); }
+@media (prefers-reduced-motion: reduce) { .hero-video { display: none; } }
