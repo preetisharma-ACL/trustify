@@ -3461,5 +3461,13 @@ body[data-page="404"] .site-header { background: #13143A; }
      shade to different pixel rows and showed a bright 1px line across the headline */
   .hero-scene { bottom: 16px; }
   .hx { position: relative; inset: auto; min-height: 0; flex: 1 0 auto; justify-content: center; margin-top: -84px; }
-  .hx-inner { flex: none; padding-top: 0; padding-bottom: 28px; }
+  .hx-inner { flex: none; padding-top: 0; padding-bottom: 28px; position: relative; z-index: 1; }
+  /* solid black band over the video's bottom edge (the text block starts 84px above it), behind the text:
+     covers that edge even while the scroll effect enlarges and shifts the video */
+  .hx::before { content: ""; position: absolute; left: 0; right: 0; top: 76px; height: 16px; background: #000; pointer-events: none; }
+}
+
+/* phones: no blur patches over YouTube's start-up pause button (it is simply left visible) */
+@media (max-width: 767.98px) {
+  .yt-mask { display: none !important; }
 }
