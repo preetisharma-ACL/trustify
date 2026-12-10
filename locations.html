@@ -292,10 +292,15 @@
       <div class="modal-content enquiry-modal">
         <button type="button" class="btn-close modal-x" data-bs-dismiss="modal" aria-label="Close"></button>
         <div class="row g-0">
-          <div class="col-md-5 d-none d-md-block">
+          <div class="col-md-5">
             <div class="modal-side">
-              <img src="assets/images/us-1668362005281.webp" alt="" width="700" height="651" />
-              <div class="modal-side-text"><h4>Book a Site Visit</h4><p>An advisor calls back within 30 minutes during working hours.</p></div>
+              <img src="assets/images/us-1668362005281.webp" alt="" width="700" height="651" loading="lazy" />
+              <div class="modal-side-text">
+                <span class="modal-side-eyebrow">Trustify Realty</span>
+                <h4>Book a Site Visit</h4>
+                <p>An advisor calls back within 30 minutes during working hours.</p>
+                <ul class="modal-chips"><li><i class="bi bi-patch-check"></i>RERA-approved</li><li><i class="bi bi-cash-coin"></i>Zero brokerage</li><li><i class="bi bi-car-front"></i>Free site visit</li></ul>
+              </div>
             </div>
           </div>
           <div class="col-md-7">
@@ -303,9 +308,9 @@
               <form id="enquiryForm" novalidate>
                 <span class="eyebrow">Book a Site Visit</span>
                 <h3 id="enquiryTitle">Tell us how to reach you</h3>
-                <div class="mb-3"><label class="visually-hidden" for="efName">Full name</label><input class="form-control" id="efName" name="name" placeholder="Full name*" autocomplete="name" required /></div>
-                <div class="mb-3"><label class="visually-hidden" for="efPhone">Phone</label><input class="form-control" id="efPhone" name="phone" type="tel" inputmode="tel" placeholder="Phone*" autocomplete="tel" required maxlength="16" /></div>
-                <div class="mb-3"><label class="visually-hidden" for="efCity">City</label><input class="form-control" id="efCity" name="city" placeholder="City" autocomplete="address-level2" /></div>
+                <div class="mb-3"><label class="visually-hidden" for="efName">Full name</label><div class="ef-field"><i class="bi bi-person" aria-hidden="true"></i><input class="form-control" id="efName" name="name" placeholder="Full name*" autocomplete="name" required /></div></div>
+                <div class="mb-3"><label class="visually-hidden" for="efPhone">Phone</label><div class="ef-field"><i class="bi bi-telephone" aria-hidden="true"></i><input class="form-control" id="efPhone" name="phone" type="tel" inputmode="tel" placeholder="Phone*" autocomplete="tel" required maxlength="16" /></div></div>
+                <div class="mb-3"><label class="visually-hidden" for="efCity">City</label><div class="ef-field"><i class="bi bi-geo-alt" aria-hidden="true"></i><input class="form-control" id="efCity" name="city" placeholder="City" autocomplete="address-level2" /></div></div>
                 <input type="hidden" id="efProject" name="project" value="" />
                 <input type="text" name="website" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true" />
                 <div class="form-check mb-4"><input class="form-check-input" type="checkbox" id="efConsent" required /><label class="form-check-label" for="efConsent">I agree to be contacted by Trustify Realty about my enquiry, as set out in the <a href="privacy-policy.html">Privacy Policy</a>.</label></div>
