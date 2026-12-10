@@ -1385,8 +1385,8 @@
       e.preventDefault();
       const oc = bootstrap.Offcanvas.getInstance($('#mobileNav'));
       if (oc) oc.hide();
-      if (!url.search) { scrollToTarget(0); return; }
-      clear();
+      clear(); // a plain projects.html link ("All projects") resets every filter
+      if (!url.search) { apply(true); toList(); return; }
       fromParams(url.searchParams);
       apply(true);
       toList();
