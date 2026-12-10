@@ -1648,7 +1648,7 @@
         <div class="project-body"><h3><a href="project-details.html?slug=${p.slug}">${esc(p.name)}</a></h3>
         <p class="project-loc"><i class="bi bi-geo-alt"></i> ${esc(p.location)}</p>
         <ul class="project-specs"><li><i class="bi bi-door-open"></i>${esc(p.config)}</li><li><i class="bi bi-arrows-angle-expand"></i>${esc(p.size)}</li></ul>
-        <div class="project-foot"><div><small>${esc(p.priceLabel)}</small><strong>${esc(p.price)}</strong></div><button class="arrow-btn" data-bs-toggle="modal" data-bs-target="#enquiryModal" data-project="${esc(p.name)}" aria-label="Enquire about ${esc(p.name)}"><i class="bi bi-arrow-up-right"></i></button></div>
+        <div class="project-foot"><div><small>${esc(p.priceLabel)}</small><strong>${esc(p.price)}</strong></div><a class="arrow-btn" href="project-details.html?slug=${p.slug}" aria-label="View details of ${esc(p.name)}"><i class="bi bi-arrow-up-right"></i></a></div>
         </div></article></div>`;
     };
     const link = (c, d) => 'locations.html' + (c ? '?city=' + c + (d ? '&dev=' + d : '') : '');
@@ -1734,7 +1734,7 @@
       <div class="project-body"><h3><a href="${href}">${esc(p.name)}</a></h3>
       <p class="project-loc"><i class="bi bi-geo-alt"></i> ${esc(p.location)}</p>
       <ul class="project-specs"><li><i class="bi bi-door-open"></i>${esc(p.config)}</li><li><i class="bi bi-arrows-angle-expand"></i>${esc(p.size)}</li></ul>
-      <div class="project-foot"><div><small>${esc(p.priceLabel)}</small><strong>${esc(p.price)}</strong></div><button class="arrow-btn" data-bs-toggle="modal" data-bs-target="#enquiryModal" data-project="${esc(p.name)}" aria-label="Enquire about ${esc(p.name)}"><i class="bi bi-arrow-up-right"></i></button></div>
+      <div class="project-foot"><div><small>${esc(p.priceLabel)}</small><strong>${esc(p.price)}</strong></div><a class="arrow-btn" href="project-details.html?slug=${p.slug}" aria-label="View details of ${esc(p.name)}"><i class="bi bi-arrow-up-right"></i></a></div>
       </div></article></div>`;
   };
 
