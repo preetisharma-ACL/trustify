@@ -629,8 +629,10 @@
 
   /* ---------- T.R.U.S.T values (NPS-style pinned section) ---------- */
   function initValues() {
-    const cols = $$('.value-col');
-    const bgs = $$('.values-bgs img');
+    const sec = $('.values');
+    const cols = $$('.value-col', sec);
+    const bgs = $$('.values-bgs img', sec);
+    const STEP = 4; // seconds on each letter
     let current = 0;
     const setActive = (i) => {
       if (i === current) return;
@@ -640,20 +642,61 @@
     };
 
     const mm = gsap.matchMedia();
+
+    // desktop: the section holds while you scroll, and the scroll walks T, R, U, S, T from the start
     mm.add('(min-width: 992px)', () => {
-      if (reduceMotion) return;
-      // no scroll-driven stepping: a letter opens only on hover / click
-      const on = cols.map((c, i) => { const h = () => setActive(i); c.addEventListener('mouseenter', h); c.addEventListener('click', h); return h; });
-      return () => cols.forEach((c, i) => { c.removeEventListener('mouseenter', on[i]); c.removeEventListener('click', on[i]); });
+      if (reduceMotion) {
+        const on = cols.map((c, i) => { const h = () => setActive(i); c.addEventListener('mouseenter', h); c.addEventListener('click', h); return h; });
+        return () => cols.forEach((c, i) => { c.removeEventListener('mouseenter', on[i]); c.removeEventListener('click', on[i]); });
+      }
+      sec.classList.add('is-scrubbing');
+      const n = cols.length;
+      const st = ScrollTrigger.create({
+        trigger: sec, start: 'top top', end: () => '+=' + window.innerHeight * (n - 1) * 0.75,
+        pin: true, anticipatePin: 1, invalidateOnRefresh: true,
+        onUpdate: (self) => {
+          const pos = self.progress * n;
+          const i = Math.min(n - 1, Math.floor(pos));
+          setActive(i);
+          // the line under the open letter fills as you scroll through it
+          sec.style.setProperty('--val-fill', i === n - 1 && self.progress >= 1 ? 1 : (pos - i).toFixed(3));
+        },
+      });
+      // clicking a letter scrolls to it
+      const go = cols.map((c, i) => {
+        const h = () => {
+          const y = st.start + (st.end - st.start) * ((i + 0.5) / n);
+          lenis ? lenis.scrollTo(y, { duration: 1 }) : window.scrollTo({ top: y, behavior: 'smooth' });
+        };
+        c.addEventListener('click', h);
+        return h;
+      });
+      return () => {
+        cols.forEach((c, i) => c.removeEventListener('click', go[i]));
+        sec.classList.remove('is-scrubbing');
+        sec.style.removeProperty('--val-fill');
+      };
     });
+
+    // smaller screens: the cards are stacked, so they light up one after another on their own
     mm.add('(max-width: 991.98px)', () => {
-      // On smaller screens the columns are stacked; rotate the background gently.
-      const id = setInterval(() => {
-        const next = (current + 1) % bgs.length;
-        bgs.forEach((b, k) => b.classList.toggle('active', k === next));
-        current = next;
-      }, 4000);
-      return () => clearInterval(id);
+      let timer = null, inView = false;
+      const stop = () => { if (timer) timer.kill(); timer = null; sec.classList.remove('is-playing'); };
+      const play = () => {
+        stop();
+        if (!inView || reduceMotion) return;
+        void sec.offsetWidth; // restart the progress line
+        sec.classList.add('is-playing');
+        timer = gsap.delayedCall(STEP, () => { setActive((current + 1) % cols.length); play(); });
+      };
+      const st = ScrollTrigger.create({
+        trigger: sec, start: 'top 60%', end: 'bottom 40%',
+        onEnter: () => { setActive(0); inView = true; play(); },
+        onEnterBack: () => { inView = true; play(); },
+        onLeave: () => { inView = false; stop(); },
+        onLeaveBack: () => { inView = false; stop(); },
+      });
+      return () => { stop(); st.kill(); };
     });
   }
 
@@ -1437,6 +1480,30 @@
     });
   }
 
+  /* About: Vision & Mission on paper. The two cards slide in from their own sides, each instant print drops
+     onto its card, and the separator draws out from the middle. */
+  function vmPaper() {
+    const sec = $('.vm-paper');
+    if (!sec) return;
+    const once = (trigger, start = 'top 80%') => ({ trigger, start, once: true });
+    gsap.from($$('.vm-top > *', sec), { y: 20, opacity: 0, duration: 1, stagger: 0.12, ease: 'expo.out', clearProps: 'transform,opacity', scrollTrigger: once(sec) });
+    const cards = $$('.vm-card', sec);
+    if (!cards.length) return;
+    const tl = gsap.timeline({ scrollTrigger: once($('.vm-cards', sec), 'top 78%'), onComplete: () => cards.forEach((c) => c.classList.add('is-in')) });
+    cards.forEach((card, i) => {
+      const at = i * 0.18;
+      tl.from(card, { x: i ? 70 : -70, opacity: 0, duration: 1.1, ease: 'expo.out', clearProps: 'transform,opacity' }, at)
+        .from($$('.vm-num, .vm-title, p, .vm-points', card), { y: 22, opacity: 0, duration: 0.9, stagger: 0.07, ease: 'expo.out', clearProps: 'transform,opacity' }, at + 0.2)
+        .from($('.vm-print', card), { y: -60, scale: 1.15, opacity: 0, rotation: i ? -16 : 16, duration: 0.95, ease: 'back.out(1.5)', clearProps: 'transform,opacity' }, at + 0.35);
+    });
+    const sep = $('.vm-sep', sec);
+    if (sep) {
+      const vertical = () => window.matchMedia('(min-width: 992px)').matches;
+      tl.from($('.vm-line', sep), { [vertical() ? 'scaleY' : 'scaleX']: 0, duration: 1.1, ease: 'expo.inOut', clearProps: 'transform' }, 0.2)
+        .from($('i', sep), { scale: 0, rotation: -180, duration: 0.8, ease: 'back.out(2)', clearProps: 'transform' }, 0.7);
+    }
+  }
+
   function about() {
     values();
     journey();
@@ -1449,6 +1516,7 @@
     rise('.as-story-text > *', '.as-story');
     rise('.as-story-cards > *', '.as-story', 'top 72%');
     rise('.as-vm-text > *', '.as-vm');
+    vmPaper();
 
     const sec = $('.av');
     if (!sec) return;
