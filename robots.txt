@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://preetisharma-acl.github.io/trustify/sitemap.xml
